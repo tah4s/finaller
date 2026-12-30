@@ -597,31 +597,45 @@
       // Keep only prime implicants (not subset of another)
       const primes = imps.filter((p, i) => !imps.some((q, j) => i !== j && q.cov.size > p.cov.size && [...p.cov].every(x => q.cov.has(x))));
 
-      // Exact minimal cover (small search since 4-var <= 16 primes)
+      // 1) Pick all essential prime implicants first
+      const essential = [];
+      const covered0 = new Set();
+      const usedIdx = new Set();
+      ones.forEach(m => {
+        const owners = [];
+        primes.forEach((p, idx) => { if (p.cov.has(m)) owners.push(idx); });
+        if (owners.length === 1 && !usedIdx.has(owners[0])) {
+          usedIdx.add(owners[0]);
+          essential.push(primes[owners[0]]);
+          primes[owners[0]].cov.forEach(x => covered0.add(x));
+        }
+      });
+
+      // 2) Exact branch-and-bound on remaining uncovered minterms (no idx-skip bug!)
+      const remPrimes = primes.filter((_, idx) => !usedIdx.has(idx));
       let best = null;
-      function search(idx, chosen, covered) {
+      function search(chosen, covered) {
         if (best && chosen.length > best.length) return;
-        if (ones.every(m => covered.has(m))) {
+        const target = ones.find(m => !covered.has(m));
+        if (target === undefined) {
           const lits = chosen.reduce((s, p) => s + p.lits, 0);
           if (!best || chosen.length < best.length || (chosen.length === best.length && lits < best.reduce((s, p) => s + p.lits, 0))) {
             best = [...chosen];
           }
           return;
         }
-        if (idx >= primes.length) return;
-        // Pick first uncovered minterm to branch tightly
-        const target = ones.find(m => !covered.has(m));
-        for (let i = idx; i < primes.length; i++) {
-          if (primes[i].cov.has(target)) {
+        for (let i = 0; i < remPrimes.length; i++) {
+          const p = remPrimes[i];
+          if (p.cov.has(target) && !chosen.includes(p)) {
             const nc = new Set(covered);
-            primes[i].cov.forEach(x => nc.add(x));
-            chosen.push(primes[i]);
-            search(i + 1, chosen, nc);
+            p.cov.forEach(x => nc.add(x));
+            chosen.push(p);
+            search(chosen, nc);
             chosen.pop();
           }
         }
       }
-      search(0, [], new Set());
+      search([...essential], covered0);
 
       const vars = ['A', 'B', 'C', 'D'];
       const patToStr = pat => pat.split('').map((ch, i) => ch === '1' ? vars[i] : (ch === '0' ? vars[i] + "'" : '')).join('') || '1';
