@@ -227,9 +227,16 @@
                 <option value="q16">dd_final_26 · 1.6: Σ(1,5,9,11,13,15)</option>
                 <option value="clear">Temizle (Tümü 0)</option>
               </select>
+              <button id="genSoru1Btn" class="primary sm">🎲 Rastgele Soru 1 Üret (Aynı Kalıp!)</button>
             </div>
             <div id="kmapTableWrap"></div>
             <div class="callout success" id="kmapResult"></div>
+            <div id="soru1McqBox" style="display:none;margin-top:12px" class="story-box">
+              <div class="story-title">🎯 Final Soru 1 Pratiği — Doğru En Sade SOP Şıkkını Seç!</div>
+              <p id="soru1Prompt" style="font-family:var(--mono);color:var(--text);font-weight:700;margin-bottom:8px"></p>
+              <div id="soru1Opts" style="display:flex;flex-direction:column;gap:6px"></div>
+              <div id="soru1Feedback" style="margin-top:8px;font-size:0.84rem"></div>
+            </div>
           </div>
 
           <div>
@@ -314,6 +321,68 @@
         </div>
 
         <details class="example-acc" open>
+          <summary>🔥 dd_final_26.pdf GERÇEK FİNAL SORUSU 2 (35 Puan — 6 Durum → 4 Duruma İndirgeme + 2 JK-FF Tam Çözüm!) <span class="tag kritik">Kalıp 2A · Mealy</span></summary>
+          <div class="acc-body">
+            <p><strong>Soru:</strong> 6 durumlu (<code>A, B, C, D, E, F</code>) Mealy durum diyagramını <em>en az sayıda JK flip-flop</em> ve en az sayıda kapıyla gerçekleyin.</p>
+            <div class="grid-2">
+              <div>
+                <p><strong>1) Diyagramdan Okunan 6 Durumlu Tablo:</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Şu Anki</th><th class="num">x=0 Sonraki / Y</th><th class="num">x=1 Sonraki / Y</th><th>İndirgeme Notu</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>A</strong></td><td class="num">E / 0</td><td class="num">F / 1</td><td class="ok">Kalır (00)</td></tr>
+                      <tr><td><strong>B</strong></td><td class="num">E / 0</td><td class="num">A / 0</td><td class="ok">Kalır (01)</td></tr>
+                      <tr><td><strong>C</strong></td><td class="num">B / 1</td><td class="num">A / 0</td><td class="ok">Kalır (10)</td></tr>
+                      <tr><td><strong class="no">D</strong></td><td class="num">E / 0</td><td class="num">F / 1</td><td class="no">D = A (Birebir aynı satır! Sil)</td></tr>
+                      <tr><td><strong>E</strong></td><td class="num">C / 0</td><td class="num">D→A / 0</td><td class="ok">Kalır (11)</td></tr>
+                      <tr><td><strong class="no">F</strong></td><td class="num">B / 1</td><td class="num">A / 0</td><td class="no">F = C (Birebir aynı satır! Sil)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="callout success">
+                  <strong>Altın Fark:</strong> <code>D = A</code> ve <code>F = C</code> silinince 6 durum → <strong>4 duruma (<code>A, B, C, E</code>)</strong> iner! (<code>B</code> ile <code>E</code> eşdeğer değil; çünkü <code>x=0</code>’da <code>B→E</code>, <code>E→C</code> gider ve çıkışları farklıdır.) Böylece 3 FF yerine <strong>sadece 2 JK Flip-Flop (<code>Q₁, Q₀</code>)</strong> yeter ve kullanılmayan durum kalmaz!
+                </div>
+              </div>
+              <div>
+                <p><strong>2) Kodlama (<code>A=00, B=01, C=10, E=11</code>) &amp; JK Uyarım Tablosu:</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th class="num">Q₁Q₀</th><th class="num">x</th><th class="num">Q₁⁺Q₀⁺</th><th class="num">Y</th><th class="num">J₁K₁</th><th class="num">J₀K₀</th></tr></thead>
+                    <tbody>
+                      <tr><td class="num">00 (A)</td><td class="num">0</td><td class="num">11 (E)</td><td class="num">0</td><td class="num hi">1 X</td><td class="num hi">1 X</td></tr>
+                      <tr><td class="num">00 (A)</td><td class="num">1</td><td class="num">10 (C)</td><td class="num ok">1</td><td class="num hi">1 X</td><td class="num">0 X</td></tr>
+                      <tr><td class="num">01 (B)</td><td class="num">0</td><td class="num">11 (E)</td><td class="num">0</td><td class="num hi">1 X</td><td class="num">X 0</td></tr>
+                      <tr><td class="num">01 (B)</td><td class="num">1</td><td class="num">00 (A)</td><td class="num">0</td><td class="num">0 X</td><td class="num hi">X 1</td></tr>
+                      <tr><td class="num">10 (C)</td><td class="num">0</td><td class="num">01 (B)</td><td class="num ok">1</td><td class="num hi">X 1</td><td class="num hi">1 X</td></tr>
+                      <tr><td class="num">10 (C)</td><td class="num">1</td><td class="num">00 (A)</td><td class="num">0</td><td class="num hi">X 1</td><td class="num">0 X</td></tr>
+                      <tr><td class="num">11 (E)</td><td class="num">0</td><td class="num">10 (C)</td><td class="num">0</td><td class="num">X 0</td><td class="num hi">X 1</td></tr>
+                      <tr><td class="num">11 (E)</td><td class="num">1</td><td class="num">00 (A)</td><td class="num">0</td><td class="num hi">X 1</td><td class="num hi">X 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="formula-box"><span class="f-label">3) 3 Değişkenli (Q₁, Q₀, x) K-Haritalarından Çıkan En Sade Denklemler (60 Adımda Doğrulandı ✓)</span>• J₁ = Q₀' + x'           (m0,m1,m2 = 1; m4..m7 = X → Q₀'=00x,10x ve x'=xx0 grupları!)
+• K₁ = Q₀' + x            (m4,m5,m7 = 1; m0..m3 = X → Q₀' ve x grupları!)
+• J₀ = x'                 (m0,m4 = 1; m2,m3,m6,m7 = X → x'=0 sütunu tamamen 1/X!)
+• K₀ = Q₁ + x             (m3,m6,m7 = 1; m0,m1,m4,m5 = X → Q₁=1 ve x=1 grupları!)
+• Y  = Q₁'·Q₀'·x + Q₁·Q₀'·x'   (m1 ve m4 → sadece 2 minterm!)</div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>🔥 Kalıp 2B (Hocanın final-sinav.html 2. Varyantı): Kendini Başlatan Sayaç (Giriş Yok · 3 FF ABC · Yıldızlı * Kodlar!) <span class="tag yuksek">Sınavda %50 İhtimal!</span></summary>
+          <div class="acc-body">
+            <p>Hocanın çalışma soru üretecinde <strong>Soru 2 iki farklı biçimde</strong> gelebiliyor: ya yukarıdaki gibi <em>indirgenebilir Mealy makinesi (2A)</em> ya da <strong>girişsiz 3-bit Kendini Başlatan Sayaç (2B)</strong>!</p>
+            <div class="callout danger">
+              <strong>⚠️ Kalıp 2B’deki Kritik Tuzak:</strong> Diyagramda 5 veya 6 durumluk bir ana sayma döngüsü (ör. <code>000→001→011→111→110→100→000</code>) yanında, döngü dışında kalan kullanılmayan kodlar (<code>010*</code>, <code>101*</code>) <strong>yıldız (*) ile işaretlenip ana döngüye dönen oklarla</strong> verilir! Bu satırlar <em>tanımlı</em> olduğu için <strong>durum tablosunda 8 satırın hepsi doludur ve K-Map’te durumdan gelen X (Don’t Care) YOKTUR</strong> — yalnızca seçtiğin JK/SR Flip-Flop’un kendi uyarım <code>X</code>’leri vardır!
+            </div>
+            <p><strong>Çözüm Akışı:</strong> (1) <code>000..111</code> tüm 8 satır için <code>ABC → A⁺B⁺C⁺</code> tablosunu çıkar (<code>*</code>’lı kodların oklarını da yaz!) → (2) İstenen FF (<code>D/JK/T/SR</code>) uyarım sütunlarını doldur → (3) Değişkenleri sadece <strong><code>A, B, C</code></strong> olan 3 değişkenli K-Haritalarıyla en sade denklemleri bul → (4) Devreyi çiz!</p>
+          </div>
+        </details>
+
+        <details class="example-acc">
           <summary>🔥 dd_final_26.pdf GERÇEK FİNAL SORUSU 3 (35 Puan — Tam Çözüm + Kendini Düzelten İspatı!) <span class="tag tamam">6 Durum · 3 T-FF</span></summary>
           <div class="acc-body">
             <p><strong>Verilen Durum Tablosu (<code>A=000, B=001, C=010, D=011, E=100, F=101</code> · Kullanılmayanlar: <code>110, 111</code>):</strong></p>
@@ -346,9 +415,20 @@
         </details>
 
         <details class="example-acc">
-          <summary>📝 Durum İndirgeme Nasıl Yapılır? (6 Durum → 4 Durum Hızlı Örnek)</summary>
+          <summary>📝 Ardışıl Devre Analizi (Verilen D-FF Devresinden Durum Tablosu Çıkarma — El Yazısı Notlar Sf. 29)</summary>
           <div class="acc-body">
-            <p>Diyelim ki <code>E</code> ve <code>F</code> durumlarının ikisi de <code>x=0</code>’da <code>(A, Y=0)</code>, <code>x=1</code>’de <code>(C, Y=1)</code> veriyor → <strong><code>F = E</code></strong>! Tablodan <code>F</code> satırını sil, tablonun geri kalanındaki tüm <code>F</code> harflerini <code>E</code> yap, sonra tekrar bak — bu değişiklik başka iki durumu (ör. <code>B</code> ve <code>D</code>) da eşdeğer hâle getirebilir! Eşdeğer kalmayana kadar devam et.</p>
+            <p>Tasarımın tersi: Devre şeması verilir, <strong>durum tablosu ve durum diyagramı</strong> istenir! Örnek (ders notları):</p>
+            <div class="formula-box"><span class="f-label">Verilen D-FF Devresi Denklemleri (D = Q(t+1))</span>• A(t+1) = D_A = x·A + x·B
+• B(t+1) = D_B = x·A'
+• y      = (A + B)·x'</div>
+            <p><strong>Nasıl Çözülür?</strong> <code>(A, B, x)</code> için 8 satırlık tablo (<code>000..111</code>) yazıp her satırda <code>A(t+1)</code>, <code>B(t+1)</code> ve <code>y</code>’yi hesapla! Örneğin <code>AB=01, x=1</code> için: <code>A⁺ = 1·0 + 1·1 = 1</code>, <code>B⁺ = 1·1 = 1</code>, <code>y = (0+1)·0 = 0</code> → <code>01 --(1/0)--> 11</code>. JK-FF devresi verilirse önce <code>J_A, K_A</code>’yı bulup <code>A(t+1) = J_A·A' + K_A'·A</code> karakteristik denklemine koy!</p>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>📝 Durum İndirgeme Nasıl Yapılır? (Mano “Aynı Satır” Yöntemi — 3 Tur Kuralı)</summary>
+          <div class="acc-body">
+            <p>Diyelim ki <code>E</code> ve <code>F</code> durumlarının ikisi de <code>x=0</code>’da <code>(A, Y=0)</code>, <code>x=1</code>’de <code>(C, Y=1)</code> veriyor → <strong><code>F = E</code></strong>! Tablodan <code>F</code> satırını sil, tablonun geri kalanındaki tüm <code>F</code> harflerini <code>E</code> yap, sonra tekrar bak — bu değişiklik başka iki durumu (ör. <code>B</code> ve <code>D</code>) da eşdeğer hâle getirebilir! Eşdeğer kalmayana kadar devam et. <em>Not:</em> Eşdeğer grupta alfabede ilk olan harf bırakılır.</p>
           </div>
         </details>
       </div>
@@ -404,13 +484,35 @@
           </div>
         </div>
 
-        <h3>📝 ASM’den Durum Tablosu &amp; Devreye 4 Adım</h3>
+        <h3>📝 ASM’den Durum Tablosu &amp; Devreye 4 Adım (Hocanın Soru 3 Kalıbı!)</h3>
         <ol>
-          <li>Her <strong>Durum Kutusu</strong> için tablonun bir satırını aç; durum kutusunun içindeki çıkış (<code>Z</code>) o satırın <em>tüm girişlerinde</em> <code>1</code>’dir (Moore).</li>
-          <li>Karar baklavalarından geçen her <code>x=0</code>, <code>x=1</code> yolu takip edilir: yolun ucunda hangi durum kutusuna gidiyorsa o <strong>Sonraki Durum</strong> olur.</li>
-          <li>O yol üzerinde <strong>Oval (Koşullu Çıkış)</strong> kutusu varsa o giriş için o Mealy çıkışı <code>1</code>, yoksa <code>0</code> yazılır!</li>
-          <li>Durum tablosu hazır olduktan sonra birebir <strong>Sekme 3</strong> adımları uygulanır: Durum indirgeme → FF uyarım tablosu → K-Map → Devre!</li>
+          <li>Her <strong>Durum Kutusu</strong> (<code>T₀, T₁, …</code>) için tablonun bir satırını aç; durum kutusunun içinde <code>z</code> yazıyorsa o satırın <strong>Moore çıkışı <code>z = 1</code></strong>, yazmıyorsa <code>z = 0</code>’dır (giriş <code>x</code>’ten bağımsız!).</li>
+          <li>Karar baklavasında <code>x = 0</code> (genelde sol) ve <code>x = 1</code> (genelde sağ) yollarını takip et: okun girdiği durum kutusu <strong>Sonraki Durum</strong> olur. <em>Dikkat:</em> Bazı durum kutularının altında karar baklavası yoktur (koşulsuz geçiş) → hem <code>x=0</code> hem <code>x=1</code> aynı sonraki duruma gider ve <code>y = 0</code>’dır!</li>
+          <li>Geçtiğin yol üzerinde <strong>Oval (Koşullu Çıkış)</strong> kutusu (<code>y</code>) varsa o giriş için <strong>Mealy çıkışı <code>y = 1</code></strong>, yoksa <code>y = 0</code> yaz!</li>
+          <li><strong>Eşdeğer Durum Kontrolü + K-Map Boyut Farkı:</strong> ASM’de de eşdeğer durum olabilir (ör. 5 durum → 4 durum ⇒ 2 FF: <code>A, B</code>). K-Haritalarını çizerken <strong>FF girişleri ve Mealy <code>y</code> için 3 değişkenli <code>(A, B, x)</code></strong>, <strong>Moore <code>z</code> için ise sadece 2 değişkenli <code>(A, B)</code></strong> K-Haritası çizilir!</li>
         </ol>
+
+        <details class="example-acc" open>
+          <summary>🔥 Örnek Final Soru 3 Çözümü: 4 Durumlu ASM (Moore z + Mealy y → D Flip-Flop Gerçekleme)</summary>
+          <div class="acc-body">
+            <p>Diyagramda <code>T₀</code> kutusunda <code>z=1</code> (karar <code>x=0→T₀, y=0</code>; <code>x=1→T₁, y=1</code>), <code>T₁</code> kutusunda <code>z=0</code> (karar <code>x=0→T₂, y=0</code>; <code>x=1→T₁, y=0</code>), <code>T₂</code> kutusunda <code>z=1</code> (koşulsuz ok → <code>T₃</code>), <code>T₃</code> kutusunda <code>z=0</code> (karar <code>x=0→T₀, y=1</code>; <code>x=1→T₂, y=0</code>) olsun:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Durum (AB)</th><th class="num">Moore z</th><th class="num">x=0 → A⁺B⁺ / y</th><th class="num">x=1 → A⁺B⁺ / y</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>T₀ (00)</strong></td><td class="num ok">1</td><td class="num">T₀ (00) / 0</td><td class="num">T₁ (01) / <span class="ok">1</span></td></tr>
+                  <tr><td><strong>T₁ (01)</strong></td><td class="num">0</td><td class="num">T₂ (10) / 0</td><td class="num">T₁ (01) / 0</td></tr>
+                  <tr><td><strong>T₂ (10)</strong></td><td class="num ok">1</td><td class="num">T₃ (11) / 0</td><td class="num">T₃ (11) / 0</td></tr>
+                  <tr><td><strong>T₃ (11)</strong></td><td class="num">0</td><td class="num">T₀ (00) / <span class="ok">1</span></td><td class="num">T₂ (10) / 0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula-box"><span class="f-label">D Flip-Flop Denklemleri (D_A = A⁺, D_B = B⁺) ve Çıkışlar</span>• z (yalnızca A, B — 2 değişkenli K-Map!):  m0(00)=1, m2(10)=1  ⇒  z = B'
+• y (A, B, x — 3 değişkenli K-Map!):         m1(001)=1, m6(110)=1 ⇒ y = A'·B'·x + A·B·x'
+• D_A (A⁺=1 satırları: m2,m4,m5,m7):         D_A = A·B' + A·x + A'·B·x'
+• D_B (B⁺=1 satırları: m1,m3,m4,m5):         D_B = A·B' + A'·x</div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -497,6 +599,43 @@
           </div>
         </details>
 
+        <h3>🎯 Hocanın Soru 4 Havuzundaki TÜM 12 ROM Fonksiyonu (Tam Liste + Canlı Tablo Üreteci!)</h3>
+        <div class="callout danger">
+          <strong>⚠️ Sınavda Çıkabilecek 3 Efsane ROM Tuzağı:</strong><br>
+          1) <strong><code>B = 2x + 1</code></strong> sorulursa: <code>B₀ = 1, B₁ = A₀, B₂ = A₁, B₃ = A₂</code> → <strong>HİÇ ROM GEREKMEZ (0 bit)!</strong> (2 ile çarpmak 1 bit sola kaydırmaktır!)<br>
+          2) <strong><code>B = x² + 1</code></strong> sorulursa: <code>B₀ = A₀'</code> ve <strong><code>B₁ = A₀</code></strong> (<code>B₁ = 0</code> DEĞİL!) → <code>8×4 ROM</code>.<br>
+          3) <strong><code>B = 5x</code></strong> sorulursa: <code>5x = 4x + x</code> olduğu için alt 2 bit direkt <strong><code>B₁ = A₁, B₀ = A₀</code></strong> → <code>8×4 ROM</code>!
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Fonksiyon (Final Soru 4 Havuzu)</th><th>Girişler</th><th>Çıkış Biti</th><th>ROM Gerektirmeyen (Direkt) Çıkışlar</th><th>Kesin ROM Boyutu</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>B = x²</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>6 bit</td><td><code>B₁ = 0, B₀ = A₀</code></td><td class="ok">8 × 4 (32 bit)</td></tr>
+              <tr><td>2</td><td><strong>B = x² + 1</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>6 bit</td><td><code>B₁ = A₀, B₀ = A₀'</code></td><td class="ok">8 × 4 (32 bit)</td></tr>
+              <tr><td>3</td><td><strong>B = 3x</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>5 bit</td><td><code>B₀ = A₀</code></td><td class="ok">8 × 4 (32 bit)</td></tr>
+              <tr><td>4</td><td><strong>B = 5x</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>6 bit</td><td><code>B₁ = A₁, B₀ = A₀</code></td><td class="ok">8 × 4 (32 bit)</td></tr>
+              <tr><td>5</td><td><strong>B = 2x + 1</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>4 bit</td><td class="no">B₃=A₂, B₂=A₁, B₁=A₀, B₀=1 (HEPSİ!)</td><td class="no">ROM GEREKMEZ (0 bit!)</td></tr>
+              <tr><td>6</td><td><strong>B = x(x+1)/2</strong></td><td>3 bit (<code>A₂A₁A₀</code>)</td><td>5 bit</td><td>Yok (tüm çıkışlar ROM’da)</td><td class="hi">8 × 5 (40 bit)</td></tr>
+              <tr><td>7</td><td><strong>C = X · Y</strong> (2-bit × 2-bit)</td><td>4 bit (<code>A₁A₀B₁B₀</code>)</td><td>4 bit</td><td>Yok</td><td class="hi">16 × 4 (64 bit)</td></tr>
+              <tr><td>8</td><td><strong>C = X + Y</strong> (2-bit + 2-bit)</td><td>4 bit (<code>A₁A₀B₁B₀</code>)</td><td>3 bit</td><td>Yok</td><td class="hi">16 × 3 (48 bit)</td></tr>
+              <tr><td>9</td><td><strong>C = |X − Y|</strong> (2-bit mutlak fark)</td><td>4 bit (<code>A₁A₀B₁B₀</code>)</td><td>2 bit</td><td>Yok</td><td class="hi">16 × 2 (32 bit)</td></tr>
+              <tr><td>10</td><td><strong>G = Gray(x)</strong> (4-bit ikili→Gray)</td><td>4 bit (<code>A₃A₂A₁A₀</code>)</td><td>4 bit</td><td><code>G₃ = A₃</code></td><td class="ok">16 × 3 (48 bit)</td></tr>
+              <tr><td>11</td><td><strong>E = x + 3</strong> (BCD→Fazla-3, 10–15→0)</td><td>4 bit (<code>A₃A₂A₁A₀</code>)</td><td>4 bit</td><td>Yok (10–15 arası <code>0000</code> yüzünden!)</td><td class="hi">16 × 4 (64 bit)</td></tr>
+              <tr><td>12</td><td><strong>N = −x</strong> (4-bit 2’ye tümleyen)</td><td>4 bit (<code>A₃A₂A₁A₀</code>)</td><td>4 bit</td><td><code>N₀ = A₀</code></td><td class="ok">16 × 3 (48 bit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="story-box">
+          <div class="story-title">🎬 Canlı ROM Doğruluk &amp; Program Tablosu İnceleyici (12 Fonksiyondan İstediğini Seç!)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+            <select id="romFnSelect"></select>
+            <span id="romMetaBadge" class="src-badge"></span>
+          </div>
+          <div id="romLiveWrap"></div>
+        </div>
+
         <h3>⚖️ ROM vs. PLA vs. PAL Karşılaştırması (H13)</h3>
         <div class="table-wrap">
           <table>
@@ -530,9 +669,25 @@
             <ul style="margin-bottom:0">
               <li><strong>Kaydırmalı Yazmaç (Shift Register):</strong> Her saat vuruşunda bitler 1 sağa/sola kayar (SISO, SIPO, PISO, PIPO).</li>
               <li><strong>Halka Sayıcı (Ring Counter):</strong> <code>n</code> FF → <code>n</code> durum. <strong>Johnson Sayıcı:</strong> <code>Q'</code> geri beslenir → <code>n</code> FF ile <code>2n</code> durum!</li>
-              <li><strong>Senkron vs. Asenkron (Ripple) Sayıcı:</strong> Senkronda tüm FF’ler aynı saat sinyaliyle aynı anda tetiklenir (hızlı, gecikme birikmez).</li>
+                          <li><strong>Senkron vs. Asenkron (Ripple) Sayıcı:</strong> Senkronda tüm FF’ler aynı saat sinyaliyle aynı anda tetiklenir (hızlı, gecikme birikmez); dalgalı (ripple) sayıcıda <code>n</code> FF gecikmesi <code>n · t_pd</code> olarak birikir.</li>
               <li><strong>Basit-RISC &amp; Boru Hattı (H14):</strong> Komut döngüsü: <code>IF</code> (Getir) → <code>ID</code> (Çöz) → <code>EX</code> (Yürüt) → <code>MEM</code> (Bellek) → <code>WB</code> (Geri Yaz).</li>
             </ul>
+          </div>
+        </div>
+
+        <h3>📒 Hocanın 32 Sayfalık El Yazısı Notlarından Ek Önemli Konular (Sf. 4–32)</h3>
+        <div class="grid-3">
+          <div class="story-box">
+            <div class="story-title">Quine-McCluskey (Tablo Yöntemi · H5)</div>
+            <p style="margin:0;font-size:0.84rem">Mintermleri <strong>1 sayısı</strong>na göre grupla (0 tane 1, 1 tane 1, 2 tane 1…). Sadece <strong>1 bit farklı</strong> komşu grupları birleştirip değişen bite <code>-</code> koy. Eşleşmeyenler <strong>Asal İmlikant</strong>tır; asal implikant tablosunda tek <code>×</code> barındıran sütunlar <strong>Temel Asal</strong>dır!</p>
+          </div>
+          <div class="story-box">
+            <div class="story-title">BCD Toplayıcı (+6) &amp; Eşlik Biti</div>
+            <p style="margin:0;font-size:0.84rem"><strong>BCD Toplama:</strong> İki BCD rakam toplamı <code>&gt; 9</code> ise <code>+6 (0110)</code> eklenir! Düzeltme koşulu: <code>C = K + Z₈·Z₄ + Z₈·Z₂</code>.<br><strong>Çift Eşlik (Even Parity):</strong> <code>P = x ⊕ y ⊕ z</code> (toplam 1 sayısı çift olur).</p>
+          </div>
+          <div class="story-box">
+            <div class="story-title">4×16 Decoder &amp; NAND/NOR Kabarcık İtme</div>
+            <p style="margin:0;font-size:0.84rem"><strong>4×16 Decoder:</strong> İki <code>3×8</code> decoder’ın girişine <code>x, y, z</code>, üsttekinin Enable’ına <code>w'</code>, alttakine <code>w</code> bağlanır.<br><strong>NAND-NAND:</strong> SOP (AND-OR) devresinde tüm kapıları NAND yap, tekli girişi tersle! <strong>NOR-NOR:</strong> POS (OR-AND) için aynısı!</p>
           </div>
         </div>
       </div>
@@ -678,6 +833,114 @@
       renderKMap();
     }
 
+    // ==================== RANDOM FINAL QUESTION 1 (MCQ) GENERATOR ====================
+    function generateSoru1() {
+      const idx = Array.from({ length: 16 }, (_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      const kOn = 5 + Math.floor(Math.random() * 6);
+      const kDc = Math.random() < 0.45 ? 1 + Math.floor(Math.random() * 3) : 0;
+      const cells = Array(16).fill(0);
+      idx.slice(0, kOn).forEach(m => cells[m] = 1);
+      idx.slice(kOn, kOn + kDc).forEach(m => cells[m] = 2);
+      const correct = solveKMap(cells);
+      if (correct === '0' || correct === '1') return generateSoru1();
+
+      // Build 3 realistic wrong distractors by perturbing cells slightly
+      const wrongs = new Set();
+      let guard = 0;
+      while (wrongs.size < 3 && guard++ < 80) {
+        const alt = cells.slice();
+        const flips = 1 + (guard % 2);
+        for (let f = 0; f < flips; f++) {
+          const p = Math.floor(Math.random() * 16);
+          alt[p] = alt[p] === 1 ? 0 : 1;
+        }
+        const cand = solveKMap(alt);
+        if (cand !== correct && cand !== '0' && cand !== '1') wrongs.add(cand);
+      }
+      if (wrongs.size < 3) return generateSoru1();
+
+      kmap = cells;
+      renderKMap();
+      const onList = cells.map((v, m) => v === 1 ? m : -1).filter(m => m >= 0);
+      const dcList = cells.map((v, m) => v === 2 ? m : -1).filter(m => m >= 0);
+      const opts = [correct, ...wrongs].sort(() => Math.random() - 0.5);
+      const letters = ['a', 'b', 'c', 'd'];
+      const box = document.getElementById('soru1McqBox');
+      box.style.display = 'block';
+      document.getElementById('soru1Prompt').textContent = `F(A,B,C,D) = Σ(${onList.join(',')})` + (dcList.length ? ` + d(${dcList.join(',')})` : '');
+      const fb = document.getElementById('soru1Feedback');
+      fb.innerHTML = '<span style="color:var(--text-dim)">Yukarıdaki K-Haritasından grupları bul ve doğru şıkkı işaretle!</span>';
+      const optsDiv = document.getElementById('soru1Opts');
+      optsDiv.innerHTML = opts.map((o, i) => `<button type="button" class="sm" data-val="${o.replace(/"/g, '&quot;')}" style="justify-content:flex-start;font-family:var(--mono)"><strong>${letters[i]})</strong> F = ${o}</button>`).join('');
+      optsDiv.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        const picked = btn.dataset.val;
+        if (picked === correct) {
+          fb.innerHTML = `<span class="ok">✓ Doğru! En sade SOP: <code>F = ${correct}</code></span>`;
+        } else {
+          fb.innerHTML = `<span class="no">✗ Yanlış!</span> Seçtiğin <code>${picked}</code> değil — yukarıdaki K-Map’teki grupları kontrol et (Doğru cevap: <code class="ok">${correct}</code>).`;
+        }
+      }));
+    }
+
+    // ==================== INTERACTIVE 12-FUNCTION ROM TABLE VIEWER ====================
+    const ROM_FNS = [
+      { id: 'sq', label: '1. B = x² (3-bit Kare)', n: 3, w: 6, h: 'B', f: x => x * x },
+      { id: 'sq1', label: '2. B = x² + 1 (Tuzak: B1=A0, B0=A0\')', n: 3, w: 6, h: 'B', f: x => x * x + 1 },
+      { id: 'm3', label: '3. B = 3x (3-bit × 3)', n: 3, w: 5, h: 'B', f: x => 3 * x },
+      { id: 'm5', label: '4. B = 5x (Tuzak: B1=A1, B0=A0)', n: 3, w: 6, h: 'B', f: x => 5 * x },
+      { id: 't21', label: '5. B = 2x + 1 (DEV TUZAK: 0 bit ROM!)', n: 3, w: 4, h: 'B', f: x => 2 * x + 1 },
+      { id: 'tri', label: '6. B = x(x+1)/2 (Üçgensel)', n: 3, w: 5, h: 'B', f: x => x * (x + 1) / 2 },
+      { id: 'mul', label: '7. C = X · Y (2-bit × 2-bit)', n: 4, w: 4, h: 'C', IN: ['A1', 'A0', 'B1', 'B0'], f: v => (v >> 2) * (v & 3) },
+      { id: 'add', label: '8. C = X + Y (2-bit + 2-bit)', n: 4, w: 3, h: 'C', IN: ['A1', 'A0', 'B1', 'B0'], f: v => (v >> 2) + (v & 3) },
+      { id: 'dif', label: '9. C = |X − Y| (2-bit Mutlak Fark)', n: 4, w: 2, h: 'C', IN: ['A1', 'A0', 'B1', 'B0'], f: v => Math.abs((v >> 2) - (v & 3)) },
+      { id: 'gray', label: '10. G = Gray(x) (4-bit Gray Kodu)', n: 4, w: 4, h: 'G', f: v => v ^ (v >> 1) },
+      { id: 'ex3', label: '11. E = x + 3 (BCD → Fazla-3)', n: 4, w: 4, h: 'E', f: v => v < 10 ? v + 3 : 0 },
+      { id: 'twos', label: '12. N = −x (4-bit 2\'ye Tümleyen)', n: 4, w: 4, h: 'N', f: v => (16 - v) & 15 }
+    ];
+
+    function renderRomFn(id) {
+      const F = ROM_FNS.find(x => x.id === id) || ROM_FNS[0];
+      const N = 1 << F.n;
+      const IN = F.IN || Array.from({ length: F.n }, (_, i) => 'A' + (F.n - 1 - i));
+      const vals = Array.from({ length: N }, (_, x) => F.f(x));
+      const kinds = {};
+      const romBits = [], directList = [];
+      for (let b = F.w - 1; b >= 0; b--) {
+        const col = vals.map(v => (v >> b) & 1).join('');
+        let k = 'ROM';
+        if (/^0+$/.test(col)) k = '0';
+        else if (/^1+$/.test(col)) k = '1';
+        else for (let i = 0; i < F.n; i++) {
+          const a = Array.from({ length: N }, (_, x) => (x >> (F.n - 1 - i)) & 1).join('');
+          if (col === a) { k = IN[i]; break; }
+          if (col === a.replace(/./g, c => 1 - c)) { k = IN[i] + "'"; break; }
+        }
+        kinds[b] = k;
+        if (k === 'ROM') romBits.push(b); else directList.push(`${F.h}${b} = ${k}`);
+      }
+      const badge = document.getElementById('romMetaBadge');
+      badge.textContent = romBits.length ? `ROM: ${N} × ${romBits.length} (${N * romBits.length} bit)` : 'ROM GEREKMEZ (0 bit!)';
+      let html = `<p style="font-size:0.84rem;margin-bottom:8px"><strong>Doğrudan (ROM’suz) Çıkışlar:</strong> ${directList.length ? directList.map(s => `<code class="ok">${s}</code>`).join(', ') : '<em>Yok — tüm çıkışlar ROM’dan gelir.</em>'}</p>`;
+      html += `<div class="table-wrap"><table><thead><tr><th class="num">Adres (${IN.join('')})</th><th class="num">Değer</th>`;
+      for (let b = F.w - 1; b >= 0; b--) {
+        const k = kinds[b];
+        html += `<th class="num">${F.h}${b}${k === 'ROM' ? ' <span class="hi">[ROM]</span>' : ` <span class="ok">[=${k}]</span>`}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+      for (let x = 0; x < N; x++) {
+        html += `<tr><td class="num">${x.toString(2).padStart(F.n, '0')}</td><td class="num">${vals[x]}</td>`;
+        for (let b = F.w - 1; b >= 0; b--) {
+          const bit = (vals[x] >> b) & 1;
+          const cls = kinds[b] === 'ROM' ? (bit ? 'hi' : '') : 'ok';
+          html += `<td class="num ${cls}">${bit}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table></div>';
+      document.getElementById('romLiveWrap').innerHTML = html;
+    }
+
     const QUIZ = [
       { tag: 'H4 · K-Map', q: '4 değişkenli K-Map’te 0, 2, 8, 10 köşe hücreleri birleşirse hangi terim çıkar?', a: 'B\'D\'! Çünkü A ve C değişir (0 ve 1 alır), B=0 ve D=0 sabit kalır.' },
       { tag: 'H4 · K-Map', q: 'K-Map’te Don’t Care (X) hücreleri ne zaman 1, ne zaman 0 kabul edilir?', a: 'Yalnızca mevcut bir 1 grubunu büyütüp (ör. 2’liyi 4’lü yapıp) terimi sadeleştiriyorsa 1 alınır; tek başına X’ler için asla grup kurulmaz.' },
@@ -710,7 +973,13 @@
       }));
 
       document.getElementById('kmapPreset').addEventListener('change', e => applyKMapPreset(e.target.value));
+      document.getElementById('genSoru1Btn').addEventListener('click', generateSoru1);
       applyKMapPreset('q11');
+
+      const romSel = document.getElementById('romFnSelect');
+      romSel.innerHTML = ROM_FNS.map(f => `<option value="${f.id}">${f.label}</option>`).join('');
+      romSel.addEventListener('change', e => renderRomFn(e.target.value));
+      renderRomFn('sq');
 
       const g = document.getElementById('quizGrid');
       g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
