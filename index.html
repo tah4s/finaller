@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİL 2011 — Algoritmalar ve Veri Yapıları | Final Programı &amp; Ders Notları</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-elev: #121214;
+      --bg-card: #17171a;
+      --bg-card-hover: #1f1f23;
+      --bg-soft: #212125;
+      --border: #2b2b30;
+      --border-strong: #3d3d44;
+      --text: #f2f1ed;
+      --text-muted: #a6a5a0;
+      --text-dim: #74736e;
+      --primary: #e89b3c;
+      --primary-ink: #121110;
+      --primary-soft: rgba(232, 155, 60, 0.14);
+      --primary-border: rgba(232, 155, 60, 0.36);
+      --primary-hover: #f3ae55;
+      --accent: #d4a373;
+      --accent-soft: rgba(212, 163, 115, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #faf8f4;
+      --bg-soft: #efeae0;
+      --border: #e2dbd0;
+      --border-strong: #c9bfb0;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-dim: #78716c;
+      --primary: #c26d14;
+      --primary-ink: #ffffff;
+      --primary-soft: rgba(194, 109, 20, 0.11);
+      --primary-border: rgba(194, 109, 20, 0.32);
+      --primary-hover: #a65b0e;
+      --accent: #9a5b25;
+      --accent-soft: rgba(154, 91, 37, 0.11);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 18px 18px 72px; }
+
+    /* Course Switcher */
+    .course-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; }
+    .course-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .course-link { text-decoration: none; color: var(--text-muted); font-size: 0.84rem; font-weight: 700; padding: 7px 13px; border-radius: 9px; border: 1px solid transparent; transition: all 0.15s ease; }
+    .course-link:hover { background: var(--bg-soft); color: var(--text); }
+    .course-link.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .course-nav-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); }
+
+    /* Top Header */
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elev)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand h1 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-pill { font-family: var(--mono); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-weight: 600; }
+    .brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+    .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    button { font-family: var(--font); font-size: 0.84rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px; }
+    button:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    button.danger { color: var(--danger); border-color: rgba(248, 113, 113, 0.32); background: var(--danger-soft); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Stats & Controls */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .stats-grid { grid-template-columns: 1fr; } }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; display: flex; align-items: baseline; gap: 8px; }
+    .stat-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 3px; }
+    .progress-bar { width: 100%; height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 9px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width 0.3s ease; }
+    .progress-fill.green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+
+    .controls-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 860px) { .controls-row { grid-template-columns: 1fr; } }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+    .date-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    input[type="date"], select, input[type="text"], textarea { font-family: var(--font); background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.84rem; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .pomodoro-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pomo-display { font-family: var(--mono); font-size: 1.7rem; font-weight: 700; color: var(--accent); }
+    .pomo-mode { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+    .pomo-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 12px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+    .tab-btn:hover { color: var(--text); background: var(--bg-soft); transform: none; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Shared Note Cards */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 0.98rem; font-weight: 700; margin: 18px 0 9px; color: var(--primary); }
+    .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .card ul, .card ol { padding-left: 20px; color: var(--text-muted); font-size: 0.89rem; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .card strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .visual-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
+    @media (max-width: 860px) { .visual-split { grid-template-columns: 1fr; } }
+
+    .story-box { background: var(--bg-elev); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 13px 16px; margin-bottom: 12px; }
+    .story-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+
+    .formula-box { background: var(--bg-elev); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px 15px; margin: 12px 0; font-family: var(--mono); font-size: 0.85rem; color: var(--text); overflow-x: auto; line-height: 1.7; white-space: pre-wrap; }
+    .formula-box .f-label { display: block; font-family: var(--font); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+
+    .callout { background: var(--bg-soft); border-left: 3px solid var(--warning); border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; font-size: 0.86rem; color: var(--text-muted); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .callout.success { border-left-color: var(--success); background: var(--success-soft); color: var(--text); }
+
+    .diagram-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .diagram-box svg { width: 100%; height: auto; max-height: 235px; display: block; margin: 0 auto; }
+    .diagram-caption { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
+
+    .step-timeline { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .t-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .t-num { font-family: var(--mono); font-size: 0.74rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); padding: 3px 8px; border-radius: 7px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .t-body { font-size: 0.87rem; color: var(--text-muted); }
+
+    /* Planner & Syllabus styles */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 0.78rem; padding: 5px 11px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted); cursor: pointer; }
+    .chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+
+    .days-grid { display: flex; flex-direction: column; gap: 13px; }
+    .day-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .day-card.completed-day { border-color: rgba(74, 222, 128, 0.45); }
+    .day-header { padding: 15px 19px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; background: rgba(255, 255, 255, 0.015); border-bottom: 1px solid var(--border); }
+    .day-title-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .day-badge { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); }
+    .day-title { font-size: 1.02rem; font-weight: 700; }
+    .day-date { font-size: 0.8rem; color: var(--text-muted); }
+    .day-meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.kritik { background: var(--danger-soft); color: var(--danger); }
+    .tag.yuksek { background: var(--warning-soft); color: var(--warning); }
+    .tag.orta { background: var(--accent-soft); color: var(--accent); }
+    .tag.tamam { background: var(--success-soft); color: var(--success); }
+    .day-body { padding: 14px 19px 18px; }
+    .day-body.collapsed { display: none; }
+    .day-tip { font-size: 0.84rem; color: var(--text-muted); background: var(--bg-soft); border-left: 3px solid var(--primary); padding: 9px 12px; border-radius: 0 8px 8px 0; margin-bottom: 13px; }
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 13px; border-radius: var(--radius-sm); background: var(--bg-elev); border: 1px solid var(--border); }
+    .task-item.done { opacity: 0.68; border-color: rgba(74, 222, 128, 0.3); }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
+    .task-checkbox { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+    .task-content { flex: 1; }
+    .task-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .task-text { font-size: 0.91rem; font-weight: 600; }
+    .task-badges { display: flex; align-items: center; gap: 6px; }
+    .mini-pill { font-family: var(--mono); font-size: 0.7rem; padding: 2px 7px; border-radius: 6px; background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+    .task-desc { font-size: 0.81rem; color: var(--text-muted); margin-top: 3px; }
+    .day-note-box { margin-top: 13px; }
+    .day-note-box textarea { width: 100%; min-height: 50px; resize: vertical; font-size: 0.82rem; }
+
+    .syllabus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .week-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow); }
+    .week-card.final-core { border-top: 3px solid var(--primary); }
+    .week-head { display: flex; align-items: center; justify-content: space-between; }
+    .week-num { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+    .week-title { font-size: 0.95rem; font-weight: 700; }
+    .topic-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--border); font-size: 0.83rem; }
+    .status-btn { font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; white-space: nowrap; }
+    .status-0 { background: var(--bg-soft); color: var(--text-muted); }
+    .status-1 { background: var(--warning-soft); color: var(--warning); border-color: rgba(245, 158, 11, 0.4); }
+    .status-2 { background: var(--success-soft); color: var(--success); border-color: rgba(74, 222, 128, 0.38); }
+
+    /* Tables & Code */
+    .table-wrap { overflow-x: auto; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { font-family: var(--mono); text-align: center; }
+    td.cell-hi { background: var(--primary-soft); color: var(--primary); font-weight: 800; outline: 2px solid var(--primary); }
+    td.cell-ref { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    td.cell-ok { background: var(--success-soft); color: var(--success); font-weight: 800; }
+
+    code { font-family: var(--mono); font-size: 0.81rem; background: var(--bg-soft); padding: 2px 6px; border-radius: 5px; color: var(--accent); }
+    pre.code-block { font-family: var(--mono); font-size: 0.79rem; background: var(--bg); border: 1px solid var(--border); padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 10px 0; color: var(--text); line-height: 1.55; }
+    .o-good { color: var(--success); font-family: var(--mono); font-weight: 700; }
+    .o-mid  { color: var(--warning); font-family: var(--mono); font-weight: 700; }
+    .o-bad  { color: var(--danger); font-family: var(--mono); font-weight: 700; }
+
+    /* Interactive Players (Sorting & DP) */
+    .player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--bg-elev); border: 1px solid var(--primary-border); border-radius: 10px; margin-bottom: 12px; }
+    .player-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .step-counter { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--primary); padding: 4px 10px; background: var(--primary-soft); border-radius: 999px; }
+    .narrative-box { background: var(--bg-elev); border: 1px solid var(--border-strong); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px 15px; margin-bottom: 12px; font-size: 0.89rem; }
+    .narrative-box h4 { font-size: 0.93rem; color: var(--primary); margin-bottom: 4px; }
+    .narrative-box p { margin: 0; color: var(--text); }
+
+    .bars-stage { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 170px; padding: 18px 14px 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 52px; }
+    .bar-rect { width: 100%; border-radius: 7px 7px 3px 3px; background: var(--bg-soft); border: 2px solid var(--border-strong); display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; font-family: var(--mono); font-weight: 800; font-size: 0.86rem; color: var(--text); transition: all 0.2s; }
+    .bar-rect.cmp { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .bar-rect.swp { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .bar-rect.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .bar-idx { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); }
+
+    /* Accordion & Quiz */
+    details.example-acc { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; }
+    details.example-acc summary { padding: 12px 15px; cursor: pointer; font-weight: 700; font-size: 0.91rem; background: rgba(255, 255, 255, 0.015); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    details.example-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+    details.example-acc .acc-body { padding: 14px 16px; }
+
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .quiz-q { font-weight: 700; font-size: 0.91rem; }
+    .quiz-a { display: none; font-size: 0.84rem; color: var(--text-muted); background: var(--bg-soft); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--success); }
+    .quiz-card.revealed .quiz-a { display: block; }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--bg-card); color: var(--text); border: 1px solid var(--primary); padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.2s ease; z-index: 999; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .course-nav, .top-actions, .controls-row, .tabs, .filter-bar, .toast, button { display: none !important; }
+      .tab-content { display: block !important; margin-bottom: 24px; }
+      .day-body.collapsed { display: block !important; }
+      .day-card, .week-card, .card, .stat-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- COURSE SWITCHER -->
+    <nav class="course-nav">
+      <div class="course-links">
+        <a class="course-link active" href="index.html">📘 BİL 2011 · Algoritmalar ve Veri Yapıları</a>
+        <a class="course-link" href="sayisal.html">📐 BİL 2013 · Sayısal Çözümleme</a>
+        <a class="course-link" href="cizge.html">🕸️ BİL 2009 · Çizge Kuramı</a>
+      </div>
+      <span class="course-nav-meta">DEÜ · 2026–2027 Güz · Finaller Hub</span>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="course-pill">BİL 2011</span>
+          Algoritmalar ve Veri Yapıları — Final Programı &amp; Ders Notları
+        </h1>
+        <p>Hafta 1–15 sıfırdan konu anlatımı, canlı Sıralama &amp; DP oynatıcıları, çalışma programı ve Pomodoro</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn">☀️ Açık Tema</button>
+        <button id="exportBtn">💾 Yedekle</button>
+        <button id="importBtn">📂 Yükle</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+        <button onclick="window.print()">🖨️ Yazdır</button>
+        <button id="resetBtn" class="danger">↺ Sıfırla</button>
+      </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Genel Plan İlerlemesi</div>
+        <div class="stat-value"><span id="statOverallPct">0%</span></div>
+        <div class="stat-sub"><span id="statTasksDone">0</span> / <span id="statTasksTotal">0</span> görev tamamlandı</div>
+        <div class="progress-bar"><div class="progress-fill" id="barOverall" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Final Çekirdek (H10–H15)</div>
+        <div class="stat-value"><span id="statCorePct">0%</span></div>
+        <div class="stat-sub">En yüksek sınav ağırlıklı konular</div>
+        <div class="progress-bar"><div class="progress-fill green" id="barCore" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Konu Ustalığı (H1–H15)</div>
+        <div class="stat-value"><span id="statTopicsMastered">0</span><span style="font-size:0.95rem;color:var(--text-muted);font-weight:600">/ <span id="statTopicsTotal">0</span></span></div>
+        <div class="stat-sub"><span id="statTopicsReview">0</span> konu tekrar bekliyor</div>
+        <div class="progress-bar"><div class="progress-fill" id="barTopics" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sınava Kalan Süre</div>
+        <div class="stat-value" id="statDaysLeft">—</div>
+        <div class="stat-sub" id="statExamInfo">Sınav tarihini seç</div>
+        <div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div>
+      </div>
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="controls-row">
+      <div class="panel date-controls">
+        <div class="field"><label for="startDate">Başlangıç Tarihi</label><input type="date" id="startDate" /></div>
+        <div class="field"><label for="examDate">Final Sınav Tarihi</label><input type="date" id="examDate" /></div>
+        <div class="field">
+          <label for="planMode">Program Temposu</label>
+          <select id="planMode">
+            <option value="7">7 Günlük Dengeli Plan</option>
+            <option value="5">5 Günlük Yoğun Sprint</option>
+            <option value="10">10 Günlük Rahat Plan</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel pomodoro-box">
+        <div>
+          <div class="pomo-mode" id="pomoLabel">ODAK SEANSI · 25 DK</div>
+          <div class="pomo-display" id="pomoTime">25:00</div>
+        </div>
+        <div class="pomo-btns">
+          <button id="pomoStart" class="primary sm">▶ Başlat</button>
+          <button id="pomoReset" class="sm">↺ Sıfırla</button>
+          <button id="pomoSwitch" class="sm">⏱ 50/10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS (NOTES + PLANNER!) -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="notes-sort">🔀 1. Sıralama (H10–11, H13)</button>
+      <button class="tab-btn" data-tab="notes-bt">♛ 2. Backtracking (H12)</button>
+      <button class="tab-btn" data-tab="notes-dp">🎒 3. Dinamik Prog. (H13–14)</button>
+      <button class="tab-btn" data-tab="notes-graph">🌐 4. Floyd, Dijkstra &amp; P/NP (H14–15)</button>
+      <button class="tab-btn" data-tab="notes-ds">🧱 5. Temel Yapılar &amp; BST (H1–7)</button>
+      <button class="tab-btn" data-tab="cheatsheet">⚡ Big-O &amp; 12 Kart</button>
+      <button class="tab-btn" data-tab="plan">📅 Çalışma Programı</button>
+      <button class="tab-btn" data-tab="syllabus">📚 Müfredat (H1–15)</button>
+    </nav>
+
+    <!-- ==================== TAB 1: SORTING NOTES + LIVE PLAYER ==================== -->
+    <section id="tab-notes-sort" class="tab-content active">
+      <div class="card">
+        <h2>🎬 Adım Adım Canlı Sıralama Oynatıcısı (Tıkla &amp; İzle!) <span class="tag kritik">Hafta 10–11 &amp; 13</span></h2>
+        <p>Bir sıralama algoritması seç ve <strong>▶ Sonraki Adım</strong>’a basarak her karşılaştırmayı, takası, pivot bölmeyi ve dizinin nasıl adım adım sıralandığını canlı izle!</p>
+
+        <div class="player-bar">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <select id="sortAlgo">
+              <option value="insertion">1. Insertion Sort (Araya Ekleme · H10)</option>
+              <option value="bubble">2. Bubble Sort (Kabarcık · H11)</option>
+              <option value="selection">3. Selection Sort (Seçmeli · H11)</option>
+              <option value="quick">4. Quick Sort — Lomuto Partition (H13)</option>
+              <option value="heap">5. Heap Sort — Build-Heap &amp; Sıralama (H13)</option>
+            </select>
+            <button id="sPrev" class="sm">◀ Önceki</button>
+            <button id="sNext" class="primary sm">▶ Sonraki Adım</button>
+            <button id="sAll" class="sm">⏩ Sona Atla</button>
+            <button id="sReset" class="sm">↺ Sıfırla</button>
+          </div>
+          <span class="step-counter" id="sCounter">Adım 0 / 0</span>
+        </div>
+
+        <div class="bars-stage" id="sortBars"></div>
+        <div class="narrative-box" id="sortNarrative"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔀 6 Sıralama Algoritması — Sıfırdan Mantık &amp; Sınav Trace’leri</h2>
+
+        <details class="example-acc" open>
+          <summary>1. Insertion Sort (H10), Bubble Sort &amp; Selection Sort (H11) — 1 Dakikada Farkları</summary>
+          <div class="acc-body">
+            <div class="grid-3">
+              <div class="story-box" style="margin:0">
+                <div class="story-title">Insertion Sort (İskambil Kartları)</div>
+                <p style="margin:0">Sol taraf her zaman <strong>sıralı</strong> kabul edilir. Sağdan yeni elemanı (<code>key</code>) al, kendisinden büyük olanları 1 sağa kaydır ve doğru boşluğa oturt! Neredeyse sıralı dizide <strong><code>O(n)</code></strong> sürer; kararlı (stable) ve yerindedir (<code>O(1)</code>).</p>
+              </div>
+              <div class="story-box" style="margin:0">
+                <div class="story-title">Bubble Sort (Ağır Taş Sona Çöker)</div>
+                <p style="margin:0">Yan yana komşuları (<code>a[j] &gt; a[j+1]</code>) karşılaştırıp takaslar. Her turda <strong>en büyük eleman en sağa</strong> oturur. Hiç takas yapılmayan turda durursan (<code>swapped</code> bayrağı) en iyi durum <strong><code>O(n)</code></strong> olur.</p>
+              </div>
+              <div class="story-box" style="margin:0">
+                <div class="story-title">Selection Sort (En Küçüğü Seç &amp; Başa Al)</div>
+                <p style="margin:0">Sırasız kısımdaki <strong>minimum elemanı</strong> tarayıp bulur ve en başa tek takasla (swap) koyar! Her durumda (sıralı olsa bile!) <strong><code>O(n²)</code></strong> karşılaştırma yapar ama toplamda en fazla <code>n−1</code> takas yapar. Kararsızdır.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <strong>Örnek Dizi <code>[7, 3, 5, 2]</code> üzerinde 1. Geçiş (Pass 1) Farkı:</strong><br>
+              • <strong>Insertion:</strong> <code>3</code>’ü sola al → <code>[3, 7 | 5, 2]</code> &nbsp;|&nbsp; <strong>Bubble:</strong> <code>7</code> en sona kayar → <code>[3, 5, 2 | 7]</code> &nbsp;|&nbsp; <strong>Selection:</strong> min=<code>2</code> başa gelir → <code>[2 | 3, 5, 7]</code>!
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc" open>
+          <summary>2. Merge Sort (H11 — Böl ve Yönet · Her Durumda O(n log n))</summary>
+          <div class="acc-body">
+            <div class="visual-split">
+              <div>
+                <p><strong>Mantık:</strong> Diziyi sürekli ortadan <strong>ikiye böl</strong> (tek eleman kalana kadar — tek eleman zaten sıralıdır!), sonra komşu sıralı yarıları <strong>fermuar gibi birleştir (<code>merge</code>)</strong>!</p>
+                <div class="formula-box"><span class="f-label">Özyineleme Bağıntısı &amp; Özellikler</span>T(n) = 2·T(n/2) + O(n)  ⇒  Her durumda Θ(n log n)!
+• Bellek: O(n) ek dizi gerektirir (yerinde DEĞİL).
+• Kararlı (Stable): EVET (eşit elemanların sırası bozulmaz).</div>
+              </div>
+              <div class="diagram-box">
+                <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg">
+                  <g font-family="monospace" font-size="10.5" text-anchor="middle">
+                    <rect x="95" y="8" width="150" height="24" rx="6" fill="#212125" stroke="#e89b3c"/><text x="170" y="24" fill="#f2f1ed">38, 27, 43, 3</text>
+                    <line x1="145" y1="32" x2="90" y2="54" stroke="#74736e"/><line x1="195" y1="32" x2="250" y2="54" stroke="#74736e"/>
+                    <rect x="45" y="54" width="90" height="22" rx="6" fill="#212125" stroke="#d4a373"/><text x="90" y="69" fill="#f2f1ed">38, 27</text>
+                    <rect x="205" y="54" width="90" height="22" rx="6" fill="#212125" stroke="#d4a373"/><text x="250" y="69" fill="#f2f1ed">43, 3</text>
+                    <text x="170" y="96" fill="#4ade80" font-size="10" font-weight="bold">▼ MERGE (Sıralı Birleştir) ▼</text>
+                    <rect x="45" y="108" width="90" height="22" rx="6" fill="rgba(74,222,128,0.14)" stroke="#4ade80"/><text x="90" y="123" fill="#4ade80">27, 38</text>
+                    <rect x="205" y="108" width="90" height="22" rx="6" fill="rgba(74,222,128,0.14)" stroke="#4ade80"/><text x="250" y="123" fill="#4ade80">3, 43</text>
+                    <line x1="90" y1="130" x2="145" y2="154" stroke="#4ade80"/><line x1="250" y1="130" x2="195" y2="154" stroke="#4ade80"/>
+                    <rect x="95" y="154" width="150" height="26" rx="6" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="2"/><text x="170" y="171" fill="#4ade80" font-weight="bold">3, 27, 38, 43</text>
+                  </g>
+                </svg>
+                <div class="diagram-caption">Önce log₂n seviyede bölünür, sonra her seviyede O(n) birleştirme yapılır.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc" open>
+          <summary>3. Heap Sort &amp; Quick Sort (H13 — Finalin İki Yıldızı!)</summary>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div>
+                <h3>🏔️ Heap Sort (Max-Heap · Yerinde O(n log n))</h3>
+                <div class="formula-box"><span class="f-label">0-Tabanlı Dizi İndeks Formülleri (EZBERLE!)</span>• Sol Çocuk:  2·i + 1
+• Sağ Çocuk:  2·i + 2
+• Ebeveyn:    ⌊(i − 1) / 2⌋
+• Son iç düğüm (Build-Heap başlangıcı): ⌊n / 2⌋ − 1</div>
+                <ol>
+                  <li><strong>Aşama 1 — Build-Max-Heap (<code>O(n)</code>):</strong> <code>i = n/2 − 1</code>’den <code>0</code>’a kadar geriye doğru <code>heapify()</code> çağır. Artık en büyük eleman köktedir (<code>A[0]</code>)!</li>
+                  <li><strong>Aşama 2 — Sıralama (<code>O(n log n)</code>):</strong> Kökü (<code>A[0]</code>) dizinin son elemanı ile takasla, heap boyutunu 1 küçült ve <code>heapify(0)</code> yap. Tek eleman kalana kadar tekrarla!</li>
+                </ol>
+              </div>
+              <div>
+                <h3>⚡ Quick Sort (Partition &amp; Pivot Tuzağı)</h3>
+                <p>Bir <strong>pivot</strong> elemanı seç; pivottan küçükleri <strong>soluna</strong>, büyükleri <strong>sağına</strong> topla (<strong>Partition</strong> — <code>O(n)</code>). Artık pivot <em>nihai kesin yerindedir!</em> Sonra sol ve sağ parçaya aynı işlemi özyinelemeli uygula.</p>
+                <div class="callout danger">
+                  <strong>⚠️ Sınavda En Çok Sorulan Quick Sort Sorusu:</strong><br>
+                  <em>"Quick Sort ne zaman <code>O(n²)</code> (en kötü durum) olur?"</em><br>
+                  Dizi zaten <strong>sıralı (veya ters sıralı)</strong> iken pivot hep ilk/son eleman seçilirse dizi <code>(n−1)</code> ve <code>0</code> diye dengesiz bölünür → <code>T(n) = T(n−1) + O(n) = O(n²)</code>! Çözüm: Rastgele pivot veya <em>Median-of-Three</em>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BACKTRACKING (H12) ==================== -->
+    <section id="tab-notes-bt" class="tab-content">
+      <div class="card">
+        <h2>♛ Backtracking (Geri İzleme) — N-Vezir, Kale, Fil, Kombinasyon &amp; Permütasyon <span class="tag kritik">Hafta 12</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Sıfırdan Mantık — Kaba Kuvvetten (Brute-Force) Farkı Ne?</div>
+          <p style="margin:0">Kaba kuvvet tüm olasılıkları sonuna kadar kurup en sonda kontrol eder (ör. 4-Vezirde <code>4⁴ = 256</code> dizilim). <strong>Backtracking</strong> ise her adımda "şu an kural bozuldu mu?" diye sorar; bozulduysa o dalın altındaki yüzlerce ihtimali hiç denemeden <strong>budar (pruning)</strong> ve bir adım geri döner (<strong>undo</strong>)!</p>
+        </div>
+
+        <div class="visual-split">
+          <div>
+            <pre class="code-block">// BACKTRACKING ALTIN ŞABLONU (Her soruda aynı 4 satır!)
+void backtrack(durum) {
+    if (hedefeUlasildi(durum)) { yazdir(durum); return; }
+    for (aday : secenekler) {
+        if (!gecerliMi(durum, aday)) continue; // 1. BUDAMA (Pruning)
+        uygula(durum, aday);                   // 2. SEÇİMİ YAP
+        backtrack(durum);                      // 3. DERİNE İN
+        geriAl(durum, aday);                   // 4. GERİ AL (Undo!)
+    }
+}</pre>
+            <div class="formula-box"><span class="f-label">Satranç Taşları Çakışma Kuralları (Hafta 12)</span>• KALE (N-Rooks):   Sadece aynı sütun yasak: col[i] == c  (N! çözüm)
+• FİL (Bishops):    Sadece çapraz yasak:    |r − i| == |c − col[i]|
+                    (veya r+c sağ-sol çaprazı, r−c ana çaprazı)
+• N-VEZİR (Queens): İKİSİ BİRDEN yasak:
+                    col[i] == c  VEYA  |r − i| == |c − col[i]|</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <!-- 4x4 Chessboard with valid 4-Queens solution: (0,1), (1,3), (2,0), (3,2) -->
+              <g>
+                <rect x="20" y="20" width="50" height="50" fill="#212125"/><rect x="70" y="20" width="50" height="50" fill="#17171a"/>
+                <rect x="120" y="20" width="50" height="50" fill="#212125"/><rect x="170" y="20" width="50" height="50" fill="#17171a"/>
+                <rect x="20" y="70" width="50" height="50" fill="#17171a"/><rect x="70" y="70" width="50" height="50" fill="#212125"/>
+                <rect x="120" y="70" width="50" height="50" fill="#17171a"/><rect x="170" y="70" width="50" height="50" fill="#212125"/>
+                <rect x="20" y="120" width="50" height="50" fill="#212125"/><rect x="70" y="120" width="50" height="50" fill="#17171a"/>
+                <rect x="120" y="120" width="50" height="50" fill="#212125"/><rect x="170" y="120" width="50" height="50" fill="#17171a"/>
+                <rect x="20" y="170" width="50" height="50" fill="#17171a"/><rect x="70" y="170" width="50" height="50" fill="#212125"/>
+                <rect x="120" y="170" width="50" height="50" fill="#17171a"/><rect x="170" y="170" width="50" height="50" fill="#212125"/>
+                <rect x="20" y="20" width="200" height="200" fill="none" stroke="#e89b3c" stroke-width="2"/>
+              </g>
+              <g font-size="24" text-anchor="middle" fill="#4ade80">
+                <text x="95" y="54">♛</text>
+                <text x="195" y="104">♛</text>
+                <text x="45" y="154">♛</text>
+                <text x="145" y="204">♛</text>
+              </g>
+              <g font-size="10" fill="#9e9d99" font-family="monospace" text-anchor="middle">
+                <text x="45" y="14">c=0</text><text x="95" y="14">c=1</text><text x="145" y="14">c=2</text><text x="195" y="14">c=3</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">4-Vezir Çözümü: col[] = [1, 3, 0, 2]. İlk deneme (0,0) → (1,2) → satır 2’de yer yok → GERİ DÖN (backtrack)!</div>
+          </div>
+        </div>
+
+        <h3>🔄 Permütasyon vs. Kombinasyon Kodu (Tek Satır Fark!)</h3>
+        <div class="grid-2">
+          <div>
+            <p><strong>Permütasyon (<code>n!</code> — Sıra ÖNEMLİ: <code>{1,2} ≠ {2,1}</code>):</strong> Her çağrıda döngü <code>0</code>’dan başlar, daha önce kullanılanları atlamak için <code>used[]</code> dizisi tutulur!</p>
+            <pre class="code-block">void perm(int depth) {
+    if (depth == n) { yazdir(); return; }
+    for (int i = 0; i &lt; n; i++) {
+        if (used[i]) continue;
+        used[i] = 1; path[depth] = a[i];
+        perm(depth + 1);
+        used[i] = 0; // geri al!
+    }
+}</pre>
+          </div>
+          <div>
+            <p><strong>Kombinasyon (<code>C(n,k)</code> — Sıra ÖNEMSİZ: <code>{1,2} = {2,1}</code>):</strong> <code>used[]</code> gerekmez; döngü <code>start</code> indeksinden başlar ve özyinelemeye <code>i + 1</code> gönderilir!</p>
+            <pre class="code-block">void comb(int start, int depth) {
+    if (depth == k) { yazdir(); return; }
+    for (int i = start; i &lt; n; i++) {
+        path[depth] = a[i];
+        comb(i + 1, depth + 1); // hep ileri!
+    }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DYNAMIC PROGRAMMING + LIVE KNAPSACK PLAYER ==================== -->
+    <section id="tab-notes-dp" class="tab-content">
+      <div class="card">
+        <h2>🎒 Dinamik Programlama (DP) — 0/1 Knapsack &amp; Subset Sum <span class="tag kritik">Hafta 13–14</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Sıfırdan Mantık — Neden Dinamik Programlama?</div>
+          <p style="margin:0">Özyinelemeli Fibonacci <code>fib(5)</code> hesaplarken <code>fib(2)</code>’yi defalarca baştan hesaplar → <strong><code>O(2ⁿ)</code></strong> (üstel felaket!). Dinamik Programlama’nın tek sırrı: <strong>"Örtüşen alt problemlerin sonucunu bir tabloya kaydet, lazım olunca tekrar hesaplama — tablodan oku!"</strong> Böylece <code>fib(n)</code> <code>O(n)</code>’e iner. DP için 2 şart gerekir: <strong>(1) Örtüşen Alt Problemler</strong>, <strong>(2) Optimal Alt Yapı</strong>.</p>
+        </div>
+
+        <div class="formula-box"><span class="f-label">0/1 Knapsack (Sırt Çantası) Geçiş Formülü &amp; Geri İzleme</span>Her eşya için sadece 2 seçenek var: ALMA (üst hücre) veya AL (val[i] + kalan kapasitenin en iyisi)!
+
+  if (wt[i] &gt; w):   dp[i][w] = dp[i−1][w]                             // çantaya sığmıyor, mecbur alma
+  else:             dp[i][w] = max( dp[i−1][w],  val[i] + dp[i−1][w − wt[i]] )
+
+• Zaman: O(n · W) [sözde-polinom / pseudo-polynomial]   |   Bellek: O(n · W) veya 1D ile O(W)
+• Seçilen Eşyaları Bulma (Geri İzleme): Sağ-alt köşeden (i=n, w=W) yukarı çık:
+    dp[i][w] != dp[i−1][w]  ise  i. eşya ALINMIŞTIR → w = w − wt[i], i = i − 1;
+    aksi halde i. eşya ALINMAMIŞTIR → i = i − 1.</div>
+
+        <h3>🎬 Canlı 0/1 Knapsack Tablo Doldurma &amp; Geri İzleme Oynatıcısı</h3>
+        <p>Kapasite <strong><code>W = 7</code></strong>, Eşyalar: <code>E1(w=1, v=1)</code>, <code>E2(w=3, v=4)</code>, <code>E3(w=4, v=5)</code>, <code>E4(w=5, v=7)</code>. Adım adım ilerleyip her hücrenin hangi iki hücreden geldiğini gör!</p>
+
+        <div class="player-bar">
+          <div class="player-btns">
+            <button id="dpPrev" class="sm">◀ Önceki</button>
+            <button id="dpNext" class="primary sm">▶ Sonraki Hücre</button>
+            <button id="dpAll" class="sm">⏩ Tabloyu Bitir &amp; Eşyaları Seç</button>
+            <button id="dpReset" class="sm">↺ Başa Al</button>
+          </div>
+          <span class="step-counter" id="dpCounter">Adım 0 / 0</span>
+        </div>
+
+        <div class="narrative-box" id="dpNarrative"></div>
+        <div class="table-wrap" id="dpTableWrap"></div>
+
+        <div class="callout danger">
+          <strong>⚠️ Sınav Sorusu: Neden 0/1 Knapsack’te Açgözlü (Greedy: değer/ağırlık oranına göre al) Yöntem Çalışmaz?</strong><br>
+          <strong>Karşı Örnek:</strong> Kapasite <code>W = 50</code>. Eşyalar: <code>A(w=10, v=60 → oran 6)</code>, <code>B(w=20, v=100 → oran 5)</code>, <code>C(w=30, v=120 → oran 4)</code>.<br>
+          • <strong>Greedy:</strong> Önce A(10), sonra B(20) alır; kalan 20’ye C(30) sığmaz → <strong>Toplam = 160</strong>.<br>
+          • <strong>DP (Optimal):</strong> B(20) + C(30) = 50 alır → <strong>Toplam = 220!</strong> (Kesirli / Fractional Knapsack’te Greedy çalışır, 0/1’de ÇALIŞMAZ!)
+        </div>
+
+        <h3>🧩 Subset Sum (Alt Küme Toplamı · H14) — Adım Adım Boolean Tablosu</h3>
+        <p><strong>Soru:</strong> <code>A = {3, 4, 5, 2}</code> kümesinden toplamı <strong><code>S = 9</code></strong> eden bir alt küme var mı? Geçiş: <code>dp[i][s] = dp[i−1][s] || (s ≥ a[i] &amp;&amp; dp[i−1][s − a[i]])</code> (Taban: <code>dp[i][0] = T</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Eleman \ Toplam (s)</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th></tr></thead>
+            <tbody>
+              <tr><td><code>∅</code> (0 eleman)</td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td></tr>
+              <tr><td><code>+ 3</code></td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td><td class="num">F</td></tr>
+              <tr><td><code>+ 4</code></td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td></tr>
+              <tr><td><code>+ 5</code></td><td class="num cell-ok">T</td><td class="num">F</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-hi">T (4+5)</td></tr>
+              <tr><td><code>+ 2</code></td><td class="num cell-ok">T</td><td class="num">F</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T</td><td class="num cell-ok">T (3+4+2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FLOYD, DIJKSTRA & P/NP ==================== -->
+    <section id="tab-notes-graph" class="tab-content">
+      <div class="card">
+        <h2>🌐 Floyd-Warshall &amp; Dijkstra (H14) <span class="tag kritik">Final Çekirdek</span></h2>
+
+        <div class="grid-2">
+          <div class="story-box">
+            <div class="story-title">Floyd-Warshall — Tüm Çiftler Arası En Kısa Yol (O(V³))</div>
+            <p style="margin:0">Dijkstra tek bir şehirden diğerlerine yol bulurken, <strong>Floyd-Warshall aynı anda HER şehirden HER şehre</strong> en kısa yolu bulur! Mantığı DP’dir: <em>"<code>i</code>’den <code>j</code>’ye giderken ara durak olarak <code>k</code> şehrinden geçsem daha mı kısa olur?"</em><br>
+            <code>dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])</code>.<br>
+            <strong>Negatif kenarda ÇALIŞIR!</strong> Bitişte köşegende <code>dist[i][i] &lt; 0</code> varsa <strong>negatif döngü</strong> vardır.</p>
+          </div>
+          <div>
+            <pre class="code-block">// DİKKAT: k döngüsü MUTLAKA EN DIŞTA olmalı!
+for (int k = 0; k &lt; V; k++)
+  for (int i = 0; i &lt; V; i++)
+    for (int j = 0; j &lt; V; j++)
+      if (D[i][k] + D[k][j] &lt; D[i][j])
+        D[i][j] = D[i][k] + D[k][j];</pre>
+            <p style="font-size:0.84rem"><strong>Dijkstra</strong> detaylı adım adım anlatımı ve canlı simülatörü için → <a href="cizge.html" style="color:var(--primary);font-weight:700">BİL 2009 Çizge Kuramı sayfasına geç ↗</a></p>
+          </div>
+        </div>
+
+        <h3>🔢 Floyd-Warshall Adım Adım Matris Örneği (D⁽⁰⁾ → D⁽⁴⁾)</h3>
+        <p>Yönlü 4 tepeli çizge: <code>1→2 (3)</code>, <code>1→4 (7)</code>, <code>2→1 (8)</code>, <code>2→3 (2)</code>, <code>3→1 (5)</code>, <code>3→4 (1)</code>, <code>4→1 (2)</code>. Sarı hücreler o <code>k</code> adımında güncellenen yollardır:</p>
+
+        <div class="grid-3">
+          <div class="table-wrap"><table><thead><tr><th>D⁽⁰⁾ (Başla)</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody>
+            <tr><td><strong>1</strong></td><td class="num">0</td><td class="num">3</td><td class="num">∞</td><td class="num">7</td></tr>
+            <tr><td><strong>2</strong></td><td class="num">8</td><td class="num">0</td><td class="num">2</td><td class="num">∞</td></tr>
+            <tr><td><strong>3</strong></td><td class="num">5</td><td class="num">∞</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td><strong>4</strong></td><td class="num">2</td><td class="num">∞</td><td class="num">∞</td><td class="num">0</td></tr>
+          </tbody></table></div>
+
+          <div class="table-wrap"><table><thead><tr><th>D⁽¹⁾ (k=1)</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody>
+            <tr><td><strong>1</strong></td><td class="num">0</td><td class="num">3</td><td class="num">∞</td><td class="num">7</td></tr>
+            <tr><td><strong>2</strong></td><td class="num">8</td><td class="num">0</td><td class="num">2</td><td class="num cell-hi">15</td></tr>
+            <tr><td><strong>3</strong></td><td class="num">5</td><td class="num cell-hi">8</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td><strong>4</strong></td><td class="num">2</td><td class="num cell-hi">5</td><td class="num">∞</td><td class="num">0</td></tr>
+          </tbody></table></div>
+
+          <div class="table-wrap"><table><thead><tr><th>D⁽²⁾ (k=2)</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody>
+            <tr><td><strong>1</strong></td><td class="num">0</td><td class="num">3</td><td class="num cell-hi">5</td><td class="num">7</td></tr>
+            <tr><td><strong>2</strong></td><td class="num">8</td><td class="num">0</td><td class="num">2</td><td class="num">15</td></tr>
+            <tr><td><strong>3</strong></td><td class="num">5</td><td class="num">8</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td><strong>4</strong></td><td class="num">2</td><td class="num">5</td><td class="num cell-hi">7</td><td class="num">0</td></tr>
+          </tbody></table></div>
+
+          <div class="table-wrap"><table><thead><tr><th>D⁽³⁾ (k=3)</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody>
+            <tr><td><strong>1</strong></td><td class="num">0</td><td class="num">3</td><td class="num">5</td><td class="num cell-hi">6</td></tr>
+            <tr><td><strong>2</strong></td><td class="num cell-hi">7</td><td class="num">0</td><td class="num">2</td><td class="num cell-hi">3</td></tr>
+            <tr><td><strong>3</strong></td><td class="num">5</td><td class="num">8</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td><strong>4</strong></td><td class="num">2</td><td class="num">5</td><td class="num">7</td><td class="num">0</td></tr>
+          </tbody></table></div>
+
+          <div class="table-wrap"><table><thead><tr><th>D⁽⁴⁾ (FİNAL!)</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr></thead><tbody>
+            <tr><td><strong>1</strong></td><td class="num">0</td><td class="num">3</td><td class="num">5</td><td class="num">6</td></tr>
+            <tr><td><strong>2</strong></td><td class="num cell-ok">5</td><td class="num">0</td><td class="num">2</td><td class="num">3</td></tr>
+            <tr><td><strong>3</strong></td><td class="num cell-ok">3</td><td class="num cell-ok">6</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td><strong>4</strong></td><td class="num">2</td><td class="num">5</td><td class="num">7</td><td class="num">0</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧠 P, NP, NP-Hard &amp; NP-Complete — Sıfırdan Anlatım <span class="tag yuksek">Hafta 15</span></h2>
+        <div class="visual-split">
+          <div>
+            <div class="story-box">
+              <div class="story-title">Sudoku Benzetmesi (Asla Unutmayacaksın!)</div>
+              <p style="margin:0">• <strong>P (Polinom Zamanlı Çözüm):</strong> Hem çözmesi hem kontrol etmesi hızlı problemler (ör. Sıralama, En Kısa Yol, MST).<br>
+              • <strong>NP (Polinom Zamanlı DOĞRULAMA):</strong> Zor bir 100×100 Sudoku’yu <em>çözmek</em> çok zordur ama biri sana "al çözdüm" diye kağıdı verse, satır-sütun kontrolü yapıp <em>doğru mu diye kontrol etmek</em> çok hızlıdır! İşte <strong>çözümü hızlıca doğrulanabilen karar problemleri = NP</strong> (NP "Non-Polynomial" DEMEK DEĞİLDİR! <code>P ⊆ NP</code>’dir!).<br>
+              • <strong>NP-Hard:</strong> NP’deki her problemin polinom zamanda indirgenebildiği (en az NP’dekiler kadar zor) problemler (NP içinde olması şart değil, ör. Halting Problem).<br>
+              • <strong>NP-Complete:</strong> Hem <strong>NP içinde</strong> hem <strong>NP-Hard</strong> olan "NP’nin en zor boss’ları"! Birine polinom çözüm bulunursa <code>P = NP</code> olur!<br>
+              <strong>Klasik Örnekler:</strong> SAT, Subset Sum, 0/1 Knapsack (karar), TSP (Gezgin Satıcı karar), Çizge Boyama, Clique.</p>
+            </div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 320 205" xmlns="http://www.w3.org/2000/svg">
+              <!-- NP ellipse -->
+              <ellipse cx="160" cy="128" rx="118" ry="68" fill="rgba(212,163,115,0.12)" stroke="#d4a373" stroke-width="2"/>
+              <text x="64" y="136" fill="#d4a373" font-size="12" font-weight="bold">NP</text>
+              <!-- P ellipse inside NP -->
+              <ellipse cx="160" cy="152" rx="68" ry="34" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="2"/>
+              <text x="160" y="156" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="middle">P (Hızlı Çözülen)</text>
+              <!-- NP-Hard ellipse overlapping top of NP -->
+              <ellipse cx="160" cy="58" rx="108" ry="48" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2"/>
+              <text x="160" y="34" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">NP-Hard</text>
+              <!-- Intersection: NP-Complete -->
+              <text x="160" y="84" fill="#e89b3c" font-size="12" font-weight="bold" text-anchor="middle">NP-Complete</text>
+              <text x="160" y="99" fill="#a6a5a0" font-size="9.5" text-anchor="middle">(SAT, TSP, Subset Sum, Knapsack)</text>
+            </svg>
+            <div class="diagram-caption">P ≠ NP varsayımı altında karmaşıklık sınıfları Venn diyagramı.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CORE DATA STRUCTURES & BST (H1-H7) ==================== -->
+    <section id="tab-notes-ds" class="tab-content">
+      <div class="card">
+        <h2>🧱 Temel Algoritmalar &amp; Veri Yapıları — Hızlı &amp; Net Tekrar <span class="tag orta">Hafta 1–7</span></h2>
+        <div class="grid-2">
+          <div class="story-box">
+            <div class="story-title">H1–H2 · Özyineleme, OBEB, Taban Çevirme &amp; Fibonacci</div>
+            <ul style="margin-bottom:0">
+              <li><strong>Özyinelemeli Fibonacci:</strong> <code>F(n)=F(n−1)+F(n−2)</code> çağrı ağacı üstel büyür → <strong><code>O(2ⁿ)</code></strong>. Dizi (tabulation) veya 2 değişkenle döngüyle → <strong><code>O(n)</code></strong>!</li>
+              <li><strong>OBEB (Öklid):</strong> <code>obeb(a, b) = obeb(b, a % b)</code>, <code>b == 0</code> olunca sonuç <code>a</code>’dır! (Örn. <code>obeb(48, 18) → (18, 12) → (12, 6) → (6, 0) = 6</code>).</li>
+              <li><strong>Taban Çevirme (BaseX / Base 16):</strong> Sayıyı hedef tabana sürekli böl, <strong>kalanları Stack’e (LIFO) at</strong>, en sonunda Stack’ten çekerek tersten yaz! (10→A, 11→B, …, 15→F).</li>
+            </ul>
+          </div>
+
+          <div class="story-box">
+            <div class="story-title">H3–H5, H7 · Dairesel Kuyruk, Josephus &amp; Çoklu Parantez</div>
+            <ul style="margin-bottom:0">
+              <li><strong>Dairesel Kuyruk (Circular Queue · N boyut):</strong> İndeks ilerletme: <code>(i + 1) % N</code>. 1 göz boş bırakma yönteminde: <strong>Boş:</strong> <code>front == rear</code>, <strong>Dolu:</strong> <code>(rear + 1) % N == front</code>.</li>
+              <li><strong>Yusuf (Josephus) Problemi:</strong> <code>n</code> kişi çemberde, her <code>k</code>. kişi elenir → Dairesel kuyrukta <code>k−1</code> kişiyi çıkarıp arkaya ekle, <code>k</code>. kişiyi kalıcı sil!</li>
+              <li><strong>Çoklu Parantez Eşleştirme <code>() [] {}</code> (Stack):</strong> Açan parantezi <code>push</code> et; kapayan gelince yığın boşsa veya <code>top</code> uyuşmuyorsa <strong>GEÇERSİZ</strong>! Sonda yığın boş kalmalı.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>🌳 İkili Arama Ağacı (BST — Hafta 6): Dolaşma &amp; 3 Durumlu Silme!</h3>
+        <div class="visual-split">
+          <div>
+            <p><strong>BST Kuralı:</strong> Her düğüm için <strong>Sol alt ağaçtaki tüm değerler &lt; Kök &lt; Sağ alt ağaçtaki tüm değerler</strong>!</p>
+            <div class="step-timeline">
+              <div class="t-step"><span class="t-num">DOLAŞMA</span><div class="t-body">
+                • <strong>Inorder (Sol – Kök – Sağ):</strong> <code>20, 30, 40, 50, 60, 70, 80</code> → <strong>Her zaman SIRALI verir!</strong><br>
+                • <strong>Preorder (Kök – Sol – Sağ):</strong> <code>50, 30, 20, 40, 70, 60, 80</code> → Ağacı kopyalamak için.<br>
+                • <strong>Postorder (Sol – Sağ – Kök):</strong> <code>20, 40, 30, 60, 80, 70, 50</code> → Ağacı bellekten silmek için.
+              </div></div>
+              <div class="t-step"><span class="t-num">BST SİLME</span><div class="t-body">
+                <strong>Durum 1 (Yaprak / 0 çocuk):</strong> Direkt sil (örn. <code>20</code>).<br>
+                <strong>Durum 2 (1 çocuk):</strong> Çocuğunu onun yerine bağla.<br>
+                <strong>Durum 3 (2 çocuk — SINAV FAVORİSİ!):</strong> Yerine <strong>sağ alt ağacın en küçük elemanını (Inorder Successor)</strong> (örn. <code>50</code> silinirken yerine <strong><code>60</code></strong>!) kopyala, sonra <code>60</code>’ı eski yerinden sil!
+              </div></div>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#555" stroke-width="2">
+                <line x1="160" y1="32" x2="90" y2="85"/><line x1="160" y1="32" x2="230" y2="85"/>
+                <line x1="90" y1="85" x2="50" y2="148"/><line x1="90" y1="85" x2="130" y2="148"/>
+                <line x1="230" y1="85" x2="190" y2="148"/><line x1="230" y1="85" x2="270" y2="148"/>
+              </g>
+              <g fill="#17171a" stroke="#e89b3c" stroke-width="2">
+                <circle cx="160" cy="32" r="16" stroke="#f87171"/><circle cx="90" cy="85" r="15"/><circle cx="230" cy="85" r="15"/>
+                <circle cx="50" cy="148" r="15"/><circle cx="130" cy="148" r="15"/>
+                <circle cx="190" cy="148" r="15" stroke="#4ade80" fill="rgba(74,222,128,0.16)"/><circle cx="270" cy="148" r="15"/>
+              </g>
+              <g fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="monospace">
+                <text x="160" y="36">50</text><text x="90" y="89">30</text><text x="230" y="89">70</text>
+                <text x="50" y="152">20</text><text x="130" y="152">40</text>
+                <text x="190" y="152" fill="#4ade80">60</text><text x="270" y="152">80</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">50 (kırmızı) silinirse sağ alt ağacın en küçüğü 60 (yeşil — Inorder Successor) yerine geçer!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: BIG-O & 12 QUIZ ==================== -->
+    <section id="tab-cheatsheet" class="tab-content">
+      <div class="card">
+        <h2>📊 Sıralama &amp; Arama Algoritmaları Big-O Karşılaştırma Tablosu</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algoritma</th><th>Hafta</th><th>En İyi</th><th>Ortalama</th><th>En Kötü</th><th>Bellek</th><th>Kararlı</th><th>Sınav Notu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Doğrusal Arama</strong></td><td>H6</td><td class="o-good">O(1)</td><td class="o-mid">O(n)</td><td class="o-mid">O(n)</td><td><code>O(1)</code></td><td>—</td><td>Sırasız dizide çalışır</td></tr>
+              <tr><td><strong>İkili Arama (Binary)</strong></td><td>H6</td><td class="o-good">O(1)</td><td class="o-good">O(log n)</td><td class="o-good">O(log n)</td><td><code>O(1)</code></td><td>—</td><td>Dizi mutlaka sıralı olmalı</td></tr>
+              <tr><td><strong>BST (Arama/Ekleme/Silme)</strong></td><td>H6</td><td class="o-good">O(log n)</td><td class="o-good">O(log n)</td><td class="o-bad">O(n)</td><td><code>O(n)</code></td><td>—</td><td>Sıralı girişte çarpık ağaç → O(n)</td></tr>
+              <tr><td><strong>Insertion Sort</strong></td><td>H10</td><td class="o-good">O(n)</td><td class="o-bad">O(n²)</td><td class="o-bad">O(n²)</td><td><code>O(1)</code></td><td>Evet</td><td>Neredeyse sıralı dizide çok hızlı</td></tr>
+              <tr><td><strong>Bubble Sort</strong></td><td>H11</td><td class="o-good">O(n)*</td><td class="o-bad">O(n²)</td><td class="o-bad">O(n²)</td><td><code>O(1)</code></td><td>Evet</td><td>*Takas bayrağı varsa en iyi O(n)</td></tr>
+              <tr><td><strong>Selection Sort</strong></td><td>H11</td><td class="o-bad">O(n²)</td><td class="o-bad">O(n²)</td><td class="o-bad">O(n²)</td><td><code>O(1)</code></td><td>Hayır</td><td>En az swap yapan (O(n) swap)</td></tr>
+              <tr><td><strong>Merge Sort</strong></td><td>H11</td><td class="o-good">O(n log n)</td><td class="o-good">O(n log n)</td><td class="o-good">O(n log n)</td><td><code>O(n)</code></td><td>Evet</td><td>Garanti O(n log n), ek dizi ister</td></tr>
+              <tr><td><strong>Heap Sort</strong></td><td>H13</td><td class="o-good">O(n log n)</td><td class="o-good">O(n log n)</td><td class="o-good">O(n log n)</td><td><code>O(1)</code></td><td>Hayır</td><td>Build-Heap O(n), yerindedir</td></tr>
+              <tr><td><strong>Quick Sort</strong></td><td>H13</td><td class="o-good">O(n log n)</td><td class="o-good">O(n log n)</td><td class="o-bad">O(n²)</td><td><code>O(log n)</code></td><td>Hayır</td><td>Kötü pivot (sıralı dizi) → O(n²)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧠 12 Final Soru-Cevap Kartı (Kendini Test Et!)</h2>
+        <div class="filter-bar">
+          <div style="font-size:0.86rem;color:var(--text-muted)">Önce zihninden cevapla, sonra cevabı aç!</div>
+          <div class="filter-group">
+            <button id="revealAllQuiz" class="sm">Tüm Cevapları Aç</button>
+            <button id="hideAllQuiz" class="sm">Tümünü Gizle</button>
+          </div>
+        </div>
+        <div class="quiz-grid" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: DAILY PLAN (PRESERVED!) ==================== -->
+    <section id="tab-plan" class="tab-content">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button class="chip active" data-filter="all">Tümü</button>
+          <button class="chip" data-filter="pending">Tamamlanmayanlar</button>
+          <button class="chip" data-filter="core">Sadece Final Çekirdek (H10–15)</button>
+        </div>
+        <div class="filter-group">
+          <button id="expandAllBtn" class="sm">Tümünü Aç</button>
+          <button id="collapseAllBtn" class="sm">Tümünü Kapat</button>
+        </div>
+      </div>
+      <div class="days-grid" id="daysContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 8: SYLLABUS TRACKER (PRESERVED!) ==================== -->
+    <section id="tab-syllabus" class="tab-content">
+      <div class="filter-bar">
+        <div style="font-size:0.86rem;color:var(--text-muted)">
+          Her konunun sağındaki etikete tıklayarak durumunu değiştir:
+          <span class="status-btn status-0" style="cursor:default">Başlanmadı</span> →
+          <span class="status-btn status-1" style="cursor:default">Tekrar Gerekli</span> →
+          <span class="status-btn status-2" style="cursor:default">Tamamlandı</span>
+        </div>
+      </div>
+      <div class="syllabus-grid" id="syllabusContainer"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Kaydedildi</div>
+
+  <script>
+    const STORAGE_KEY = 'bil2011_final_study_v1';
+    const DEFAULT_START = '2026-12-28';
+    const DEFAULT_EXAM  = '2027-01-06';
+
+    // ==================== 1. INTERACTIVE SORTING STEP PLAYER ====================
+    const BASE_ARR = [38, 27, 43, 3, 9, 82, 10];
+    let sortSteps = [], sortIdx = 0;
+
+    function buildSortSteps(algo) {
+      const a = [...BASE_ARR];
+      const steps = [];
+      const snap = (title, desc, cmp = [], swp = [], done = []) =>
+        steps.push({ arr: [...a], title, desc, cmp: [...cmp], swp: [...swp], done: [...done] });
+
+      snap('Başlangıç Dizisi', `Sıralanacak dizi: [${a.join(', ')}]. ▶ Sonraki Adım’a basarak her adımı izleyebilirsin.`);
+
+      if (algo === 'insertion') {
+        const sorted = [0];
+        for (let i = 1; i < a.length; i++) {
+          const key = a[i];
+          snap(`Tur ${i}: key = ${key} Seçildi`, `Sol taraf [${a.slice(0, i).join(', ')}] sıralı. Şimdi a[${i}] = ${key} elemanını sol tarafta uygun yere kaydıracağız.`, [i], [], [...sorted]);
+          let j = i - 1;
+          while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            snap(`${a[j]} > ${key} → Sağa Kaydır!`, `a[${j}] = ${a[j]}, key (${key}) değerinden büyük olduğu için 1 sağa kaydırıldı.`, [j], [j + 1], []);
+            j--;
+          }
+          a[j + 1] = key;
+          sorted.push(i);
+          snap(`key = ${key} Yerine Oturdu (İndeks ${j + 1})`, `Sol taraf artık [${a.slice(0, i + 1).join(', ')}] şeklinde sıralı!`, [], [], Array.from({ length: i + 1 }, (_, k) => k));
+        }
+      } else if (algo === 'bubble') {
+        const done = [];
+        for (let i = 0; i < a.length - 1; i++) {
+          let swapped = false;
+          for (let j = 0; j < a.length - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+              const x = a[j], y = a[j + 1];
+              [a[j], a[j + 1]] = [a[j + 1], a[j]];
+              swapped = true;
+              snap(`Tur ${i + 1}: ${x} > ${y} → TAKAS!`, `Komşu elemanlar a[${j}]=${x} ve a[${j + 1}]=${y} yer değiştirdi.`, [], [j, j + 1], done);
+            } else {
+              snap(`Tur ${i + 1}: ${a[j]} ≤ ${a[j + 1]} → Değişme Yok`, `a[${j}]=${a[j]} zaten ≤ ${a[j + 1]}, takas gerekmedi.`, [j, j + 1], [], done);
+            }
+          }
+          done.push(a.length - 1 - i);
+          if (!swapped) { snap('Erken Çıkış (Hiç Takas Olmadı!)', 'Bu turda hiç takas yapılmadı → Dizi tamamen sıralı!', [], [], a.map((_, k) => k)); break; }
+        }
+        snap('Tamamlandı!', `Bubble Sort bitti: [${a.join(', ')}]`, [], [], a.map((_, k) => k));
+      } else if (algo === 'selection') {
+        const done = [];
+        for (let i = 0; i < a.length - 1; i++) {
+          let minIdx = i;
+          for (let j = i + 1; j < a.length; j++) if (a[j] < a[minIdx]) minIdx = j;
+          snap(`Tur ${i + 1}: Sırasız Kısımda Min = ${a[minIdx]} (İndeks ${minIdx})`, `[${a.slice(i).join(', ')}] içindeki en küçük eleman ${a[minIdx]} bulundu. İndeks ${i} (${a[i]}) ile takaslanacak.`, [i, minIdx], [], done);
+          if (minIdx !== i) [a[i], a[minIdx]] = [a[minIdx], a[i]];
+          done.push(i);
+          snap(`${a[i]} Kesin Yerine Oturdu!`, `İndeks ${i} kesinleşti → Sıralı sol kısım: [${a.slice(0, i + 1).join(', ')}]`, [], [i], done);
+        }
+        snap('Tamamlandı!', `Selection Sort bitti: [${a.join(', ')}]`, [], [], a.map((_, k) => k));
+      } else if (algo === 'quick') {
+        const done = new Set();
+        function qs(lo, hi) {
+          if (lo > hi) return;
+          if (lo === hi) { done.add(lo); return; }
+          const pivot = a[hi];
+          snap(`Partition [${lo}..${hi}] — Pivot = ${pivot}`, `Son eleman a[${hi}]=${pivot} pivot seçildi. ${pivot}’dan küçükleri sola toplayacağız.`, [hi], [], [...done]);
+          let i = lo - 1;
+          for (let j = lo; j < hi; j++) {
+            if (a[j] <= pivot) {
+              i++;
+              if (i !== j) {
+                [a[i], a[j]] = [a[j], a[i]];
+                snap(`a[${j}] ≤ ${pivot} → Takas (i=${i}, j=${j})`, `Pivottan küçük olduğu için sola alındı.`, [hi], [i, j], [...done]);
+              }
+            }
+          }
+          [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+          const p = i + 1;
+          done.add(p);
+          snap(`Pivot ${pivot} Kesin Yerine Oturdu (İndeks ${p})!`, `Solunda ≤ ${pivot}, sağında > ${pivot} elemanlar var.`, [], [], [...done]);
+          qs(lo, p - 1);
+          qs(p + 1, hi);
+        }
+        qs(0, a.length - 1);
+        snap('Quick Sort Tamamlandı!', `Sonuç: [${a.join(', ')}]`, [], [], a.map((_, k) => k));
+      } else if (algo === 'heap') {
+        const n = a.length;
+        const done = [];
+        function heapify(size, i, phase) {
+          let largest = i, l = 2 * i + 1, r = 2 * i + 2;
+          if (l < size && a[l] > a[largest]) largest = l;
+          if (r < size && a[r] > a[largest]) largest = r;
+          if (largest !== i) {
+            const x = a[i], y = a[largest];
+            [a[i], a[largest]] = [a[largest], a[i]];
+            snap(`${phase}: Heapify(${i}) → ${x} ↔ ${y}`, `Çocuk (${y}) ebeveynden (${x}) büyük olduğu için yukarı çıktı!`, [], [i, largest], done);
+            heapify(size, largest, phase);
+          }
+        }
+        for (let i = Math.floor(n / 2) - 1; i >= 0; i--) heapify(n, i, 'Build-Heap');
+        snap('Max-Heap Hazır! (A[0] = En Büyük)', `Kök a[0] = ${a[0]} artık dizinin en büyük elemanı! Şimdi kökü sona alıp heap’i küçülteceğiz.`, [0], [], []);
+        for (let end = n - 1; end > 0; end--) {
+          [a[0], a[end]] = [a[end], a[0]];
+          done.push(end);
+          snap(`Extract-Max: ${a[end]} Sona (İndeks ${end}) Alındı!`, `Kök sona yerleşti ve kesinleşti. Kalan [0..${end - 1}] için heapify(0) çalışacak.`, [], [0, end], done);
+          heapify(end, 0, 'Sıralama');
+        }
+        done.push(0);
+        snap('Heap Sort Tamamlandı!', `Sonuç: [${a.join(', ')}]`, [], [], a.map((_, k) => k));
+      }
+      return steps;
+    }
+
+    function renderSortStep() {
+      const st = sortSteps[sortIdx];
+      const maxVal = Math.max(...st.arr);
+      document.getElementById('sortBars').innerHTML = st.arr.map((v, i) => {
+        const h = Math.max(32, Math.round((v / maxVal) * 125));
+        const cls = st.swp.includes(i) ? 'swp' : (st.cmp.includes(i) ? 'cmp' : (st.done.includes(i) ? 'done' : ''));
+        return `<div class="bar-col"><div class="bar-rect ${cls}" style="height:${h}px">${v}</div><span class="bar-idx">[${i}]</span></div>`;
+      }).join('');
+      document.getElementById('sortNarrative').innerHTML = `<h4>${st.title}</h4><p>${st.desc}</p>`;
+      document.getElementById('sCounter').textContent = `Adım ${sortIdx} / ${sortSteps.length - 1}`;
+      document.getElementById('sPrev').disabled = sortIdx === 0;
+      document.getElementById('sNext').disabled = sortIdx === sortSteps.length - 1;
+    }
+
+    function resetSort() {
+      sortSteps = buildSortSteps(document.getElementById('sortAlgo').value);
+      sortIdx = 0;
+      renderSortStep();
+    }
+
+    // ==================== 2. INTERACTIVE 0/1 KNAPSACK DP PLAYER ====================
+    const KP_ITEMS = [
+      { name: 'E1 (w=1, v=1)', w: 1, v: 1 },
+      { name: 'E2 (w=3, v=4)', w: 3, v: 4 },
+      { name: 'E3 (w=4, v=5)', w: 4, v: 5 },
+      { name: 'E4 (w=5, v=7)', w: 5, v: 7 }
+    ];
+    const KP_W = 7;
+    let dpSteps = [], dpIdx = 0;
+
+    function buildDPSteps() {
+      const grid = Array.from({ length: 5 }, () => Array(KP_W + 1).fill(null));
+      for (let w = 0; w <= KP_W; w++) grid[0][w] = 0;
+      for (let i = 0; i <= 4; i++) grid[i][0] = 0;
+      const steps = [];
+      const clone = () => grid.map(r => [...r]);
+
+      steps.push({
+        grid: clone(), cur: null, refs: [], chosen: [],
+        title: 'Taban Durum: 0 Eşya veya 0 Kapasite = 0 Değer',
+        desc: 'İlk satır (hiç eşya yok) ve ilk sütun (kapasite 0) sıfırlarla dolduruldu. Şimdi satır satır hücreleri dolduracağız!'
+      });
+
+      for (let i = 1; i <= 4; i++) {
+        const it = KP_ITEMS[i - 1];
+        for (let w = 1; w <= KP_W; w++) {
+          const skip = grid[i - 1][w];
+          if (it.w > w) {
+            grid[i][w] = skip;
+            steps.push({
+              grid: clone(), cur: [i, w], refs: [[i - 1, w]], chosen: [],
+              title: `dp[${i}][${w}]: ${it.name} Sığmıyor (w=${it.w} > ${w})`,
+              desc: `Çanta kapasitesi ${w}, eşya ağırlığı ${it.w}’den küçük → ALAMAYIZ! Direkt üst hücreyi kopyala: dp[${i - 1}][${w}] = ${skip}.`
+            });
+          } else {
+            const take = it.v + grid[i - 1][w - it.w];
+            grid[i][w] = Math.max(skip, take);
+            steps.push({
+              grid: clone(), cur: [i, w], refs: [[i - 1, w], [i - 1, w - it.w]], chosen: [],
+              title: `dp[${i}][${w}] = max(ALMA: ${skip}, AL: ${it.v} + dp[${i - 1}][${w - it.w}]=${grid[i - 1][w - it.w]} → ${take}) = ${grid[i][w]}`,
+              desc: take > skip
+                ? `ALMAK daha kârlı! (${take} > ${skip}) → ${it.name} eklendiğinde kalan ${w - it.w} kapasitenin en iyisiyle toplam ${take} oldu.`
+                : `ALMAMAK daha iyi/eşit (${skip} ≥ ${take}) → Üst hücredeki ${skip} değerini koruyoruz.`
+            });
+          }
+        }
+      }
+
+      // Final backtrack step
+      steps.push({
+        grid: clone(), cur: [4, 7], refs: [], chosen: [[4, 7], [3, 7], [2, 3], [1, 0]],
+        title: '🎉 Geri İzleme (Backtrack): Maksimum Değer = 9 → Seçilenler: E2 (w=3, v=4) + E3 (w=4, v=5)',
+        desc: 'dp[4][7]=9 == dp[3][7]=9 → E4 ALINMADI. dp[3][7]=9 != dp[2][7]=5 → E3 ALINDI (kalan w=7−4=3)! dp[2][3]=4 != dp[1][3]=1 → E2 ALINDI (kalan w=3−3=0)! Bitti!'
+      });
+      return steps;
+    }
+
+    function renderDPStep() {
+      const st = dpSteps[dpIdx];
+      document.getElementById('dpNarrative').innerHTML = `<h4>${st.title}</h4><p>${st.desc}</p>`;
+      document.getElementById('dpCounter').textContent = `Adım ${dpIdx} / ${dpSteps.length - 1}`;
+      document.getElementById('dpPrev').disabled = dpIdx === 0;
+      document.getElementById('dpNext').disabled = dpIdx === dpSteps.length - 1;
+
+      const isPair = (arr, i, w) => arr.some(([a, b]) => a === i && b === w);
+      const header = `<tr><th>Eşya \\ Kapasite (w)</th>${Array.from({ length: KP_W + 1 }, (_, w) => `<th class="num">${w}</th>`).join('')}</tr>`;
+      const body = st.grid.map((row, i) => {
+        const label = i === 0 ? '<code>i=0</code> (∅)' : `<code>i=${i}</code> ${KP_ITEMS[i - 1].name}`;
+        return `<tr><td>${label}</td>${row.map((val, w) => {
+          let cls = 'num';
+          if (isPair(st.chosen, i, w)) cls += ' cell-ok';
+          else if (st.cur && st.cur[0] === i && st.cur[1] === w) cls += ' cell-hi';
+          else if (isPair(st.refs, i, w)) cls += ' cell-ref';
+          return `<td class="${cls}">${val === null ? '·' : val}</td>`;
+        }).join('')}</tr>`;
+      }).join('');
+      document.getElementById('dpTableWrap').innerHTML = `<table><thead>${header}</thead><tbody>${body}</tbody></table>`;
+    }
+
+    // ==================== 3. SYLLABUS, PLANNER & QUIZ DATA ====================
+    const SYLLABUS_DATA = [
+      { week: 'Hafta 1', core: false, title: 'Temel Algoritmalar & Özyineleme', topics: [{ id: 'w1_oeis', name: 'OEIS A002024 dizisi ve algoritma kurma' }, { id: 'w1_fib', name: 'Fibonacci: Özyineleme vs Statik Dizi vs Dinamik' }] },
+      { week: 'Hafta 2', core: false, title: 'Matematiksel Algoritmalar', topics: [{ id: 'w2_base', name: 'Taban Çevirme (BaseX dönüşümleri)' }, { id: 'w2_gcd', name: 'OBEB (Öklid Algoritması)' }, { id: 'w2_pascal', name: 'Pascal Üçgeni oluşturma' }] },
+      { week: 'Hafta 3', core: false, title: 'Kuyruklar (FIFO) & Josephus', topics: [{ id: 'w3_fifo', name: 'Basit Kuyruk (FIFO) & Enqueue/Dequeue' }, { id: 'w3_circ', name: 'Dairesel Kuyruk (Circular Queue)' }, { id: 'w3_josephus', name: 'Yusuf (Josephus) Problemi' }] },
+      { week: 'Hafta 4', core: false, title: 'Bağlı Liste, Öncelikli Kuyruk & Yığın', topics: [{ id: 'w4_pq', name: 'Öncelikli Kuyruk (Priority Queue)' }, { id: 'w4_sll', name: 'Tek Bağlı Liste' }, { id: 'w4_stack', name: 'Stack (LIFO) & Taban 16 çevirme' }] },
+      { week: 'Hafta 5', core: false, title: 'Yığın, İkili Ağaç & Pointer', topics: [{ id: 'w5_paren', name: 'Parantez Eşleştirme' }, { id: 'w5_bt', name: 'İkili Ağaç (BT) & Dolaşma' }, { id: 'w5_ptr', name: 'C Pointer & Struct' }] },
+      { week: 'Hafta 6', core: false, title: 'Arama Algoritmaları & BST', topics: [{ id: 'w6_lin', name: 'Doğrusal Arama' }, { id: 'w6_bin', name: 'İkili Arama (Binary Search)' }, { id: 'w6_bst', name: 'İkili Arama Ağacı (BST)' }] },
+      { week: 'Hafta 7', core: false, title: 'Çoklu Parantez Eşleştirme', topics: [{ id: 'w7_mparen', name: 'Çoklu Parantez Türleri () [] {}' }] },
+      { week: 'Hafta 8–9', core: false, title: 'Ara Sınav & Cevap Anahtarı', topics: [{ id: 'w8_midterm', name: 'Ara sınav sorularının analizi' }] },
+      { week: 'Hafta 10', core: true, title: 'Insertion Sort, Öncelikli Kuyruk & Permütasyon', topics: [{ id: 'w10_ins', name: 'Insertion Sort' }, { id: 'w10_pq', name: 'Öncelikli Kuyruk' }, { id: 'w10_perm', name: 'Permütasyon üretimi' }] },
+      { week: 'Hafta 11', core: true, title: 'Temel Sıralamalar & Merge Sort', topics: [{ id: 'w11_bub', name: 'Bubble Sort' }, { id: 'w11_sel', name: 'Selection Sort' }, { id: 'w11_merge', name: 'Merge Sort (O(n log n))' }] },
+      { week: 'Hafta 12', core: true, title: 'Backtracking (Geri İzleme)', topics: [{ id: 'w12_nqueen', name: 'N-Vezir Problemi & Budama' }, { id: 'w12_rook', name: 'Kale ve Fil yerleştirme' }, { id: 'w12_comb', name: 'Backtracking Kombinasyon & Permütasyon' }] },
+      { week: 'Hafta 13', core: true, title: 'Heap Sort, Quick Sort & DP Giriş', topics: [{ id: 'w13_heap', name: 'Heap Sort (Build-Heap, Heapify)' }, { id: 'w13_quick', name: 'Quick Sort (Partition & Worst Case)' }, { id: 'w13_dp', name: 'Dinamik Programlama: Fibonacci & Alt Kümeler' }] },
+      { week: 'Hafta 14', core: true, title: 'En Kısa Yol & Klasik DP', topics: [{ id: 'w14_dijk', name: 'Dijkstra En Kısa Yol' }, { id: 'w14_floyd', name: 'Floyd-Warshall Matrisleri' }, { id: 'w14_knap', name: '0/1 Knapsack DP & Geri İzleme' }, { id: 'w14_subsum', name: 'Subset Sum DP' }] },
+      { week: 'Hafta 15', core: true, title: 'Çizge Problemleri, P / NP & Zekâ Oyunları', topics: [{ id: 'w15_graph', name: 'Algoritmik Çizge Problemleri' }, { id: 'w15_pnp', name: 'P, NP, NP-Hard, NP-Complete' }, { id: 'w15_puzzle', name: 'Zekâ Oyunları modelleme' }] }
+    ];
+
+    const STUDY_DAYS = [
+      { id: 'day1', dayNum: 1, title: 'Temel Yapılar Tekrarı & Ara Sınav Analizi', weeks: 'Hafta 1–9', core: false, priority: 'orta', priorityLabel: 'Temel Tekrar', hours: '4 Saat', tip: 'Temel Yapılar (Sekme 5) notlarından Dairesel Kuyruk, Parantez ve BST silme kurallarını tekrar et.', tasks: [
+        { id: 'd1_t1', text: 'Özyineleme, Taban Çevirme, OBEB ve Fibonacci yaklaşımları', week: 'H1–H2', mins: '45 dk', desc: 'Özyinelemeli Fibonacci neden O(2ⁿ), DP nasıl O(n) yapar?' },
+        { id: 'd1_t2', text: 'Dairesel Kuyruk, Josephus ve Çoklu Parantez Eşleştirme', week: 'H3–H5, H7', mins: '60 dk', desc: '(rear+1)%N ve parantez yığını trace örnekleri.' },
+        { id: 'd1_t3', text: 'Tek Bağlı Liste, Pointer & BST (Inorder / 2 Çocuklu Silme)', week: 'H4–H6', mins: '75 dk', desc: 'BST Inorder Successor kuralını kağıda çiz.' },
+        { id: 'd1_t4', text: 'Ara Sınav & Cevap Anahtarı incelemesi', week: 'H8–H9', mins: '60 dk', desc: 'Hocanın soru kalıplarını not al.' }
+      ]},
+      { id: 'day2', dayNum: 2, title: 'Temel Sıralamalar, Öncelikli Kuyruk & Merge Sort', weeks: 'Hafta 10–11', core: true, priority: 'yuksek', priorityLabel: 'Yüksek Ağırlık', hours: '4.5 Saat', tip: 'Sekme 1’deki Canlı Sıralama Oynatıcısında Insertion, Bubble ve Selection’ı adım adım izle.', tasks: [
+        { id: 'd2_t1', text: 'Insertion, Bubble ve Selection Sort adım adım izleme', week: 'H10–H11', mins: '75 dk', desc: 'Best/Avg/Worst, swap sayıları ve stability.' },
+        { id: 'd2_t2', text: 'Öncelikli Kuyruk & Permütasyon üretimi', week: 'H10', mins: '60 dk', desc: 'Priority Queue ve rekürsif permütasyon kodu.' },
+        { id: 'd2_t3', text: 'Merge Sort: Bölme ağacı ve Merge işlemi', week: 'H11', mins: '90 dk', desc: 'T(n)=2T(n/2)+O(n) ve 8 elemanlı dizide trace.' },
+        { id: 'd2_t4', text: '[38, 27, 43, 3, 9, 82, 10] üzerinde 4 sıralamayı karşılaştır', week: 'H10–H11', mins: '45 dk', desc: 'Oynatıcıyla kendi el çözümünü doğrula.' }
+      ]},
+      { id: 'day3', dayNum: 3, title: 'İleri Sıralama: Heap Sort & Quick Sort', weeks: 'Hafta 13', core: true, priority: 'kritik', priorityLabel: 'Kritik Konu', hours: '4.5 Saat', tip: 'Sekme 1’deki oynatıcıdan Heap Sort ve Quick Sort (Partition) adımlarını tek tek takip et.', tasks: [
+        { id: 'd3_t1', text: 'Max-Heap, 2i+1 / 2i+2 indeksleri ve Heapify', week: 'H13', mins: '60 dk', desc: 'Build-Heap neden O(n) sürer?' },
+        { id: 'd3_t2', text: 'Heap Sort tam izleme (Build-Heap + Extract-Max)', week: 'H13', mins: '75 dk', desc: 'Ağaç + dizi gösterimini birlikte çiz.' },
+        { id: 'd3_t3', text: 'Quick Sort: Partition, pivot ve Worst-Case O(n²)', week: 'H13', mins: '90 dk', desc: 'Sıralı dizide uç pivot seçimi neden O(n²) yapar?' },
+        { id: 'd3_t4', text: 'Merge vs Heap vs Quick karşılaştırması', week: 'H11, H13', mins: '45 dk', desc: 'Bellek, stability ve worst-case garantisi.' }
+      ]},
+      { id: 'day4', dayNum: 4, title: 'Backtracking (Geri İzleme) Derinlemesine', weeks: 'Hafta 12', core: true, priority: 'kritik', priorityLabel: 'Kritik Konu', hours: '4.5 Saat', tip: 'Sekme 2’deki altın 4 satırlık şablonu ve 4-Vezir tahtasını kağıda sıfırdan yaz.', tasks: [
+        { id: 'd4_t1', text: 'Backtracking şablonu ve budama (pruning) mantığı', week: 'H12', mins: '45 dk', desc: 'Brute-force ile farkı.' },
+        { id: 'd4_t2', text: 'N-Vezir: 4-Vezir arama ağacı ve çapraz kontrolü', week: 'H12', mins: '90 dk', desc: '|r1−r2| == |c1−c2| kontrolü.' },
+        { id: 'd4_t3', text: 'Kale ve Fil yerleştirme problemleri', week: 'H12', mins: '60 dk', desc: 'Sadece satır/sütun vs sadece çapraz.' },
+        { id: 'd4_t4', text: 'Backtracking ile Kombinasyon ve Permütasyon', week: 'H12', mins: '75 dk', desc: 'used[] vs start indeksi farkı.' }
+      ]},
+      { id: 'day5', dayNum: 5, title: 'Dinamik Programlama: Knapsack & Subset Sum', weeks: 'Hafta 13–14', core: true, priority: 'kritik', priorityLabel: 'Kritik Konu', hours: '5 Saat', tip: 'Sekme 3’teki Canlı 0/1 Knapsack Oynatıcısında her hücrenin hesabını ve geri izlemeyi mutlaka tamamla!', tasks: [
+        { id: 'd5_t1', text: 'DP temelleri: Memoization vs Tabulation, Fibonacci', week: 'H13', mins: '60 dk', desc: 'Örtüşen alt problemler ve optimal alt yapı.' },
+        { id: 'd5_t2', text: '0/1 Knapsack: Tablo doldurma ve seçilen eşyaları geri izleme', week: 'H14', mins: '105 dk', desc: 'dp[i][w] != dp[i−1][w] kuralıyla eşya seçimi.' },
+        { id: 'd5_t3', text: 'Subset Sum: Boolean DP tablosu oluşturma', week: 'H14', mins: '90 dk', desc: '{3,4,5,2}, S=9 tablosunu kağıda kendin doldur.' },
+        { id: 'd5_t4', text: 'DP vs Greedy farkı (Karşı örnek üret)', week: 'H14', mins: '45 dk', desc: 'W=50 karşı örneğini ezberlemeden anla.' }
+      ]},
+      { id: 'day6', dayNum: 6, title: 'Floyd-Warshall, Dijkstra & P / NP', weeks: 'Hafta 14–15', core: true, priority: 'kritik', priorityLabel: 'Kritik Konu', hours: '5 Saat', tip: 'Sekme 4’teki D⁽⁰⁾→D⁽⁴⁾ matrislerini kağıda kendin hesapla; P/NP için Sudoku benzetmesini hatırla.', tasks: [
+        { id: 'd6_t1', text: 'Dijkstra En Kısa Yol & negatif kenar tuzağı', week: 'H14', mins: '90 dk', desc: 'BİL 2009 simülatöründen de tekrar et.' },
+        { id: 'd6_t2', text: 'Floyd-Warshall: D⁽ᵏ⁾ matrisleri ve O(V³) analizi', week: 'H14', mins: '90 dk', desc: 'k döngüsünün en dışta olma sebebi.' },
+        { id: 'd6_t3', text: 'P, NP, NP-Hard, NP-Complete kavramları', week: 'H15', mins: '75 dk', desc: 'Venn diyagramı ve klasik NP-Complete örnekleri.' },
+        { id: 'd6_t4', text: 'Hafta 15 Zekâ Oyunları incelemesi', week: 'H15', mins: '45 dk', desc: 'Durum uzayı ve strateji modelleme.' }
+      ]},
+      { id: 'day7', dayNum: 7, title: 'Karma Deneme Sınavı & Zayıf Nokta Kapatma', weeks: 'Hafta 1–15', core: true, priority: 'yuksek', priorityLabel: 'Final Provası', hours: '4 Saat', tip: 'Son gün Big-O tablosu + 12 Soru Kartı ile kendini test et ve iyi uyu!', tasks: [
+        { id: 'd7_t1', text: '90 dk karma prova (Sıralama + N-Vezir + Knapsack + Floyd + P/NP)', week: 'H10–H15', mins: '90 dk', desc: 'Notlara bakmadan çöz, sonra kontrol et.' },
+        { id: 'd7_t2', text: 'Big-O Tablosu tam tekrar (Sekme 6)', week: 'Tümü', mins: '45 dk', desc: 'Tüm karmaşıklıklar ve stability.' },
+        { id: 'd7_t3', text: '12 Final Soru Kartı (Sekme 6)', week: 'Tümü', mins: '45 dk', desc: 'Takıldığın konuya dön.' },
+        { id: 'd7_t4', text: 'Müfredat sekmesinde sarı kalanları yeşile çevir', week: 'Tümü', mins: '60 dk', desc: 'Eksik bırakma!' }
+      ]}
+    ];
+
+    const QUIZ_DATA = [
+      { tag: 'H13 · Quick Sort', q: 'Quick Sort en kötü durumda ne zaman O(n²) olur?', a: 'Dizi zaten sıralı (veya ters sıralı) iken pivot hep ilk/son eleman seçilirse (n−1) ve 0 diye dengesiz bölünür. Çözüm: Rastgele pivot veya Median-of-Three.' },
+      { tag: 'H13 · Heap Sort', q: 'Build-Heap O(n) iken tüm Heap Sort neden O(n log n) sürer?', a: 'Build-Heap aşağıdan yukarı yapıldığında yapraklar kaymaz, toplam seri O(n) yakınsar. Ama sıralamada n kez Extract-Max + Heapify (O(log n)) yapıldığı için toplam O(n log n) olur.' },
+      { tag: 'H11 · Merge vs Quick', q: 'Merge Sort ile Quick Sort arasındaki en temel 3 fark nedir?', a: '1) Merge her durumda O(n log n), Quick en kötü O(n²). 2) Merge O(n) ek bellek ister, Quick yerindedir (O(log n) yığın). 3) Merge kararlı (stable), standart Quick kararsızdır.' },
+      { tag: 'H14 · Dijkstra', q: 'Dijkstra neden negatif ağırlıklı kenarlarda hatalı çalışır?', a: 'Açgözlü olarak en küçük mesafeli düğümü kesinleştirip bir daha güncellemediği için sonradan negatif kenarla oluşacak daha kısa yolu kaçırır.' },
+      { tag: 'H14 · Floyd-Warshall', q: 'Floyd-Warshall karmaşıklığı nedir ve negatif döngü nasıl anlaşılır?', a: 'Zaman O(V³), bellek O(V²). Bitişte ana köşegende herhangi bir dist[i][i] < 0 varsa negatif döngü var demektir.' },
+      { tag: 'H14 · 0/1 Knapsack', q: '0/1 Knapsack DP O(n·W) olmasına rağmen neden sözde-polinomdur?', a: 'W kapasitesi girdide b = log₂(W) bit ile temsil edilir. W = 2ᵇ olduğundan O(n·W) = O(n·2ᵇ), yani girdi bit uzunluğuna göre üsteldir.' },
+      { tag: 'H14 · Subset Sum', q: 'Subset Sum DP geçiş bağıntısı nasıldır?', a: 'dp[i][s] = dp[i−1][s] || (s >= a[i] && dp[i−1][s − a[i]]). Taban: dp[i][0] = true.' },
+      { tag: 'H12 · Backtracking', q: 'N-Vezir’de (r, c) ile (i, col[i]) çapraz çakışma şartı nedir?', a: '|r − i| == |c − col[i]| sağlanıyorsa iki vezir aynı çaprazdadır.' },
+      { tag: 'H15 · P vs NP', q: 'NP "Polinom olmayan" mı demektir? P, NP ve NP-Complete ilişkisi nedir?', a: 'Hayır! NP = aday çözümün polinom zamanda doğrulanabildiği karar problemleridir (P ⊆ NP). NP-Complete hem NP’de hem NP-Hard olan en zor problemlerdir.' },
+      { tag: 'H3 · Dairesel Kuyruk', q: 'N boyutlu dairesel kuyrukta 1 göz boş bırakma yönteminde boş/dolu şartları nedir?', a: 'Boş: front == rear. Dolu: (rear + 1) % N == front.' },
+      { tag: 'H6 · BST', q: 'BST’de sıralı çıktı veren dolaşma hangisidir ve 2 çocuklu düğüm nasıl silinir?', a: 'Inorder (Sol–Kök–Sağ) sıralı verir. 2 çocuklu düğüm silinirken yerine sağ alt ağacın en küçüğü (Inorder Successor) veya solun en büyüğü kopyalanır.' },
+      { tag: 'H10–13 · Stability', q: 'Hangi sıralama algoritmaları kararlı (stable), hangileri kararsızdır?', a: 'Kararlı: Insertion, Bubble, Merge Sort. Kararsız: Selection, Heap, Quick Sort.' }
+    ];
+
+    // ==================== 4. STATE & UI RENDERING ====================
+    let state = { theme: 'dark', startDate: DEFAULT_START, examDate: DEFAULT_EXAM, planMode: '7', tasks: {}, notes: {}, topics: {}, collapsed: {}, filter: 'all' };
+
+    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = { ...state, ...JSON.parse(r) }; } catch (_) {} }
+    function saveState(silent = false) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (!silent) showToast('İlerleme kaydedildi ✓'); } catch (_) {} }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 1800); }
+    function formatDateTR(d) { return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short' }); }
+    function escapeHtml(s) { return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme); document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema'; }
+
+    function getDayDate(idx) {
+      const base = new Date((state.startDate || DEFAULT_START) + 'T00:00:00');
+      if (isNaN(base.getTime())) return '';
+      const mode = parseInt(state.planMode, 10) || 7;
+      let offset = idx;
+      if (mode === 5) offset = Math.floor((idx * 4) / 6);
+      else if (mode === 10) offset = Math.round((idx * 9) / 6);
+      const d = new Date(base); d.setDate(base.getDate() + offset);
+      return formatDateTR(d);
+    }
+
+    function renderStats() {
+      let tot = 0, done = 0, cTot = 0, cDone = 0;
+      STUDY_DAYS.forEach(d => d.tasks.forEach(t => { tot++; if (state.tasks[t.id]) done++; if (d.core) { cTot++; if (state.tasks[t.id]) cDone++; } }));
+      let tTot = 0, tMas = 0, tRev = 0;
+      SYLLABUS_DATA.forEach(w => w.topics.forEach(tp => { tTot++; const st = state.topics[tp.id] || 0; if (st === 2) tMas++; if (st === 1) tRev++; }));
+      const pct = tot ? Math.round((done / tot) * 100) : 0;
+      const cPct = cTot ? Math.round((cDone / cTot) * 100) : 0;
+      document.getElementById('statOverallPct').textContent = pct + '%';
+      document.getElementById('statTasksDone').textContent = done;
+      document.getElementById('statTasksTotal').textContent = tot;
+      document.getElementById('barOverall').style.width = pct + '%';
+      document.getElementById('statCorePct').textContent = cPct + '%';
+      document.getElementById('barCore').style.width = cPct + '%';
+      document.getElementById('statTopicsMastered').textContent = tMas;
+      document.getElementById('statTopicsTotal').textContent = tTot;
+      document.getElementById('statTopicsReview').textContent = tRev;
+      document.getElementById('barTopics').style.width = (tTot ? Math.round((tMas / tTot) * 100) : 0) + '%';
+
+      const exEl = document.getElementById('statDaysLeft'), infEl = document.getElementById('statExamInfo');
+      if (state.examDate) {
+        const now = new Date(); now.setHours(0, 0, 0, 0);
+        const ex = new Date(state.examDate + 'T00:00:00');
+        const diff = Math.ceil((ex - now) / 86400000);
+        exEl.textContent = diff > 0 ? diff + ' Gün' : (diff === 0 ? 'Bugün!' : 'Geçti');
+        infEl.textContent = 'Final: ' + formatDateTR(ex);
+      }
+    }
+
+    function renderDays() {
+      const box = document.getElementById('daysContainer'); box.innerHTML = '';
+      STUDY_DAYS.forEach((day, idx) => {
+        if (state.filter === 'core' && !day.core) return;
+        const vis = day.tasks.filter(t => state.filter === 'pending' ? !state.tasks[t.id] : true);
+        if (state.filter === 'pending' && !vis.length) return;
+        const doneCount = day.tasks.filter(t => state.tasks[t.id]).length;
+        const allDone = doneCount === day.tasks.length;
+        const col = !!state.collapsed[day.id];
+        const card = document.createElement('article');
+        card.className = 'day-card' + (allDone ? ' completed-day' : '');
+        card.innerHTML = `
+          <div class="day-header" data-day="${day.id}">
+            <div class="day-title-area">
+              <span class="day-badge">GÜN ${day.dayNum}</span>
+              <div><div class="day-title">${day.title}</div><div class="day-date">${getDayDate(idx)} · ${day.weeks} · ⏱ ${day.hours}</div></div>
+            </div>
+            <div class="day-meta">
+              <span class="tag ${allDone ? 'tamam' : day.priority}">${allDone ? '✓ Tamamlandı' : day.priorityLabel}</span>
+              <span class="mini-pill">${doneCount}/${day.tasks.length}</span>
+              <span style="color:var(--text-muted)">${col ? '▸' : '▾'}</span>
+            </div>
+          </div>
+          <div class="day-body ${col ? 'collapsed' : ''}">
+            <div class="day-tip">💡 <strong>Not:</strong> ${day.tip}</div>
+            <div class="task-list">
+              ${vis.map(t => {
+                const ck = !!state.tasks[t.id];
+                return `<label class="task-item ${ck ? 'done' : ''}"><input type="checkbox" class="task-checkbox" data-task="${t.id}" ${ck ? 'checked' : ''} /><div class="task-content"><div class="task-top"><span class="task-text">${t.text}</span><div class="task-badges"><span class="mini-pill">${t.week}</span><span class="mini-pill">${t.mins}</span></div></div><div class="task-desc">${t.desc}</div></div></label>`;
+              }).join('')}
+            </div>
+            <div class="day-note-box"><textarea data-note="${day.id}" placeholder="Bu güne özel notların...">${escapeHtml(state.notes[day.id] || '')}</textarea></div>
+          </div>`;
+        box.appendChild(card);
+      });
+      box.querySelectorAll('.day-header').forEach(h => h.addEventListener('click', () => { state.collapsed[h.dataset.day] = !state.collapsed[h.dataset.day]; saveState(true); renderDays(); }));
+      box.querySelectorAll('.task-checkbox').forEach(cb => cb.addEventListener('change', e => { state.tasks[e.target.dataset.task] = e.target.checked; saveState(); renderStats(); renderDays(); }));
+      box.querySelectorAll('textarea[data-note]').forEach(ta => ta.addEventListener('input', e => { state.notes[e.target.dataset.note] = e.target.value; saveState(true); }));
+    }
+
+    function renderSyllabus() {
+      const box = document.getElementById('syllabusContainer'); box.innerHTML = '';
+      const labels = ['Başlanmadı', 'Tekrar Gerekli', 'Tamamlandı'];
+      SYLLABUS_DATA.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'week-card' + (w.core ? ' final-core' : '');
+        card.innerHTML = `<div class="week-head"><span class="week-num">${w.week}</span><span class="tag ${w.core ? 'kritik' : 'orta'}">${w.core ? 'Final Çekirdek' : 'Temel'}</span></div><div class="week-title">${w.title}</div>` +
+          w.topics.map(tp => { const st = state.topics[tp.id] || 0; return `<div class="topic-row"><span>${tp.name}</span><button class="status-btn status-${st}" data-topic="${tp.id}">${labels[st]}</button></div>`; }).join('');
+        box.appendChild(card);
+      });
+      box.querySelectorAll('.status-btn').forEach(b => b.addEventListener('click', () => { state.topics[b.dataset.topic] = ((state.topics[b.dataset.topic] || 0) + 1) % 3; saveState(); renderStats(); renderSyllabus(); }));
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = QUIZ_DATA.map((item, i) => `
+        <div class="quiz-card">
+          <div><div style="margin-bottom:8px"><span class="mini-pill">${item.tag}</span></div><div class="quiz-q">${i + 1}. ${item.q}</div></div>
+          <div class="quiz-a">${item.a}</div>
+          <div><button class="sm toggle-quiz">👁️ Cevabı Göster</button></div>
+        </div>`).join('');
+      box.querySelectorAll('.toggle-quiz').forEach(btn => btn.addEventListener('click', () => {
+        const c = btn.closest('.quiz-card'); const r = c.classList.toggle('revealed');
+        btn.textContent = r ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster';
+      }));
+    }
+
+    // Pomodoro
+    let pomoCfg = { focus: 25, break: 5 }, pomoBreak = false, pomoSec = 1500, pomoInt = null;
+    function updatePomoUI() {
+      document.getElementById('pomoTime').textContent = `${String(Math.floor(pomoSec / 60)).padStart(2, '0')}:${String(pomoSec % 60).padStart(2, '0')}`;
+      document.getElementById('pomoLabel').textContent = pomoBreak ? `MOLA · ${pomoCfg.break} DK` : `ODAK SEANSI · ${pomoCfg.focus} DK`;
+      document.getElementById('pomoStart').textContent = pomoInt ? '⏸ Duraklat' : '▶ Başlat';
+    }
+
+    function init() {
+      loadState(); applyTheme();
+      const sEl = document.getElementById('startDate'), eEl = document.getElementById('examDate'), mEl = document.getElementById('planMode');
+      sEl.value = state.startDate || DEFAULT_START; eEl.value = state.examDate || DEFAULT_EXAM; mEl.value = state.planMode || '7';
+      sEl.addEventListener('change', () => { state.startDate = sEl.value; saveState(); renderDays(); });
+      eEl.addEventListener('change', () => { state.examDate = eEl.value; saveState(); renderStats(); });
+      mEl.addEventListener('change', () => { state.planMode = mEl.value; saveState(); renderDays(); });
+
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(true); });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      }));
+
+      // Sorting player
+      document.getElementById('sortAlgo').addEventListener('change', resetSort);
+      document.getElementById('sPrev').addEventListener('click', () => { if (sortIdx > 0) { sortIdx--; renderSortStep(); } });
+      document.getElementById('sNext').addEventListener('click', () => { if (sortIdx < sortSteps.length - 1) { sortIdx++; renderSortStep(); } });
+      document.getElementById('sAll').addEventListener('click', () => { sortIdx = sortSteps.length - 1; renderSortStep(); });
+      document.getElementById('sReset').addEventListener('click', () => { sortIdx = 0; renderSortStep(); });
+      resetSort();
+
+      // DP player
+      dpSteps = buildDPSteps();
+      document.getElementById('dpPrev').addEventListener('click', () => { if (dpIdx > 0) { dpIdx--; renderDPStep(); } });
+      document.getElementById('dpNext').addEventListener('click', () => { if (dpIdx < dpSteps.length - 1) { dpIdx++; renderDPStep(); } });
+      document.getElementById('dpAll').addEventListener('click', () => { dpIdx = dpSteps.length - 1; renderDPStep(); });
+      document.getElementById('dpReset').addEventListener('click', () => { dpIdx = 0; renderDPStep(); });
+      renderDPStep();
+
+      // Filters & Quiz
+      document.querySelectorAll('.chip[data-filter]').forEach(ch => ch.addEventListener('click', () => { document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active')); ch.classList.add('active'); state.filter = ch.dataset.filter; renderDays(); }));
+      document.getElementById('expandAllBtn').addEventListener('click', () => { STUDY_DAYS.forEach(d => state.collapsed[d.id] = false); saveState(true); renderDays(); });
+      document.getElementById('collapseAllBtn').addEventListener('click', () => { STUDY_DAYS.forEach(d => state.collapsed[d.id] = true); saveState(true); renderDays(); });
+      document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-quiz').textContent = '🙈 Cevabı Gizle'; }));
+      document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-quiz').textContent = '👁️ Cevabı Göster'; }));
+
+      // Pomodoro
+      document.getElementById('pomoStart').addEventListener('click', () => {
+        if (pomoInt) { clearInterval(pomoInt); pomoInt = null; updatePomoUI(); return; }
+        pomoInt = setInterval(() => {
+          if (pomoSec > 0) { pomoSec--; updatePomoUI(); }
+          else { clearInterval(pomoInt); pomoInt = null; pomoBreak = !pomoBreak; pomoSec = (pomoBreak ? pomoCfg.break : pomoCfg.focus) * 60; updatePomoUI(); showToast(pomoBreak ? '🎉 Mola zamanı!' : '🔔 Yeni odak seansı!'); }
+        }, 1000);
+        updatePomoUI();
+      });
+      document.getElementById('pomoReset').addEventListener('click', () => { clearInterval(pomoInt); pomoInt = null; pomoBreak = false; pomoSec = pomoCfg.focus * 60; updatePomoUI(); });
+      document.getElementById('pomoSwitch').addEventListener('click', e => { clearInterval(pomoInt); pomoInt = null; pomoBreak = false; if (pomoCfg.focus === 25) { pomoCfg = { focus: 50, break: 10 }; e.target.textContent = '⏱ 25/5'; } else { pomoCfg = { focus: 25, break: 5 }; e.target.textContent = '⏱ 50/10'; } pomoSec = pomoCfg.focus * 60; updatePomoUI(); });
+
+      // Export / Import / Reset
+      document.getElementById('exportBtn').addEventListener('click', () => { const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'bil2011_yedek.json'; a.click(); URL.revokeObjectURL(a.href); showToast('Yedek indirildi 💾'); });
+      const imp = document.getElementById('importFile');
+      document.getElementById('importBtn').addEventListener('click', () => imp.click());
+      imp.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = { ...state, ...JSON.parse(r.result) }; saveState(true); applyTheme(); renderStats(); renderDays(); renderSyllabus(); showToast('Yedek yüklendi ✓'); } catch { showToast('Geçersiz JSON!'); } }; r.readAsText(f); e.target.value = ''; });
+      document.getElementById('resetBtn').addEventListener('click', () => { if (!confirm('Tüm işaretlemeler sıfırlansın mı?')) return; state.tasks = {}; state.notes = {}; state.topics = {}; state.collapsed = {}; saveState(true); renderStats(); renderDays(); renderSyllabus(); showToast('Sıfırlandı'); });
+
+      updatePomoUI(); renderStats(); renderDays(); renderSyllabus(); renderQuiz();
+    }
+    init();
+  </script>
+</body>
+</html>
