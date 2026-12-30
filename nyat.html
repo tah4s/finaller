@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİL 2015 — Nesneye Yönelik Analiz ve Tasarım | Kapsamlı Final Rehberi</title>
+  <style>
+    :root {
+      --bg: #0b0b0c; --bg-elev: #121214; --bg-card: #17171a; --bg-card-hover: #1f1f23;
+      --bg-soft: #212125; --border: #2b2b30; --border-strong: #3d3d44;
+      --text: #f2f1ed; --text-muted: #a6a5a0; --text-dim: #74736e;
+      --primary: #e89b3c; --primary-ink: #121110; --primary-soft: rgba(232,155,60,0.14);
+      --primary-border: rgba(232,155,60,0.36); --primary-hover: #f3ae55;
+      --accent: #d4a373; --accent-soft: rgba(212,163,115,0.14);
+      --success: #4ade80; --success-soft: rgba(74,222,128,0.14);
+      --warning: #f59e0b; --warning-soft: rgba(245,158,11,0.15);
+      --danger: #f87171; --danger-soft: rgba(248,113,113,0.15);
+      --shadow: 0 10px 28px rgba(0,0,0,0.45); --radius: 14px; --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f4ef; --bg-elev: #ffffff; --bg-card: #ffffff; --bg-card-hover: #faf8f4;
+      --bg-soft: #efeae0; --border: #e2dbd0; --border-strong: #c9bfb0;
+      --text: #1c1917; --text-muted: #57534e; --text-dim: #78716c;
+      --primary: #c26d14; --primary-ink: #ffffff; --primary-soft: rgba(194,109,20,0.11);
+      --primary-border: rgba(194,109,20,0.32); --primary-hover: #a65b0e;
+      --accent: #9a5b25; --accent-soft: rgba(154,91,37,0.11);
+      --success: #15803d; --success-soft: rgba(21,128,61,0.12);
+      --warning: #b45309; --warning-soft: rgba(180,83,9,0.12);
+      --danger: #dc2626; --danger-soft: rgba(220,38,38,0.1);
+      --shadow: 0 6px 20px rgba(28,25,23,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 18px 18px 72px; }
+
+    .course-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; }
+    .course-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .course-link { text-decoration: none; color: var(--text-muted); font-size: 0.81rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; border: 1px solid transparent; transition: all 0.15s; }
+    .course-link:hover { background: var(--bg-soft); color: var(--text); }
+    .course-link.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .course-nav-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); }
+
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 24px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elev)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-pill { font-family: var(--mono); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-weight: 600; }
+    .brand p { color: var(--text-muted); font-size: 0.87rem; margin-top: 4px; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button { font-family: var(--font); font-size: 0.83rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    button:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .checklist-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (max-width: 960px) { .checklist-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .checklist-strip { grid-template-columns: repeat(2, 1fr); } }
+    .topic-check { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .topic-check.done { border-color: rgba(74,222,128,0.45); background: var(--success-soft); }
+    .topic-check input { width: 16px; height: 16px; accent-color: var(--success); }
+    .topic-check span { font-size: 0.79rem; font-weight: 600; line-height: 1.25; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 12px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+    .tab-btn:hover { color: var(--text); background: var(--bg-soft); transform: none; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 1.14rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 0.98rem; font-weight: 700; margin: 18px 0 9px; color: var(--primary); }
+    .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .card ul, .card ol { padding-left: 20px; color: var(--text-muted); font-size: 0.89rem; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .card strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 13px; }
+    .visual-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
+    @media (max-width: 860px) { .visual-split { grid-template-columns: 1fr; } }
+
+    .story-box { background: var(--bg-elev); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 13px 16px; margin-bottom: 12px; }
+    .story-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+
+    .formula-box { background: var(--bg-elev); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px 15px; margin: 12px 0; font-family: var(--mono); font-size: 0.84rem; color: var(--text); overflow-x: auto; line-height: 1.7; white-space: pre-wrap; }
+    .formula-box .f-label { display: block; font-family: var(--font); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+
+    .callout { background: var(--bg-soft); border-left: 3px solid var(--warning); border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; font-size: 0.86rem; color: var(--text-muted); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .callout.success { border-left-color: var(--success); background: var(--success-soft); color: var(--text); }
+
+    .diagram-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .diagram-box svg { width: 100%; height: auto; max-height: 250px; display: block; margin: 0 auto; }
+    .diagram-caption { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
+
+    .src-badge { font-family: var(--mono); font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--accent); border: 1px solid var(--border); font-weight: 600; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.kritik { background: var(--danger-soft); color: var(--danger); }
+    .tag.yuksek { background: var(--warning-soft); color: var(--warning); }
+    .tag.tamam { background: var(--success-soft); color: var(--success); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0; background: var(--bg-elev); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: var(--mono); font-size: 0.81rem; background: var(--bg-soft); color: var(--accent); padding: 2px 6px; border-radius: 5px; }
+    pre.code-block { font-family: var(--mono); font-size: 0.78rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; color: var(--text); line-height: 1.55; margin: 9px 0; }
+    .ok { color: var(--success); font-weight: 700; }
+    .no { color: var(--danger); font-weight: 700; }
+    .hi { color: var(--primary); font-weight: 700; }
+
+    details.example-acc { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 11px; overflow: hidden; }
+    details.example-acc summary { padding: 12px 15px; cursor: pointer; font-weight: 700; font-size: 0.9rem; background: rgba(255,255,255,0.015); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    details.example-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+    details.example-acc .acc-body { padding: 14px 16px; }
+
+    /* Interactive Scenario Trainer */
+    .scenario-box { background: var(--bg-elev); border: 1px solid var(--primary-border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+    .scenario-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-top: 12px; }
+    .opt-btn { text-align: left; justify-content: flex-start; padding: 10px 13px; background: var(--bg-soft); border: 1px solid var(--border-strong); font-size: 0.85rem; }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .quiz-q { font-weight: 700; font-size: 0.9rem; }
+    .quiz-a { display: none; font-size: 0.84rem; color: var(--text-muted); background: var(--bg-soft); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--success); }
+    .quiz-card.revealed .quiz-a { display: block; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .course-nav, .top-actions, .tabs, .checklist-strip, button { display: none !important; }
+      .tab-content { display: block !important; }
+      .card, details.example-acc { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 5-COURSE SWITCHER -->
+    <nav class="course-nav">
+      <div class="course-links">
+        <a class="course-link" href="index.html">📘 BİL 2011 · Algoritmalar</a>
+        <a class="course-link" href="sayisal.html">📐 BİL 2013 · Sayısal Çözümleme</a>
+        <a class="course-link" href="cizge.html">🕸️ BİL 2009 · Çizge Kuramı</a>
+        <a class="course-link active" href="nyat.html">🏛️ BİL 2015 · NYAT</a>
+        <a class="course-link" href="sayisaltasarim.html">🔌 BİL 2017 · Sayısal Tasarım</a>
+      </div>
+      <span class="course-nav-meta">DEÜ · 2026–2027 Güz</span>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="course-pill">BİL 2015</span>
+          Nesneye Yönelik Analiz ve Tasarım — K1–K11 Kapsamlı Rehber
+        </h1>
+        <p>Dr. Barış Tekin Tezel’in Sakai’deki 11 sunumunun (K1–K11) tamamı, <strong>Kampüs Etkinlik Sistemi</strong> vakası, kod karşılaştırmaları ve senaryo sınavı</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn">☀️ Açık Tema</button>
+        <button onclick="window.print()">🖨️ PDF Yazdır</button>
+      </div>
+    </header>
+
+    <section class="checklist-strip" id="topicChecklist">
+      <label class="topic-check"><input type="checkbox" data-k="k13" /><span>K1–K3: Süreç, OOP &amp; Use Case</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="k45" /><span>K4–K5: BCE &amp; Sequence</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="k6" /><span>K6: Durum Makineleri</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="k7" /><span>K7: Detaylı Tasarım &amp; OCL</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="k8" /><span>K8: GRASP &amp; SOLID</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="k911" /><span>K9–K11: Örüntü, Mimari, YZ</span></label>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="k13">🧱 K1–K3: Süreç, OOP, Use Case</button>
+      <button class="tab-btn" data-tab="k45">📐 K4–K5: BCE &amp; Etkileşim</button>
+      <button class="tab-btn" data-tab="k6">🔄 K6: Durum Makineleri</button>
+      <button class="tab-btn" data-tab="k7">🛠️ K7: Detaylı Tasarım</button>
+      <button class="tab-btn" data-tab="k8">⚖️ K8: GRASP &amp; SOLID</button>
+      <button class="tab-btn" data-tab="k911">🧩 K9–K11: 7 Örüntü, Mimari &amp; YZ</button>
+      <button class="tab-btn" data-tab="trainer">🎯 Senaryo Sınavı (10 Soru) &amp; 15 Kart</button>
+    </nav>
+
+    <!-- ==================== TAB 1: K1 - K3 ==================== -->
+    <section id="tab-k13" class="tab-content active">
+      <div class="card">
+        <h2>🧱 K1: Yazılım Süreçleri ve NYAT’a Giriş <span class="src-badge">K1 · 22 Slayt</span></h2>
+        <div class="story-box">
+          <div class="story-title">Dersin Ortak Vakası: Kampüs Etkinlik Sistemi</div>
+          <p style="margin:0">Tüm 11 sunumda örnekler aynı senaryo üzerinden gider: <em>Öğrenci kulüpleri etkinlik oluşturur, SKS onaylarsa yayınlanır. Öğrenciler kayıt olur, ücretli etkinlikte dış ödeme sistemi kullanılır. Kontenjan dolunca bekleme listesi açılır; iptal/değişiklikte katılımcılara bildirim gider.</em></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout success" style="margin:0">
+            <strong>Geçerleme (Validation) vs. Doğrulama (Verification):</strong><br>
+            • <strong>Geçerleme (Validation):</strong> <em>"Doğru ürünü mü yapıyoruz?"</em> — Sistem kullanıcının gerçek ihtiyacını karşılıyor mu? (Analiz &amp; kabul testi)<br>
+            • <strong>Doğrulama (Verification):</strong> <em>"Ürünü doğru mu yapıyoruz?"</em> — Kod ve tasarım belirtime/kurallara uyuyor mu? (Kod inceleme &amp; birim test)<br>
+            • <strong>İzlenebilirlik (Traceability):</strong> Gereksinim → Use Case → Sınıf → Kod → Test zincirini koparmadan bağlamak!
+          </div>
+          <div class="callout" style="margin:0">
+            <strong>Analiz vs. Tasarım &amp; Brooks (1986):</strong><br>
+            • <strong>Analiz = NE?</strong> Problem alanını teknolojiden bağımsız modeller.<br>
+            • <strong>Tasarım = NASIL?</strong> Çözüm alanını teknoloji ve kısıtlarla kurar.<br>
+            • <strong>Brooks "Gümüş Kurşun Yok":</strong> Tek bir teknoloji/yöntem 10x verim vaat edemez; çünkü yazılımın <em>özsel karmaşıklığı</em> (complexity, görünmezlik, değişebilirlik) kendi doğasındadır.
+          </div>
+        </div>
+
+        <h3>🔄 Süreç Modelleri Karşılaştırması</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Mantık</th><th>Ne Zaman Seçilir?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Şelale (Waterfall)</strong></td><td>Sıralı aşamalar (Gereksinim → Analiz → Tasarım → Kod → Test), geriye dönüş pahalı.</td><td>Kurallar kesin ve değişmiyorsa (ör. mevzuatla sabit banka faiz modülü).</td></tr>
+              <tr><td><strong>Yinelemeli &amp; Artımlı</strong></td><td><strong>Yinelemeli:</strong> Kontrollü iyileştirme. <strong>Artımlı:</strong> Her adımda çalışan yeni parça.</td><td>Gereksinimler zamanla netleşiyorsa.</td></tr>
+              <tr><td><strong>Spiral (Boehm, 1988)</strong></td><td>4 çeyrek: Hedefler → <strong>Risk Analizi</strong> → Geliştirme/Prototip → Planlama.</td><td>Yüksek riskli, belirsiz büyük projeler.</td></tr>
+              <tr><td><strong>Birleşik Süreç (UP)</strong></td><td>Use-case güdümlü, mimari merkezli, yinelemeli-artımlı (Başlangıç, Detaylandırma, İnşa, Geçiş).</td><td>Büyük nesneye yönelik kurumsal projeler.</td></tr>
+              <tr><td><strong>Çevik (Agile / Scrum)</strong></td><td>Product Backlog → Sprint (1–4 hafta) → Çalışan ürün; UML burada <strong>eskiz (sketch)</strong> amaçlı kullanılır.</td><td>Hızlı değişen pazar, mobil/web ürünleri.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧬 K2: OOP’nin 4 İlkesi, Kalıtım Tuzağı &amp; K3: Use Case / Aktivite <span class="src-badge">K2–K3</span></h2>
+        <div class="grid-2">
+          <div>
+            <h3>4 Temel OOP İlkesi (Kampüs Örneği)</h3>
+            <ul>
+              <li><strong>Soyutlama (Abstraction):</strong> Amaca uygun ayrıntıyı al, gerisini at (Etkinlik sisteminde <code>Student</code>’ın boyu değil <code>studentNo</code>’su vardır).</li>
+              <li><strong>Kapsülleme (Encapsulation):</strong> Veriyi <code>private</code> gizle (<code>- capacity</code>), kontrollü metotla eriş (<code>+ register()</code>).</li>
+              <li><strong>Kalıtım (Inheritance):</strong> Genelleme/özelleştirmenin koddaki hali (<code>PaidEvent extends Event</code>).<br>
+                <span class="no">⚠️ Kalıtım Ne Zaman YANLIŞTIR?</span> <code>Registration extends Event</code> YANLIŞTIR! Çünkü Kayıt bir Etkinlik DEĞİLDİR ("bir … dır" / <em>is-a</em> testi geçmez; rol değişiyorsa da kalıtım değil ilişki kullanılır!).</li>
+              <li><strong>Çok Biçimlilik (Polymorphism):</strong> Aynı <code>calculateFee()</code> mesajına <code>FreeEvent</code> 0, <code>PaidEvent</code> ücret döner — çağıran alt türü bilmek zorunda değildir!</li>
+            </ul>
+          </div>
+          <div>
+            <h3>K3: Gereksinimler &amp; Use Case İlişkileri (SINAV TUZAĞI!)</h3>
+            <ul>
+              <li><strong>İşlevsel:</strong> Sistem <em>ne</em> yapar ("Öğrenci bekleme listesine katılabilmeli"). <strong>İşlevsel Olmayan (NFR):</strong> <em>Ne kadar iyi</em> yapar — mutlaka <strong>ölçülebilir</strong> yazılmalı ("hızlı olmalı" ❌ → "1000 kullanıcıda ≤ 2 sn" ✓).</li>
+              <li><strong>User Story:</strong> <code>&lt;rol&gt; olarak, &lt;fayda&gt; için &lt;yetenek&gt; istiyorum.</code> + Kabul kriteri: <code>Given / When / Then</code>.</li>
+              <li><strong><code>«include»</code> (Zorunlu ortak alt akış):</strong> Ok <strong>Ana Use Case → Dahil Edilen</strong>’e gider! (<code>Register for event --«include»--&gt; Find event</code>).</li>
+              <li><strong><code>«extend»</code> (Koşullu ek davranış):</strong> Ok <strong>Ek Davranış → Ana Use Case</strong>’e gider! (<code>Pay fee --«extend»--&gt; Register for event</code>, extension point: <code>payment</code>).</li>
+              <li><strong>Aktivite Diyagramı:</strong> <strong>Merge (◇)</strong> alternatif yollardan <em>birini</em> birleştirir; <strong>Join (kalın çubuk)</strong> paralel dalların <em>hepsini</em> bekler — karıştırırsan akış kilitlenir!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: K4 - K5 ==================== -->
+    <section id="tab-k45" class="tab-content">
+      <div class="card">
+        <h2>📐 K4: Analiz Sınıf Modeli — BCE, İlişkiler &amp; CRC Kartları <span class="src-badge">K4 · 28 Slayt</span></h2>
+        <p><strong>Analiz Modeli:</strong> Teknolojiden bağımsızdır (SQL, HTTP, JSON, Java List YOK!). İyi analizin 4 ölçütü: <strong>Doğru Kapsam, Tamlık, Doğru İçerik, Tutarlılık</strong>.</p>
+
+        <h3>🎭 BCE Stereotipleri &amp; "Kim Kiminle Konuşabilir?" Kuralı</h3>
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Stereotip</th><th>Görevi</th><th>Kampüs Örneği</th></tr></thead>
+              <tbody>
+                <tr><td><strong>«boundary» (Sınır)</strong></td><td>Aktör ile sistem arası arayüz (ekran, form, dış sistem kapısı)</td><td><code>RegistrationUI</code>, <code>PaymentGatewayInterface</code></td></tr>
+                <tr><td><strong>«control» (Kontrol)</strong></td><td>Use case akışını yöneten koordinatör (genelde 1 use case = 1 kontrol)</td><td><code>RegisterControl</code>, <code>ApproveControl</code></td></tr>
+                <tr><td><strong>«entity» (Varlık)</strong></td><td>Kalıcı iş verisi ve alan kuralları</td><td><code>Event</code>, <code>Student</code>, <code>Registration</code>, <code>Club</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout danger" style="margin:0">
+            <strong>🚫 BCE İletişim Kuralları (Sınavda Kesin Sorulur!):</strong><br>
+            • <strong>Aktör → YALNIZCA Sınır (Boundary)</strong> ile konuşur! Aktör direkt Kontrol veya Varlıkla KONUŞAMAZ!<br>
+            • <strong>Sınır → Kontrol</strong> ile konuşur (Varlığa direkt gitmez!).<br>
+            • <strong>Kontrol → Sınır, Kontrol ve Varlık</strong> ile konuşur.<br>
+            • <strong>Varlık → Varlık</strong> ile konuşabilir (Sınırla konuşmaz!).<br>
+            • <strong>Altın Kural:</strong> Bir nesnenin aldığı her mesaj, o sınıfın bir <strong>işlemi (operation)</strong> olur!
+          </div>
+        </div>
+
+        <h3>🔗 Sınıf İlişkileri, Çokluk &amp; CRC Kartları</h3>
+        <div class="grid-3">
+          <div class="story-box" style="margin:0">
+            <div class="story-title">Kompozisyon (◆) vs. Agregasyon (◇)</div>
+            <p style="margin:0"><strong>Kompozisyon (Dolu Baklava ◆):</strong> Güçlü parça-bütün — bütün silinince parça da yok olur (<code>Event ◆— Session</code>, oturum etkinliksiz yaşayamaz!).<br><strong>Agregasyon (Boş Baklava ◇):</strong> Zayıf parça-bütün — parça bağımsız yaşar (<code>Club ◇— Student</code>).</p>
+          </div>
+          <div class="story-box" style="margin:0">
+            <div class="story-title">İlişki Sınıfı (Association Class)</div>
+            <p style="margin:0">Çoktan-çoğa (<code>* — *</code>) ilişkinin <em>kendisine ait nitelikleri</em> varsa (ör. <code>Student</code>–<code>Club</code> arasında <code>role</code> ve <code>startDate</code>) kesikli çizgiyle <strong><code>Membership</code></strong> ilişki sınıfı bağlanır!</p>
+          </div>
+          <div class="story-box" style="margin:0">
+            <div class="story-title">CRC Kartları (Class-Responsibility-Collaborator)</div>
+            <p style="margin:0">Üstte <strong>Sınıf adı</strong>, solda <strong>Sorumlulukları</strong> (ne bilir, ne yapar), sağda <strong>İşbirlikçileri</strong> (kiminle konuşur). Ekiple modeli ucuza test etmenin en hızlı yoludur.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎞️ K5: Etkileşim Modelleme (Sıralama &amp; İletişim Diyagramları) <span class="src-badge">K5 · 19 Slayt</span></h2>
+        <div class="visual-split">
+          <div>
+            <h3>Mesaj Ok Türleri &amp; 5 Birleşik Parça (Combined Fragments)</h3>
+            <ul>
+              <li><strong>Eşzamanlı (Synchronous — Dolu üçgen ok <code>──▶</code>):</strong> Gönderen cevap gelene kadar bekler (<code>register(e, s)</code>).</li>
+              <li><strong>Eşzamansız (Asynchronous — Açık ok <code>──&gt;</code>):</strong> Gönderen beklemeden devam eder (<code>notify(manager)</code>).</li>
+              <li><strong>Dönüş (Return — Kesikli açık ok <code>- - &gt;</code>):</strong> Sonucu geri döner.</li>
+              <li><strong>Oluşturma (<code>«create»</code>):</strong> Yeni nesne yaşam çizgisini başlatır. <strong>Yok etme:</strong> Yaşam çizgisinin sonuna büyük <code>✕</code>.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>İşleç</th><th>Anlamı</th><th>Kampüs Örneği</th></tr></thead>
+                <tbody>
+                  <tr><td><code>alt</code></td><td>Alternatif dallar (<code>if / else</code> — kesikli yatay çizgiyle bölünür)</td><td><code>[seats &gt; 0]</code> kayıt / <code>[else]</code> bekleme listesi</td></tr>
+                  <tr><td><code>opt</code></td><td>İsteğe bağlı (<code>if</code> — tek dal)</td><td><code>[event is paid]</code> ödeme al</td></tr>
+                  <tr><td><code>loop</code></td><td>Döngü (<code>for / while</code>)</td><td><code>[for each registered student]</code> bildirim at</td></tr>
+                  <tr><td><code>par</code></td><td>Paralel çalışma</td><td>Kulübe bildirim || Duyuru listesinde yayınla</td></tr>
+                  <tr><td><code>ref</code></td><td>Başka bir sıralama diyagramına referans</td><td><code>ref Pay fee</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 235" xmlns="http://www.w3.org/2000/svg">
+              <g font-family="monospace" font-size="9.5" text-anchor="middle">
+                <!-- headers -->
+                <rect x="8" y="10" width="76" height="24" rx="5" fill="#212125" stroke="#e89b3c"/><text x="46" y="25" fill="#f2f1ed">:RegUI</text>
+                <rect x="104" y="10" width="88" height="24" rx="5" fill="#212125" stroke="#e89b3c"/><text x="148" y="25" fill="#f2f1ed">:RegControl</text>
+                <rect x="212" y="10" width="62" height="24" rx="5" fill="#212125" stroke="#e89b3c"/><text x="243" y="25" fill="#f2f1ed">:Event</text>
+                <rect x="288" y="10" width="64" height="24" rx="5" fill="#212125" stroke="#4ade80"/><text x="320" y="25" fill="#4ade80">:PayGW</text>
+                <!-- lifelines -->
+                <g stroke="#555" stroke-dasharray="4 4">
+                  <line x1="46" y1="34" x2="46" y2="225"/><line x1="148" y1="34" x2="148" y2="225"/>
+                  <line x1="243" y1="34" x2="243" y2="225"/><line x1="320" y1="34" x2="320" y2="225"/>
+                </g>
+                <!-- activation bars -->
+                <rect x="144" y="52" width="8" height="150" fill="#e89b3c" opacity="0.35"/>
+                <rect x="239" y="72" width="8" height="32" fill="#d4a373" opacity="0.4"/>
+                <!-- msg 1 -->
+                <line x1="46" y1="56" x2="142" y2="56" stroke="#e89b3c" stroke-width="1.8"/>
+                <polygon points="142,56 135,52 135,60" fill="#e89b3c"/>
+                <text x="95" y="51" fill="#e89b3c">register(e,s)</text>
+                <!-- msg 2 -->
+                <line x1="152" y1="76" x2="237" y2="76" stroke="#d4a373" stroke-width="1.8"/>
+                <polygon points="237,76 230,72 230,80" fill="#d4a373"/>
+                <text x="195" y="71" fill="#d4a373">remainingSeats()</text>
+                <!-- return -->
+                <line x1="237" y1="98" x2="152" y2="98" stroke="#a6a5a0" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <text x="195" y="94" fill="#a6a5a0">seats</text>
+                <!-- opt box -->
+                <rect x="115" y="114" width="235" height="58" rx="5" fill="rgba(74,222,128,0.06)" stroke="#4ade80"/>
+                <rect x="115" y="114" width="32" height="16" fill="#4ade80"/><text x="131" y="125" fill="#121110" font-weight="bold">opt</text>
+                <text x="200" y="126" fill="#4ade80">[event is paid]</text>
+                <line x1="152" y1="146" x2="314" y2="146" stroke="#4ade80" stroke-width="1.8"/>
+                <polygon points="314,146 307,142 307,150" fill="#4ade80"/>
+                <text x="234" y="141" fill="#4ade80">pay(amount)</text>
+                <!-- return final -->
+                <line x1="142" y1="196" x2="46" y2="196" stroke="#a6a5a0" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <text x="95" y="191" fill="#a6a5a0">confirmation</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Soldan sağa sıra: Sınır → Kontrol → Varlık → Dış Sistem. İletişim diyagramı aynı etkileşimi 1, 1.1, 1.2 numaralarıyla gösterir.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: K6 STATE MACHINES ==================== -->
+    <section id="tab-k6" class="tab-content">
+      <div class="card">
+        <h2>🔄 K6: Durum Makineleri (State Machine Diagrams) <span class="tag kritik">Final Çekirdek</span></h2>
+        <div class="story-box">
+          <div class="story-title">K5 (Etkileşim) vs. K6 (Durum Makinesi) — 1 Cümlede Fark</div>
+          <p style="margin:0"><strong>Etkileşim (K5):</strong> <em>Birçok nesne, tek bir senaryo.</em> &nbsp;|&nbsp; <strong>Durum Makinesi (K6):</strong> <em>Tek bir nesne, yaşamı boyunca geçtiği tüm hâller!</em> (Sadece yaşam döngüsü karmaşık olan sınıflar için çizilir: <code>Event</code>, <code>Registration</code>, <code>Payment</code> — <code>Student</code> için çizilmez!)</p>
+        </div>
+
+        <div class="visual-split">
+          <div>
+            <div class="formula-box"><span class="f-label">Geçiş Sözdizimi (EZBERLE!)</span>olay [koşul] / eylem
+Örnek:  submit() [form complete] / notifySKS()
+
+4 Olay Türü:
+• Çağrı olayı (call):    approve(), cancel()
+• Sinyal olayı (signal): dış sistemden asenkron uyarı
+• Zaman olayı (time):    after(24 hours), when(date == eventDate)
+• Değişim olayı (change): when(remainingSeats == 0)</div>
+
+            <div class="callout danger">
+              <strong>🔥 EN KLASİK FİNAL TUZAĞI: İç Geçiş vs. Kendine Geçiş!</strong><br>
+              Bir durumun içinde <code>entry / announce()</code>, <code>do / acceptRegistrations()</code>, <code>exit / closeRegistrations()</code> tanımlı olsun:<br>
+              • <strong>İç Geçiş (Internal Transition — durum kutusunun içinde yazılır):</strong> <code>update() / refresh()</code> → Nesne durumdan ÇIKMAZ, bu yüzden <strong><code>exit</code> ve <code>entry</code> ÇALIŞMAZ!</strong><br>
+              • <strong>Kendine Geçiş (Self Transition — ok dışarı çıkıp aynı duruma döner):</strong> Nesne durumdan çıkıp yeniden girer → <strong>Önce <code>exit</code>, sonra eylem, sonra <code>entry</code> ÇALIŞIR!</strong>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <g font-family="monospace" font-size="10" text-anchor="middle">
+                <circle cx="24" cy="50" r="7" fill="#e89b3c"/>
+                <line x1="31" y1="50" x2="54" y2="50" stroke="#e89b3c" stroke-width="1.8"/>
+                <rect x="55" y="34" width="66" height="32" rx="10" fill="#212125" stroke="#e89b3c" stroke-width="1.8"/><text x="88" y="54" fill="#f2f1ed">Draft</text>
+                <line x1="121" y1="50" x2="162" y2="50" stroke="#d4a373" stroke-width="1.8"/>
+                <text x="142" y="42" fill="#d4a373" font-size="8.5">submit()</text>
+                <rect x="163" y="34" width="76" height="32" rx="10" fill="#212125" stroke="#e89b3c" stroke-width="1.8"/><text x="201" y="54" fill="#f2f1ed">Pending</text>
+                <!-- approve -> Published composite -->
+                <line x1="201" y1="66" x2="201" y2="104" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="235" y="88" fill="#4ade80" font-size="8.5">approve()</text>
+                <!-- reject -> Rejected -->
+                <line x1="239" y1="50" x2="278" y2="50" stroke="#f87171" stroke-width="1.8"/>
+                <text x="259" y="42" fill="#f87171" font-size="8.5">reject()</text>
+                <rect x="279" y="34" width="72" height="32" rx="10" fill="#212125" stroke="#f87171" stroke-width="1.8"/><text x="315" y="54" fill="#f87171">Rejected</text>
+                <!-- Composite Published -->
+                <rect x="30" y="105" width="235" height="96" rx="12" fill="rgba(74,222,128,0.06)" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="148" y="122" fill="#4ade80" font-weight="bold">Published (Bileşik Durum)</text>
+                <line x1="30" y1="128" x2="265" y2="128" stroke="#4ade80" stroke-opacity="0.4"/>
+                <rect x="52" y="146" width="70" height="34" rx="9" fill="#17171a" stroke="#4ade80"/><text x="87" y="167" fill="#f2f1ed">Open</text>
+                <rect x="172" y="146" width="70" height="34" rx="9" fill="#17171a" stroke="#e89b3c"/><text x="207" y="167" fill="#f2f1ed">Full</text>
+                <line x1="122" y1="158" x2="172" y2="158" stroke="#e89b3c"/><text x="147" y="153" fill="#e89b3c" font-size="8">[seats=0]</text>
+                <line x1="172" y1="170" x2="122" y2="170" stroke="#4ade80"/><text x="147" y="182" fill="#4ade80" font-size="8">cancelReg()</text>
+                <!-- Cancelled from Published border -->
+                <line x1="265" y1="158" x2="288" y2="158" stroke="#f87171" stroke-width="1.8"/>
+                <rect x="289" y="142" width="66" height="32" rx="10" fill="#212125" stroke="#f87171"/><text x="322" y="162" fill="#f87171" font-size="9">Cancelled</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Bileşik durumun sınırından çıkan cancel() geçişi hem Open hem Full için tek okla geçerlidir!</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout" style="margin:0"><strong>Seçim Düğümü (Choice ◇):</strong> Olay gelince koşula göre dallanır (<code>register(s)</code> → <code>[seats &gt; 0]</code> Confirmed / <code>[else]</code> Waiting).</div>
+          <div class="callout" style="margin:0"><strong>Geçmiş Düğümü (H):</strong> <code>Published</code> (Open/Full) durumundan <code>Suspended</code>’a gidip geri dönerken <code>H</code>’ye bağlarsan kaldığı alt durumu (Open mı Full mü) <em>hatırlar!</em></div>
+          <div class="callout" style="margin:0"><strong>Eşzamanlı Bölgeler (Orthogonal):</strong> Kesikli çizgiyle bölünen bağımsız alt durumlar (örn. <code>Unpaid/Paid</code> || <code>NotArrived/CheckedIn</code>).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: K7 DETAILED DESIGN ==================== -->
+    <section id="tab-k7" class="tab-content">
+      <div class="card">
+        <h2>🛠️ K7: Detaylı Tasarım — Görünürlük, Sözleşmeler (OCL) &amp; İlişkiler <span class="src-badge">K7 · 20 Slayt</span></h2>
+        <p>K4’teki soyut analiz sınıfına artık <strong>veri türleri, görünürlük simgeleri, metot imzaları, yönlülük (ok yönü), koleksiyonlar ve arayüzler</strong> eklenir!</p>
+
+        <div class="grid-2">
+          <div>
+            <h3>UML Görünürlük Simgeleri &amp; Sözleşme (OCL)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Simge</th><th>Ad</th><th>Kim Erişir?</th></tr></thead>
+                <tbody>
+                  <tr><td><code>+</code></td><td><code>public</code></td><td>Herkes (sadece dışa açık işlemler)</td></tr>
+                  <tr><td><code>-</code></td><td><code>private</code></td><td>Yalnızca sınıfın kendisi (<strong>tüm nitelikler <code>-</code> olmalı!</strong>)</td></tr>
+                  <tr><td><code>#</code></td><td><code>protected</code></td><td>Sınıf + alt sınıflar (örn. <code># createExporter()</code>)</td></tr>
+                  <tr><td><code>~</code></td><td><code>package</code></td><td>Aynı paket içindeki sınıflar</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <pre class="code-block">// OCL İşlem Sözleşmesi (Design by Contract)
+context Event::register(s: Student): Registration
+  pre:  status = EventStatus::PUBLISHED     // Ön koşul (çağıranın borcu)
+  pre:  remainingSeats() &gt; 0
+  post: registrations-&gt;size() =             // Son koşul (metodun sözü)
+        registrations@pre-&gt;size() + 1       // @pre = önceki değer!</pre>
+          </div>
+
+          <div>
+            <h3>İlişkileri Koda Dönüştürme Kuralları</h3>
+            <ul>
+              <li><strong>Yönlülük (Navigability):</strong> Hangi sınıf kime referans tutacak? <strong>K5 Sıralama Diyagramındaki mesaj yönünden çıkarılır!</strong> <code>RegisterControl → Event</code> mesaj atıyorsa ok <code>Event</code>’e bakar.</li>
+              <li><strong>Çokluk → Koleksiyon:</strong> <code>1</code> → tek referans alanı; <code>0..*</code> → <code>List&lt;Registration&gt;</code> veya özel koleksiyon sınıfı (<code>WaitingList</code>).</li>
+              <li><strong>Kompozisyon Kodda:</strong> <code>Event ◆— Session</code> → <code>private final List&lt;Session&gt; sessions = new ArrayList&lt;&gt;();</code> ve <code>Session</code> sadece <code>Event</code> içinde oluşturulup yönetilir.</li>
+              <li><strong>Arayüz &amp; Gerçekleştirme vs. Bağımlılık:</strong><br>
+                • <code>EmailNotifier ···▷ «interface» NotificationService</code> (kesikli + boş üçgen = <strong>Realization / implements</strong>)<br>
+                • <code>FeeCalculator ···&gt; Event</code> (kesikli açık ok = <strong>Dependency</strong> — alan tutmaz, sadece parametre olarak geçici kullanır!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: K8 GRASP & SOLID ==================== -->
+    <section id="tab-k8" class="tab-content">
+      <div class="card">
+        <h2>⚖️ K8: Tasarım İlkeleri — Bağlaşım/Uyum, Demeter, GRASP &amp; SOLID <span class="tag kritik">En Yüksek Final Ağırlığı!</span></h2>
+
+        <div class="grid-3">
+          <div class="callout danger" style="margin:0">
+            <strong>Kötü Tasarımın 4 Belirtisi:</strong><br>
+            1. <strong>Katılık (Rigidity):</strong> Küçük değişiklik çok sınıfı bozar.<br>
+            2. <strong>Kırılganlık (Fragility):</strong> Bir yer değişince alakasız yer kırılır.<br>
+            3. <strong>Hareketsizlik (Immobility):</strong> Kodu başka projede yeniden kullanamazsın.<br>
+            4. <strong>Yapışkanlık (Viscosity):</strong> Doğru yapmak zor, hack yapmak kolay.
+          </div>
+          <div class="callout success" style="margin:0">
+            <strong>Altın Hedef:</strong><br>
+            • <strong>Yüksek Uyum (High Cohesion):</strong> Sınıfın tüm üyeleri tek bir net amaca hizmet eder.<br>
+            • <strong>Düşük Bağlaşım (Low Coupling):</strong> Sınıflar birbirinin iç detayına minimum bağımlıdır!
+          </div>
+          <div class="callout" style="margin:0">
+            <strong>Demeter Yasası ("Yalnızca Yakınınla Konuş"):</strong><br>
+            ❌ <code>reg.getEvent().getVenue().getCapacity()</code> (zincirleme çağrı / train wreck!)<br>
+            ✓ <code>reg.venueCapacity()</code> — başkasının iç nesnesinin içine el uzatma!
+          </div>
+        </div>
+
+        <h3>🧠 GRASP — Sorumluluk Atama Kalıpları (9 Kalıp)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>GRASP Kalıbı</th><th>Kısa Kural</th><th>Kampüs Etkinlik Sistemi Örneği</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Information Expert</strong></td><td>İşi, o iş için gerekli <strong>bilgiye sahip olan sınıf</strong> yapsın!</td><td><code>remainingSeats()</code> → <code>Event</code>’te olmalı (çünkü <code>capacity</code> ve <code>registrations</code> onda!).</td></tr>
+              <tr><td><strong>2. Creator</strong></td><td><code>B</code>, <code>A</code>’yı içeriyorsa, kaydediyorsa veya yakından kullanıyorsa <code>A</code>’yı <code>B</code> oluştursun.</td><td><code>Event</code>, <code>Registration</code> nesnesini oluşturur (<code>new Registration(...)</code>).</td></tr>
+              <tr><td><strong>3. Controller</strong></td><td>Arayüzden gelen sistem olaylarını karşılayan ilk alan-dışı nesne.</td><td><code>RegisterControl</code> (use case denetçisi).</td></tr>
+              <tr><td><strong>4. Low Coupling</strong></td><td>Sınıflar arası bağımlılığı en azda tutacak sorumluluk ataması.</td><td><code>RegisterControl</code> doğrudan <code>Event</code>’in iç listesine dokunmaz, <code>e.register(s)</code> çağırır.</td></tr>
+              <tr><td><strong>5. High Cohesion</strong></td><td>Sınıfın sorumluluklarını odaklı ve ilişkili tut.</td><td><code>Event</code> e-posta göndermez, sadece etkinlik kurallarına bakar.</td></tr>
+              <tr><td><strong>6. Polymorphism</strong></td><td>Türe göre değişen davranışı <code>if/switch</code> yerine alt sınıflara ver.</td><td><code>FreeEvent</code> &amp; <code>PaidEvent</code> → <code>calculateFee()</code>.</td></tr>
+              <tr><td><strong>7. Pure Fabrication</strong></td><td>Problem alanında karşılığı olmayan ama uyumu artıran <em>yapay sınıf</em>.</td><td><code>NotificationService</code>, <code>WaitingList</code>, <code>EventRepository</code>.</td></tr>
+              <tr><td><strong>8. Indirection</strong></td><td>İki öğenin doğrudan bağını koparmak için araya aracı koy.</td><td><code>PaymentGateway</code> arayüzü / Adapter.</td></tr>
+              <tr><td><strong>9. Protected Variations</strong></td><td>Değişmesi muhtemel noktayı kararlı bir arayüz arkasına gizle.</td><td>Değişebilecek ücret politikasını <code>FeePolicy</code> arayüzüyle sar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>💎 SOLID İlkeleri — Önce (Kötü ❌) → Sonra (İyi ✓)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Harf</th><th>İlke</th><th>İhlal (Kötü Tasarım ❌)</th><th>Doğru Çözüm (✓) &amp; GRASP Karşılığı</th></tr></thead>
+            <tbody>
+              <tr><td><strong>S</strong></td><td><strong>Single Responsibility</strong> (Tek Sorumluluk)</td><td><code>Event</code> hem kayıt alıyor, hem SQL kaydediyor, hem SMTP e-posta atıyor (3 değişiklik nedeni!).</td><td>Ayır: <code>Event</code> (kural), <code>EventRepository</code> (DB), <code>NotificationService</code> (bildirim). <em>(↔ High Cohesion)</em></td></tr>
+              <tr><td><strong>O</strong></td><td><strong>Open / Closed</strong> (Açık / Kapalı)</td><td><code>switch(e.getType())</code>: Her yeni ücret türünde mevcut metodu açıp değiştiriyorsun!</td><td>Genişlemeye AÇIK, değişikliğe KAPALI: <code>FeePolicy</code> arayüzü + yeni sınıf ekle! <em>(↔ Polymorphism / Protected Var.)</em></td></tr>
+              <tr><td><strong>L</strong></td><td><strong>Liskov Substitution</strong> (Liskov Yerine Geçme)</td><td>Alt sınıf <code>RestrictedEvent</code>, üst sınıf <code>Event.register()</code>’ın ön koşulunu sıkılaştırıp beklenmedik hata fırlatıyor!</td><td>Üst sınıf beklenen her yerde alt sınıf sözleşmeyi bozmadan çalışabilmeli (ön koşul güçlendirilmez, son koşul zayıflatılmaz!).</td></tr>
+              <tr><td><strong>I</strong></td><td><strong>Interface Segregation</strong> (Arayüz Ayırma)</td><td>Tek dev <code>EventOperations</code> arayüzü: Sadece kayıt yapacak ekran bile onay/rapor metotlarına bağımlı!</td><td>Küçük, rol odaklı arayüzlere böl: <code>Registrable</code>, <code>Approvable</code>, <code>Reportable</code>.</td></tr>
+              <tr><td><strong>D</strong></td><td><strong>Dependency Inversion</strong> (Bağımlılığı Tersine Çevirme)</td><td>Üst seviye <code>Event</code> doğrudan somut <code>EmailNotifier</code>’a bağımlı (SMS’e geçince <code>Event</code> bozulur!).</td><td>İkisi de soyutlamaya bağımlı olsun: <code>Event → «interface» NotificationService ← EmailNotifier</code>. <em>(↔ Indirection / Low Coupling)</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: K9 PATTERNS, K10 ARCH, K11 AI ==================== -->
+    <section id="tab-k911" class="tab-content">
+      <div class="card">
+        <h2>🧩 K9: Tasarım Örüntüleri — Hocanın 7 Çekirdek GoF Örüntüsü <span class="tag kritik">Kesin Final Sorusu!</span></h2>
+        <p><strong>Örüntünün 4 Öğesi:</strong> <strong>1) Ad</strong> (ortak dil), <strong>2) Problem</strong> (bağlam), <strong>3) Çözüm</strong> (soyut yapı), <strong>4) Sonuçlar</strong> (artıları ve bedeli). <em>Uyarı:</em> Problemden önce örüntü seçme (<strong>Patternitis / örüntü hastalığı</strong>)!</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Örüntü</th><th>GoF Grubu</th><th>Hangi Problemi Çözer?</th><th>Kampüs Etkinlik Örneği</th><th>İlgili SOLID / Bedel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Strategy</strong></td><td>Davranışsal</td><td>Algoritmayı çalışma zamanında değiştirilebilir kılmak (<code>switch/if</code> yerine).</td><td><code>Event</code> → <code>FeePolicy</code> (<code>FreeFee</code>, <code>FixedFee</code>, <code>EarlyBirdFee</code>)</td><td>OCP, DIP · Ek sınıf sayısı artar.</td></tr>
+              <tr><td><strong>2. Observer</strong></td><td>Davranışsal</td><td>Bir nesne değişince ona bağlı <code>N</code> aboneyi gevşek bağlı otomatik haberdar etmek.</td><td><code>Event.notifyAll()</code> → E-posta, Panel, Takvim dinleyicileri</td><td>OCP, Low Coupling · Bildirim sırası/zinciri takibi zorlaşabilir.</td></tr>
+              <tr><td><strong>3. State</strong></td><td>Davranışsal</td><td>Nesnenin davranışını mevcut iç durumuna göre değiştirip dev <code>if(status==...)</code> bloklarını kaldırmak.</td><td><code>Event</code> → <code>EventState</code> (<code>DraftState</code>, <code>PendingState</code>, <code>PublishedState</code>)</td><td>SRP, OCP · Küçük durum makinesinde aşırı mühendislik olabilir.</td></tr>
+              <tr><td><strong>4. Composite</strong></td><td>Yapısal</td><td>Tekil nesne (yaprak) ile grubu (bileşik) <strong>aynı arayüzle</strong> tek tip işlemek (ağaç yapısı).</td><td><code>ProgramItem.duration()</code> → Yaprak <code>Session</code> &amp; Bileşik <code>Track</code></td><td>Polymorphism, OCP · Ağaç kısıtları tür sisteminde zorlaşır.</td></tr>
+              <tr><td><strong>5. Adapter</strong></td><td>Yapısal</td><td>Uyumsuz arayüze sahip dış sistemi kendi arayüzümüze uydurmak.</td><td><code>PaymentGateway</code> ← <code>BankXAdapter</code> → <code>BankXApi</code></td><td>DIP, Indirection · Ek sarıcı katman.</td></tr>
+              <tr><td><strong>6. Factory Method</strong></td><td>Yaratımsal</td><td>Hangi somut sınıfın oluşturulacağını alt sınıflara bırakmak.</td><td><code>ReportGenerator.#createExporter()</code> → <code>PdfExporter</code> / <code>CsvExporter</code></td><td>OCP, DIP · Alt sınıf hiyerarşisi büyür.</td></tr>
+              <tr><td><strong>7. Singleton</strong></td><td>Yaratımsal</td><td>Bir sınıftan <strong>yalnızca tek örnek</strong> oluşmasını ve global erişimi garanti etmek (<code>private</code> kurucu + <code>getInstance()</code>).</td><td><code>Configuration</code> (sistem ayarları)</td><td><strong>Bedel:</strong> Gizli global bağımlılık, birim testini zorlaştırır!</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout danger">
+          <strong>🔥 SINAV FAVORİSİ — Strategy vs. State Farkı (Aynı UML, Farklı Amaç!):</strong><br>
+          • <strong>Strategy:</strong> İstemci dışarıdan algoritmayı seçer (örn. <code>setFeePolicy(new EarlyBirdFee())</code>); stratejiler birbirini <strong>tanımaz</strong>!<br>
+          • <strong>State:</strong> Nesnenin durumu olaylarla <strong>kendi kendine geçiş yapar</strong> (örn. <code>PendingState.approve()</code> nesnenin durumunu <code>PublishedState</code>’e çevirir); durumlar sonraki durumları <strong>bilir</strong>!
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>🏗️ K10: Mimari &amp; Tasarımın Bütünlenmesi <span class="src-badge">K10 · 20 Slayt</span></h2>
+          <ul>
+            <li><strong>Mimariyi Ne Belirler?</strong> Çoğunlukla <strong>İşlevsel Olmayan Gereksinimler (NFR)</strong> — performans, güvenlik, ölçeklenebilirlik, bakım kolaylığı!</li>
+            <li><strong>Katmanlı Mimari ↔ BCE Eşlemesi:</strong>
+              <br>• <strong>Sunum (Presentation)</strong> ↔ <code>«boundary»</code> (<code>RegistrationUI</code>)
+              <br>• <strong>Uygulama (Application)</strong> ↔ <code>«control»</code> (<code>RegisterControl</code>)
+              <br>• <strong>Alan (Domain)</strong> ↔ <code>«entity»</code> (<code>Event</code>, <code>Registration</code>)
+              <br>• <strong>Altyapı (Infrastructure)</strong> ↔ Veritabanı, e-posta, ödeme geçidi.</li>
+            <li><strong>MVC:</strong> <strong>Model</strong> (<code>Event</code>), <strong>View</strong> (<code>RegistrationUI</code>), <strong>Controller</strong> (<code>RegisterControl</code>).</li>
+            <li><strong>3 Yapısal Mimari Diyagramı:</strong> <strong>Paket</strong> (modül bağımlılıkları), <strong>Bileşen (<code>«component»</code>)</strong> (sağlanan/gereken arayüzler), <strong>Dağıtım (<code>«device»</code>, <code>«server»</code>)</strong> (yazılımın hangi fiziksel sunucu/cihazda çalıştığı).</li>
+            <li><strong>İzlenebilirlik &amp; Test Türetme:</strong> Use case akışları → <em>Kabul testleri</em>; Durum makinesi geçişleri → <em>Durum testleri</em>; OCL sözleşmeleri → <em>Birim testleri</em>!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>🤖 K11: Yapay Zekâ ve Yazılım Mühendisliği <span class="src-badge">K11 · 24 Slayt</span></h2>
+          <ul>
+            <li><strong>Tarihsel Çizgi:</strong> 1980–90’lar <strong>CASE araçları</strong> (diyagramdan kod üretme hayali) → Bugün <strong>LLM tabanlı 3 yardım düzeyi</strong>: <strong>1) Tamamlama</strong> (birkaç satır), <strong>2) Sohbet Asistanı</strong>, <strong>3) Otonom Ajan</strong> (plan, kod, test çalıştırma).</li>
+            <li><strong>Temel Paradoks:</strong> <em>"Üretmek ucuzladı, doğrulamak ucuzlamadı!"</em> — Geliştiricilerin 2/3’ü <strong>"neredeyse doğru" (almost right)</strong> kodu ayıklamaya daha çok zaman harcıyor; darboğaz kod yazmaktan <strong>inceleme, test ve mimariye</strong> kayıyor!</li>
+            <li><strong>Yeni Riskler:</strong> Güvensiz kod kalıpları, var olmayan paket uydurma (<em>slopsquatting</em> / tedarik zinciri riski), <strong>Prompt Injection</strong>, gizlilik ve telif sorunları.</li>
+            <li><strong>Mühendisin Yeni Rolü:</strong> <em>Satır yazan → Tanımlayan, yönlendiren ve doğrulayan!</em> Bu yüzden <strong>temeli YZ olmadan bilmek</strong> (gereksinim, sözleşme, SOLID, mimari) ajan çıktısını denetlemek için her zamankinden daha kritik!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: INTERACTIVE SCENARIO TRAINER & 15 CARDS ==================== -->
+    <section id="tab-trainer" class="tab-content">
+      <div class="card">
+        <h2>🎯 İnteraktif "Hangi İlke / Hangi Örüntü?" Sınav Simülatörü <span class="tag yuksek" id="scoreBadge">Puan: 0 / 10</span></h2>
+        <p>Gerçek BİL 2015 final tarzı 10 vaka senaryosu! Her soruda doğru ilkeyi/örüntüyü/kavramı seç, anında gerekçesini gör.</p>
+        <div id="scenarioList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧠 15 Final Soru-Cevap Kartı (K1–K11)</h2>
+        <div style="margin-bottom:12px;display:flex;gap:8px">
+          <button id="revealAllQuiz" class="sm">Tüm Cevapları Aç</button>
+          <button id="hideAllQuiz" class="sm">Tümünü Gizle</button>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORE_KEY = 'bil2015_nyat_state_v1';
+    let state = { theme: 'dark', checked: {} };
+    function load() { try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); state = { theme: s.theme || 'dark', checked: s.checked || {} }; } catch (_) {} }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme); document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema'; }
+
+    const SCENARIOS = [
+      { q: '1. Etkinlik iptal edilince katılımcılara e-posta, kulübe panel bildirimi ve takvim uygulamasına güncelleme gitmeli; yarın SMS kanalı da eklenecek. Hangi örüntü?', opts: ['Strategy', 'Observer', 'Adapter', 'Singleton'], ans: 1, exp: 'Observer! 1 nesnedeki (Event) değişiklik ona gevşek bağlı N aboneyi otomatik haberdar eder; yeni kanal eklemek Event’i değiştirmez (OCP).' },
+      { q: '2. Kampüs kendi eski takvim sistemini kullanıyor ve arayüzü bizim CalendarService arayüzümüzle uyuşmuyor. Hangi örüntü?', opts: ['Composite', 'Factory Method', 'Adapter', 'State'], ans: 2, exp: 'Adapter! Uyumsuz bir dış arayüzü bizim beklediğimiz arayüze çeviren sarıcı sınıf yazılır.' },
+      { q: '3. Bir etkinlikte "Ücretsiz", "Sabit Ücret", "Erken Kayıt İndirimi" gibi farklı ücret hesaplama kuralları çalışma zamanında seçilecek. Hangi örüntü?', opts: ['Strategy', 'State', 'Composite', 'Observer'], ans: 0, exp: 'Strategy! Değiştirilebilir algoritmaları (FeePolicy) ayrı sınıflara ayırıp switch/if bloğunu kaldırır.' },
+      { q: '4. Event nesnesinde approve(), cancel(), register() metotları nesnenin Draft / Pending / Published olmasına göre bambaşka davranıyor ve durum geçişleri nesne içinde değişiyor. Hangi örüntü?', opts: ['Strategy', 'Adapter', 'State', 'Singleton'], ans: 2, exp: 'State! Davranış iç duruma bağlıdır ve durumlar sonraki duruma geçişi kendileri yönetir.' },
+      { q: '5. Programdaki tekil Oturum (Session) ile birden fazla oturumu kapsayan Paralel İzlek (Track) nesnelerinin ikisine de aynı duration() çağrısı yapılabilmeli. Hangi örüntü?', opts: ['Composite', 'Factory Method', 'Observer', 'Adapter'], ans: 0, exp: 'Composite! Parça (yaprak) ve bütün (bileşik) aynı ProgramItem arayüzünü uygular.' },
+      { q: '6. Kodda "int cap = reg.getEvent().getVenue().getCapacity();" şeklinde zincirleme çağrı yazılmış. Hangi tasarım kuralı ihlal ediliyor?', opts: ['Liskov (LSP)', 'Demeter Yasası', 'Singleton', 'Arayüz Ayırma (ISP)'], ans: 1, exp: 'Demeter Yasası ("Yalnızca yakınınla konuş")! Başkasının içindeki nesneye zincirleme ulaşmak bağlaşımı artırır.' },
+      { q: '7. "Kalan kontenjanı (remainingSeats) hangi sınıf hesaplamalı?" sorusuna "capacity ve registrations bilgisi Event’te olduğu için Event hesaplamalı" diyen GRASP kalıbı hangisidir?', opts: ['Creator', 'Pure Fabrication', 'Information Expert', 'Controller'], ans: 2, exp: 'Information Expert! Sorumluluk, o işi yapmak için gerekli bilgiye sahip olan sınıfa verilir.' },
+      { q: '8. Event sınıfı hem kayıt alıyor, hem veritabanına SQL yazıyor, hem SMTP ile e-posta gönderiyor. Öncelikle hangi SOLID ilkesi ihlal ediliyor?', opts: ['Single Responsibility (SRP)', 'Liskov (LSP)', 'Interface Segregation (ISP)', 'Open/Closed (OCP)'], ans: 0, exp: 'Single Responsibility (SRP)! Bir sınıfın değişmek için birden fazla nedeni (kural, DB, e-posta) olmamalıdır.' },
+      { q: '9. Use Case diyagramında "Pay fee" yalnızca etkinlik ücretliyse "Register for event" akışına ekleniyor. İlişki türü ve ok yönü nedir?', opts: ['Register --«include»--> Pay fee', 'Register --«extend»--> Pay fee', 'Pay fee --«extend»--> Register', 'Pay fee --«include»--> Register'], ans: 2, exp: 'Koşullu ek davranış = «extend» ve ok DAİMA Ek Davranıştan (Pay fee) Ana Use Case’e (Register) doğru çizilir!' },
+      { q: '10. Bir durum makinesinde Published durumunun içinde "update() / refresh()" iç geçişi tetiklendiğinde entry ve exit eylemleri çalışır mı?', opts: ['İkisi de çalışır', 'Sadece entry çalışır', 'Sadece exit çalışır', 'Hiçbiri çalışmaz'], ans: 3, exp: 'İç geçişte (internal transition) nesne durumdan çıkmadığı için exit ve entry ÇALIŞMAZ! (Kendine geçişte / self-transition ise ikisi de çalışır.)' }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderScenarios() {
+      const box = document.getElementById('scenarioList');
+      box.innerHTML = SCENARIOS.map((s, idx) => `
+        <div class="scenario-box" id="sc-${idx}">
+          <div style="font-weight:700;font-size:0.93rem">${s.q}</div>
+          <div class="scenario-opts">
+            ${s.opts.map((o, oi) => `<button class="opt-btn" data-sc="${idx}" data-oi="${oi}">${String.fromCharCode(65 + oi)}) ${o}</button>`).join('')}
+          </div>
+          <div class="sc-fb" style="margin-top:10px;font-size:0.85rem;display:none"></div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const si = parseInt(btn.dataset.sc, 10), oi = parseInt(btn.dataset.oi, 10);
+          if (answered.has(si)) return;
+          answered.add(si);
+          const sc = SCENARIOS[si];
+          const wrap = document.getElementById('sc-' + si);
+          const buttons = wrap.querySelectorAll('.opt-btn');
+          buttons[sc.ans].classList.add('correct');
+          const fb = wrap.querySelector('.sc-fb');
+          fb.style.display = 'block';
+          if (oi === sc.ans) {
+            score++;
+            fb.innerHTML = `<span class="ok">✓ Doğru!</span> ${sc.exp}`;
+          } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = `<span class="no">✕ Yanlış.</span> ${sc.exp}`;
+          }
+          document.getElementById('scoreBadge').textContent = `Puan: ${score} / ${SCENARIOS.length}`;
+        });
+      });
+    }
+
+    const QUIZ = [
+      { tag: 'K1 · Süreçler', q: 'Geçerleme (Validation) ve Doğrulama (Verification) arasındaki fark nedir?', a: 'Geçerleme: "Doğru ürünü mü yapıyoruz?" (kullanıcı ihtiyacı). Doğrulama: "Ürünü doğru mu yapıyoruz?" (belirtime uygunluk).' },
+      { tag: 'K2 · OOP', q: 'Kalıtım ne zaman YANLIŞ kullanılır?', a: '"Bir … dır" (is-a) testi geçmiyorsa (ör. Registration extends Event) veya nesnenin rolü yaşamı boyunca değişiyorsa kalıtım yerine ilişki/kompozisyon kullanılmalıdır.' },
+      { tag: 'K3 · Use Case', q: '«include» ile «extend» farkı ve ok yönleri nedir?', a: '«include» zorunlu ortak alt akıştır (Ana → Alt). «extend» koşullu ek davranıştır (Ek → Ana, extension point ile).' },
+      { tag: 'K3 · Aktivite', q: 'Aktivite diyagramında Merge (Birleştirme) ile Join (Eşleme) farkı nedir?', a: 'Merge alternatif dallardan birini toplar; Join paralel dalların HEPSİNİN bitmesini bekler.' },
+      { tag: 'K4 · BCE', q: 'BCE analizinde Aktör doğrudan Entity (Varlık) sınıfıyla konuşabilir mi?', a: 'Hayır! Aktör yalnızca Boundary (Sınır) ile, Sınır Control ile, Control Entity ile konuşur.' },
+      { tag: 'K4 · İlişkiler', q: 'Kompozisyon (◆) ile Agregasyon (◇) arasındaki temel fark nedir?', a: 'Kompozisyonda bütün silinince parça da yok olur (Event ◆— Session). Agregasyonda parça bütünden bağımsız yaşayabilir (Club ◇— Student).' },
+      { tag: 'K5 · Sequence', q: 'Sıralama diyagramındaki mesajlar ile sınıf diyagramı arasında nasıl bir tutarlılık şartı vardır?', a: 'Bir nesneye gönderilen her mesaj, alıcı sınıfta aynı adlı bir işlem (operation) olarak tanımlı olmalı ve iki sınıf arasında ilişki bulunmalıdır.' },
+      { tag: 'K6 · State', q: 'Durum makinesinde Geçmiş (H) düğümü ne işe yarar?', a: 'Bir bileşik durumdan çıkılıp tekrar dönüldüğünde, nesnenin en son hangi alt durumda kaldığını (ör. Open mı Full mü) hatırlayıp oradan devam etmesini sağlar.' },
+      { tag: 'K7 · OCL', q: 'OCL sözleşmesinde pre, post ve @pre ne anlama gelir?', a: 'pre: metodun çağrılması için ön koşul; post: metodun bittiğinde garanti ettiği son koşul; @pre: metodun çalışmadan önceki nitelik değeri.' },
+      { tag: 'K8 · GRASP', q: 'Pure Fabrication (Saf Üretim) ne zaman kullanılır?', a: 'Problem alanında karşılığı olmayan ama High Cohesion ve Low Coupling’i korumak için oluşturulan yapay sınıflarda (ör. NotificationService, Repository).' },
+      { tag: 'K8 · SOLID', q: 'Bağımlılığı Tersine Çevirme (DIP) ilkesi ne söyler?', a: 'Üst seviye modüller alt seviye somut sınıflara değil, her ikisi de ortak bir soyutlamaya (arayüze) bağımlı olmalıdır.' },
+      { tag: 'K9 · Örüntüler', q: 'Factory Method örüntüsü hangi GoF grubundadır ve ne çözer?', a: 'Yaratımsal (Creational) gruptadır; hangi somut sınıfın üretileceğine karar verme işini alt sınıflara bırakır.' },
+      { tag: 'K9 · Singleton', q: 'Singleton örüntüsünün en büyük bedeli (dezavantajı) nedir?', a: 'Gizli global bağımlılık yaratır, sınıflar arası bağlaşımı görünmez kılar ve birim testlerini (mock’lamayı) zorlaştırır.' },
+      { tag: 'K10 · Mimari', q: 'Katmanlı mimari ile BCE sınıfları nasıl eşleşir?', a: 'Sunum → Boundary, Uygulama → Control, Alan (Domain) → Entity, Altyapı → DB ve dış servis adaptörleri.' },
+      { tag: 'K11 · YZ ve YM', q: 'LLM/Ajan çağında neden "üretmek ucuzladı, doğrulamak ucuzlamadı" deniyor?', a: 'Kod üretimi hızlandı ama "neredeyse doğru" çıktıları denetlemek, spesifikasyon yazmak, test etmek ve mimari/güvenlik risklerini yakalamak hâlâ derin mühendislik bilgisi gerektiriyor.' }
+    ];
+
+    function init() {
+      load(); applyTheme();
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); });
+      document.querySelectorAll('#topicChecklist input[type="checkbox"]').forEach(cb => {
+        const k = cb.dataset.k; cb.checked = !!state.checked[k]; cb.closest('.topic-check').classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => { state.checked[k] = cb.checked; cb.closest('.topic-check').classList.toggle('done', cb.checked); save(); });
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      }));
+      renderScenarios();
+      const g = document.getElementById('quizGrid');
+      g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
+      g.querySelectorAll('.toggle-q').forEach(b => b.addEventListener('click', () => { const c = b.closest('.quiz-card'); const r = c.classList.toggle('revealed'); b.textContent = r ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster'; }));
+      document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
+      document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
+    }
+    init();
+  </script>
+</body>
+</html>
