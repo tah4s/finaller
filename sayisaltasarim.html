@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİL 2017 — Sayısal Tasarım | Kapsamlı Final Rehberi</title>
+  <style>
+    :root {
+      --bg: #0b0b0c; --bg-elev: #121214; --bg-card: #17171a; --bg-card-hover: #1f1f23;
+      --bg-soft: #212125; --border: #2b2b30; --border-strong: #3d3d44;
+      --text: #f2f1ed; --text-muted: #a6a5a0; --text-dim: #74736e;
+      --primary: #e89b3c; --primary-ink: #121110; --primary-soft: rgba(232,155,60,0.14);
+      --primary-border: rgba(232,155,60,0.36); --primary-hover: #f3ae55;
+      --accent: #d4a373; --accent-soft: rgba(212,163,115,0.14);
+      --success: #4ade80; --success-soft: rgba(74,222,128,0.14);
+      --warning: #f59e0b; --warning-soft: rgba(245,158,11,0.15);
+      --danger: #f87171; --danger-soft: rgba(248,113,113,0.15);
+      --shadow: 0 10px 28px rgba(0,0,0,0.45); --radius: 14px; --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f4ef; --bg-elev: #ffffff; --bg-card: #ffffff; --bg-card-hover: #faf8f4;
+      --bg-soft: #efeae0; --border: #e2dbd0; --border-strong: #c9bfb0;
+      --text: #1c1917; --text-muted: #57534e; --text-dim: #78716c;
+      --primary: #c26d14; --primary-ink: #ffffff; --primary-soft: rgba(194,109,20,0.11);
+      --primary-border: rgba(194,109,20,0.32); --primary-hover: #a65b0e;
+      --accent: #9a5b25; --accent-soft: rgba(154,91,37,0.11);
+      --success: #15803d; --success-soft: rgba(21,128,61,0.12);
+      --warning: #b45309; --warning-soft: rgba(180,83,9,0.12);
+      --danger: #dc2626; --danger-soft: rgba(220,38,38,0.1);
+      --shadow: 0 6px 20px rgba(28,25,23,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 18px 18px 72px; }
+
+    .course-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; }
+    .course-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .course-link { text-decoration: none; color: var(--text-muted); font-size: 0.81rem; font-weight: 700; padding: 6px 11px; border-radius: 9px; border: 1px solid transparent; transition: all 0.15s; }
+    .course-link:hover { background: var(--bg-soft); color: var(--text); }
+    .course-link.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .course-nav-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); }
+
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 24px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elev)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-pill { font-family: var(--mono); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-weight: 600; }
+    .brand p { color: var(--text-muted); font-size: 0.87rem; margin-top: 4px; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button { font-family: var(--font); font-size: 0.83rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    button:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .checklist-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (max-width: 960px) { .checklist-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .checklist-strip { grid-template-columns: repeat(2, 1fr); } }
+    .topic-check { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .topic-check.done { border-color: rgba(74,222,128,0.45); background: var(--success-soft); }
+    .topic-check input { width: 16px; height: 16px; accent-color: var(--success); }
+    .topic-check span { font-size: 0.79rem; font-weight: 600; line-height: 1.25; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 12px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+    .tab-btn:hover { color: var(--text); background: var(--bg-soft); transform: none; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 1.14rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 0.98rem; font-weight: 700; margin: 18px 0 9px; color: var(--primary); }
+    .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .card ul, .card ol { padding-left: 20px; color: var(--text-muted); font-size: 0.89rem; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .card strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 13px; }
+    .visual-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
+    @media (max-width: 860px) { .visual-split { grid-template-columns: 1fr; } }
+
+    .story-box { background: var(--bg-elev); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 13px 16px; margin-bottom: 12px; }
+    .story-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+
+    .formula-box { background: var(--bg-elev); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 13px 15px; margin: 12px 0; font-family: var(--mono); font-size: 0.85rem; color: var(--text); overflow-x: auto; line-height: 1.72; white-space: pre-wrap; }
+    .formula-box .f-label { display: block; font-family: var(--font); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+
+    .callout { background: var(--bg-soft); border-left: 3px solid var(--warning); border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; font-size: 0.86rem; color: var(--text-muted); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .callout.success { border-left-color: var(--success); background: var(--success-soft); color: var(--text); }
+
+    .step-timeline { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .t-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .t-num { font-family: var(--mono); font-size: 0.74rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); padding: 3px 8px; border-radius: 7px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .t-body { font-size: 0.87rem; color: var(--text-muted); }
+
+    .diagram-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .diagram-box svg { width: 100%; height: auto; max-height: 255px; display: block; margin: 0 auto; }
+    .diagram-caption { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
+
+    .src-badge { font-family: var(--mono); font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--accent); border: 1px solid var(--border); font-weight: 600; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.kritik { background: var(--danger-soft); color: var(--danger); }
+    .tag.yuksek { background: var(--warning-soft); color: var(--warning); }
+    .tag.tamam { background: var(--success-soft); color: var(--success); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0; background: var(--bg-elev); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { font-family: var(--mono); text-align: center; }
+
+    code { font-family: var(--mono); font-size: 0.81rem; background: var(--bg-soft); color: var(--accent); padding: 2px 6px; border-radius: 5px; }
+    .ok { color: var(--success); font-weight: 700; }
+    .no { color: var(--danger); font-weight: 700; }
+    .hi { color: var(--primary); font-weight: 700; }
+
+    /* Interactive 4x4 K-Map */
+    .kmap-grid { border-collapse: collapse; margin: 10px auto; font-family: var(--mono); }
+    .kmap-grid th, .kmap-grid td { width: 58px; height: 50px; text-align: center; border: 1px solid var(--border-strong); position: relative; }
+    .kmap-grid th { background: var(--bg-soft); color: var(--accent); font-size: 0.78rem; }
+    .kmap-cell { cursor: pointer; font-size: 1.05rem; font-weight: 800; transition: all 0.12s; user-select: none; }
+    .kmap-cell .m-idx { position: absolute; top: 3px; left: 5px; font-size: 0.62rem; color: var(--text-dim); font-weight: 600; }
+    .kmap-cell.v0 { background: var(--bg-elev); color: var(--text-dim); }
+    .kmap-cell.v1 { background: var(--primary-soft); color: var(--primary); }
+    .kmap-cell.vx { background: var(--accent-soft); color: var(--accent); }
+
+    select { font-family: var(--mono); background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.83rem; outline: none; }
+    details.example-acc { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 11px; overflow: hidden; }
+    details.example-acc summary { padding: 12px 15px; cursor: pointer; font-weight: 700; font-size: 0.9rem; background: rgba(255,255,255,0.015); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    details.example-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+    details.example-acc .acc-body { padding: 14px 16px; }
+
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .quiz-q { font-weight: 700; font-size: 0.9rem; }
+    .quiz-a { display: none; font-size: 0.84rem; color: var(--text-muted); background: var(--bg-soft); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--success); }
+    .quiz-card.revealed .quiz-a { display: block; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .course-nav, .top-actions, .tabs, .checklist-strip, button { display: none !important; }
+      .tab-content { display: block !important; }
+      .card, details.example-acc { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 5-COURSE SWITCHER -->
+    <nav class="course-nav">
+      <div class="course-links">
+        <a class="course-link" href="index.html">📘 BİL 2011 · Algoritmalar</a>
+        <a class="course-link" href="sayisal.html">📐 BİL 2013 · Sayısal Çözümleme</a>
+        <a class="course-link" href="cizge.html">🕸️ BİL 2009 · Çizge Kuramı</a>
+        <a class="course-link" href="nyat.html">🏛️ BİL 2015 · NYAT</a>
+        <a class="course-link active" href="sayisaltasarim.html">🔌 BİL 2017 · Sayısal Tasarım</a>
+      </div>
+      <span class="course-nav-meta">DEÜ · 2026–2027 Güz</span>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="course-pill">BİL 2017</span>
+          Sayısal Tasarım — Final Soru Kalıpları &amp; Kapsamlı Rehber
+        </h1>
+        <p>Dr. Erdem Alkım’ın 29 Aralık duyurusu, <code>dd_final_26.pdf</code> çıkmış finali ve <code>SayTas</code> (H1–H14) müfredatına birebir uyumlu</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn">☀️ Açık Tema</button>
+        <button onclick="window.print()">🖨️ PDF Yazdır</button>
+      </div>
+    </header>
+
+    <div class="callout danger" style="margin-bottom:14px">
+      <strong>📢 Hocanın 29 Aralık 2026 Duyurusu (Final Formatı — 55 Dakika · 4 Kesin Soru Kalıbı!):</strong><br>
+      <em>"Final sorularınız çalışma sorularına benzer hazırlanacaktır."</em> — 4 ana soru tipi:
+      <strong>(1) K-Haritası En Sade SOP (Çoktan Seçmeli)</strong> ·
+      <strong>(2) Durum Diyagramından Durum İndirgeme + JK/T/D FF Gerçekleme + Kendini Düzelten Devre</strong> ·
+      <strong>(3) ASM Diyagramından Durum Tablosu &amp; Gerçekleme</strong> ·
+      <strong>(4) ROM ile Devre Tasarımı (ROM Gerektirmeyen Çıkışlar + Boyut + Program Tablosu)</strong>.
+      &nbsp;→ <a href="https://erdemalkim-deu.github.io/SayTas/final-sinav.html" target="_blank" style="color:var(--primary);font-weight:700">Hocanın Canlı Çalışma Soruları ↗</a>
+    </div>
+
+    <section class="checklist-strip" id="topicChecklist">
+      <label class="topic-check"><input type="checkbox" data-k="kmap" /><span>1. K-Haritası (Soru 1)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="ff" /><span>2. Flip-Flop &amp; Uyarım</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="seq" /><span>3. Ardışıl &amp; Self-Correct</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="asm" /><span>4. ASM Diyagramı (Soru 3)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="rom" /><span>5. ROM Tasarımı (Soru 4)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="misc" /><span>6. Temeller, MUX &amp; RISC</span></label>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="kmap">🗺️ 1. K-Haritası &amp; Canlı Çözücü</button>
+      <button class="tab-btn" data-tab="ff">⚡ 2. Flip-Floplar &amp; Uyarım</button>
+      <button class="tab-btn" data-tab="seq">🔁 3. Durum İndirgeme &amp; Ardışıl (Soru 2–3)</button>
+      <button class="tab-btn" data-tab="asm">📊 4. ASM &amp; Kontrol Birimi</button>
+      <button class="tab-btn" data-tab="rom">💾 5. ROM, PLA &amp; PAL</button>
+      <button class="tab-btn" data-tab="misc">⚙️ 6. Temeller, Sayıcı &amp; RISC</button>
+      <button class="tab-btn" data-tab="quiz">🧠 15 Final Soru Kartı</button>
+    </nav>
+
+    <!-- ==================== TAB 1: K-MAP + LIVE SOLVER ==================== -->
+    <section id="tab-kmap" class="tab-content active">
+      <div class="card">
+        <h2>🗺️ 1. Karnaugh Haritaları (K-Map) — Final Soru 1 (30 Puan) <span class="src-badge">Kaynak: dd_final_26.pdf · H4</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Neden 00, 01, 11, 10 Sırası? (Gray Kodu!)</div>
+          <p style="margin:0">Yan yana iki hücre arasında <strong>yalnızca 1 bit değişsin</strong> diye 3. sütun/satır <code>11</code>, 4. sütun/satır <code>10</code>’dur! Bu sayede yan yana (veya sağ-sol/üst-alt kenardan sarmalı!) <strong>2, 4, 8 veya 16</strong> tane <code>1</code>’i grupladığında değişen değişkenler otomatik yok olur!</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>🎬 Canlı 4 Değişkenli K-Map Çözücüsü (Hücrelere Tıkla: 0 → 1 → X!)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+              <select id="kmapPreset">
+                <option value="q11">dd_final_26 · 1.1: Σ(1,3,4,6,9,11,12,14)</option>
+                <option value="q12">dd_final_26 · 1.2: Σ(1,3,4,5,6,7,9,11,13,15)</option>
+                <option value="q13">dd_final_26 · 1.3: Σ(0,1,2,4,6,8,9)</option>
+                <option value="q14">dd_final_26 · 1.4: Σ(1,5,7,13,15)</option>
+                <option value="q15">dd_final_26 · 1.5: Σ(1,3,6,7,14,15)</option>
+                <option value="q16">dd_final_26 · 1.6: Σ(1,5,9,11,13,15)</option>
+                <option value="clear">Temizle (Tümü 0)</option>
+              </select>
+            </div>
+            <div id="kmapTableWrap"></div>
+            <div class="callout success" id="kmapResult"></div>
+          </div>
+
+          <div>
+            <h3>📝 dd_final_26.pdf Soru 1 (6 Gerçek Final Sorusu — Doğrulanmış Çözümler!)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Soru</th><th>Mintermler Σ(...)</th><th>En Sade SOP (Doğru Şık)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1.1</strong></td><td><code>1,3,4,6,9,11,12,14</code></td><td class="ok">b) B'D + BD' &nbsp; (iki 4’lü sütun!)</td></tr>
+                  <tr><td><strong>1.2</strong></td><td><code>1,3,4,5,6,7,9,11,13,15</code></td><td class="ok">a) A'B + D &nbsp; (8’li D + 4’lü A'B)</td></tr>
+                  <tr><td><strong>1.3</strong></td><td><code>0,1,2,4,6,8,9</code></td><td class="ok">b) A'D' + B'C' &nbsp; (kenar sarma 4’lüsü!)</td></tr>
+                  <tr><td><strong>1.4</strong></td><td><code>1,5,7,13,15</code></td><td class="hi">A'C'D + BD &nbsp; (4’lü BD + 2’li 1,5)</td></tr>
+                  <tr><td><strong>1.5</strong></td><td><code>1,3,6,7,14,15</code></td><td class="ok">f) BC + A'B'D &nbsp; (4’lü BC + 2’li 1,3)</td></tr>
+                  <tr><td><strong>1.6</strong></td><td><code>1,5,9,11,13,15</code></td><td class="ok">e) C'D + AD &nbsp; (iki 4’lü!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <strong>5 Altın K-Map Kuralı:</strong><br>
+              1) Grup boyutu sadece <strong>1, 2, 4, 8, 16</strong> olabilir (3 veya 6 OLMAZ!).<br>
+              2) Daima <strong>mümkün olan en büyük grubu</strong> yap.<br>
+              3) 4 köşe (<code>0, 2, 8, 10</code>) birleşip <strong>4’lü grup (<code>B'D'</code>)</strong> yapar!<br>
+              4) <code>X</code> (Don’t Care) sadece grubu büyütüyorsa <code>1</code> say, büyütmüyorsa <code>0</code> bırak!<br>
+              5) <strong>Çoktan seçmelide hızlı kontrol:</strong> 1–2 mintermi şıklarda yerine koy, tutmayanları 5 saniyede ele!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FLIP-FLOPS & EXCITATION ==================== -->
+    <section id="tab-ff" class="tab-content">
+      <div class="card">
+        <h2>⚡ 2. Flip-Floplar, Karakteristik &amp; Uyarım (Excitation) Tabloları <span class="src-badge">dd_final_26.pdf Sayfa 2–3 · H8</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Mandal (Latch) vs. Flip-Flop — Tek Cümlede Fark</div>
+          <p style="margin:0"><strong>Mandal (Latch)</strong> saat sinyali <code>1</code> kaldığı sürece girişi sürekli geçirir (<em>seviye tetiklemeli</em>). <strong>Flip-Flop</strong> ise yalnızca saatin <strong>yükselen (↑) ya da düşen (↓) kenarında</strong> anlık fotoğraf çeker (<em>kenar tetiklemeli</em>) — senkron ardışıl devrelerde daima Flip-Flop kullanılır!</p>
+        </div>
+
+        <h3>📋 Hocanın Sınav Kağıdında Verdiği Uyarım Tablosu (<code>Qₜ → Qₜ₊₁</code>)</h3>
+        <div class="visual-split">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="num">Qₜ</th><th class="num">Qₜ₊₁</th><th class="num">S</th><th class="num">R</th><th class="num">D</th><th class="num">T</th><th class="num">J</th><th class="num">K</th><th>Geçiş Anlamı</th></tr></thead>
+              <tbody>
+                <tr><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">X</td><td class="num hi">0</td><td class="num ok">0</td><td class="num hi">0</td><td class="num">X</td><td>0’da kal (Değişme yok)</td></tr>
+                <tr><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num hi">1</td><td class="num ok">1</td><td class="num hi">1</td><td class="num">X</td><td>0’dan 1’e çık (Set / Tersle)</td></tr>
+                <tr><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num hi">0</td><td class="num ok">1</td><td class="num">X</td><td class="num hi">1</td><td>1’den 0’a in (Reset / Tersle)</td></tr>
+                <tr><td class="num">1</td><td class="num">1</td><td class="num">X</td><td class="num">0</td><td class="num hi">1</td><td class="num ok">0</td><td class="num">X</td><td class="num hi">0</td><td>1’de kal (Değişme yok)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="formula-box" style="margin-top:0"><span class="f-label">Karakteristik Denklemler &amp; Hızlı Okuma Hilesi</span>• D FF:  Q(t+1) = D                → En kolayı! D = Q(t+1)
+• T FF:  Q(t+1) = T ⊕ Q            → Değişiyorsa T=1, aynıysa T=0!
+• JK FF: Q(t+1) = J·Q' + K'·Q      → 0→ satırlarında K=X,
+                                     1→ satırlarında J=X!
+• SR FF: Q(t+1) = S + R'·Q (SR=0)  → S=R=1 YASAK!</div>
+            <div class="callout success">
+              <strong>Moore vs. Mealy Makinesi (H9–H10):</strong><br>
+              • <strong>Moore:</strong> Çıkış <em>sadece şu anki duruma</em> bağlıdır (durum dairesinin içine <code>A / 1</code> yazılır).<br>
+              • <strong>Mealy:</strong> Çıkış <em>hem duruma hem girişe</em> bağlıdır (geçiş okunun üstüne <code>giriş / çıkış</code> yani <code>0/1</code>, <code>1/0</code> yazılır — <code>dd_final_26.pdf</code> Soru 2 ve 3 Mealy makinesidir!).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STATE REDUCTION & SEQUENTIAL DESIGN ==================== -->
+    <section id="tab-seq" class="tab-content">
+      <div class="card">
+        <h2>🔁 3. Durum İndirgeme, Ardışıl Devre Tasarımı &amp; Kendini Düzelten Devre <span class="tag kritik">Final 70 Puan!</span></h2>
+
+        <div class="step-timeline">
+          <div class="t-step"><span class="t-num">ADIM 1</span><div class="t-body"><strong>Durum Diyagramı → Durum Tablosu:</strong> Her durumdan çıkan <code>0/y</code> ve <code>1/y</code> oklarını satır satır tabloya aktar (<code>Şu anki | Sonraki(x=0), Sonraki(x=1) | Y(x=0), Y(x=1)</code>).</div></div>
+          <div class="t-step"><span class="t-num">ADIM 2</span><div class="t-body"><strong>DURUM İNDİRGEME (State Reduction — SAKIN ATLAMA!):</strong> İki durumun <em>tüm girişlerde çıkışları aynı</em> VE <em>sonraki durumları aynı (veya eşdeğer)</em> ise bu iki durum <strong>EŞDEĞERDİR</strong> → Birini sil, yerine diğerini yaz! (Örn. 6 durum 4 duruma inerse 3 FF yerine <strong>2 FF</strong> yeter — soru "en az sayıda FF" diyor!)</div></div>
+          <div class="t-step"><span class="t-num">ADIM 3</span><div class="t-body"><strong>İkili Kodlama &amp; Uyarım Tablosu:</strong> Kalan <code>M</code> durum için <code>⌈log₂ M⌉</code> flip-flop seç (<code>000, 001, …</code>). Her satırda <code>Qₜ → Qₜ₊₁</code> geçişine bakıp istenen FF’in (<code>J,K</code> veya <code>T</code> veya <code>D</code>) değerlerini doldur.</div></div>
+          <div class="t-step"><span class="t-num">ADIM 4</span><div class="t-body"><strong>K-Haritaları ile En Sade Denklemler:</strong> Her FF girişi (<code>T₂, T₁, T₀</code> veya <code>J, K</code>) ve çıkış <code>Y</code> için K-Map çiz. Kullanılmayan durum satırlarını <strong><code>X</code> (Don’t Care)</strong> yaz!</div></div>
+          <div class="t-step"><span class="t-num">ADIM 5</span><div class="t-body"><strong>🔥 KENDİNİ DÜZELTEN DEVRE (Self-Correcting) İSPATI:</strong> Kullanılmayan ikili durumları (ör. <code>110, 111</code>) bulduğun denklemlerde <code>x=0</code> ve <code>x=1</code> için yerine koy! Hepsi 1 veya 2 saat vuruşunda geçerli durumlara (<code>000..101</code>) dönüyorsa <strong>KENDİNİ DÜZELTENDİR ✓</strong>! (Eğer <code>110 ↔ 111</code> kendi aralarında hapsoluyorsa kendini düzeltmez — o <code>X</code>’i değiştir!)</div></div>
+        </div>
+
+        <details class="example-acc" open>
+          <summary>🔥 dd_final_26.pdf GERÇEK FİNAL SORUSU 3 (35 Puan — Tam Çözüm + Kendini Düzelten İspatı!) <span class="tag tamam">6 Durum · 3 T-FF</span></summary>
+          <div class="acc-body">
+            <p><strong>Verilen Durum Tablosu (<code>A=000, B=001, C=010, D=011, E=100, F=101</code> · Kullanılmayanlar: <code>110, 111</code>):</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Durum (Q₂Q₁Q₀)</th><th class="num">x=0 Sonraki / Y</th><th class="num">x=1 Sonraki / Y</th><th class="num">x=0 için T₂T₁T₀</th><th class="num">x=1 için T₂T₁T₀</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A (000)</strong></td><td class="num">F (101) / 1</td><td class="num">C (010) / 0</td><td class="num">1 0 1</td><td class="num">0 1 0</td></tr>
+                  <tr><td><strong>B (001)</strong></td><td class="num">A (000) / 1</td><td class="num">D (011) / 0</td><td class="num">0 0 1</td><td class="num">0 1 0</td></tr>
+                  <tr><td><strong>C (010)</strong></td><td class="num">B (001) / 0</td><td class="num">E (100) / 1</td><td class="num">0 1 1</td><td class="num">1 1 0</td></tr>
+                  <tr><td><strong>D (011)</strong></td><td class="num">C (010) / 1</td><td class="num">F (101) / 1</td><td class="num">0 0 1</td><td class="num">1 1 0</td></tr>
+                  <tr><td><strong>E (100)</strong></td><td class="num">D (011) / 1</td><td class="num">A (000) / 0</td><td class="num">1 1 1</td><td class="num">1 0 0</td></tr>
+                  <tr><td><strong>F (101)</strong></td><td class="num">E (100) / 0</td><td class="num">B (001) / 1</td><td class="num">0 0 1</td><td class="num">1 0 0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>1) Durum İndirgeme Kontrolü:</strong> Çıkış çiftleri: <code>(1,0)→{A,B,E}</code>, <code>(0,1)→{C,F}</code>, <code>(1,1)→{D}</code>. <code>C</code> ile <code>F</code>’nin sonraki durumları <code>(B,E)</code> ve <code>(E,B)</code> ama <code>B</code> ile <code>E</code> eşdeğer değil (çünkü <code>x=0</code>’da biri <code>A</code>’ya diğeri <code>D</code>’ye gider!). Hiçbir durum indirgenemez → <strong>6 durum ⇒ 3 T Flip-Flop</strong>.</p>
+            <div class="formula-box"><span class="f-label">2) K-Haritalarından Çıkan En Sade Denklemler (DC = 110, 111)</span>• T₀ = x'                              (x=0’da Q₀ hep terslenir, x=1’de değişmez!)
+• T₁ = Q₂'·x + Q₁·Q₀'·x' + Q₂·Q₀'·x'   (veya Q₂'·x + (Q₂ + Q₁)·Q₀'·x')
+• T₂ = Q₂·x + Q₁·x + Q₁'·Q₀'·x'        (veya (Q₂ + Q₁)·x + Q₁'·Q₀'·x')
+• Y  = Q₂'·Q₁'·x' + Q₂·Q₀'·x' + Q₁·Q₀ + Q₁·x + Q₂·Q₀·x</div>
+            <div class="callout success">
+              <strong>3) Kendini Düzelten Devre (Self-Correcting) İspatı — Kullanılmayan <code>110</code> ve <code>111</code>’i Yerine Koy!</strong><br>
+              • <strong><code>110</code>, <code>x=0</code>:</strong> <code>T₂=0, T₁=1, T₀=1</code> → <code>110 ⊕ 011 = 101 (F)</code> <span class="ok">GEÇERLİ ✓</span><br>
+              • <strong><code>110</code>, <code>x=1</code>:</strong> <code>T₂=1, T₁=0, T₀=0</code> → <code>110 ⊕ 100 = 010 (C)</code> <span class="ok">GEÇERLİ ✓</span><br>
+              • <strong><code>111</code>, <code>x=1</code>:</strong> <code>T₂=1, T₁=0, T₀=0</code> → <code>111 ⊕ 100 = 011 (D)</code> <span class="ok">GEÇERLİ ✓</span><br>
+              • <strong><code>111</code>, <code>x=0</code>:</strong> <code>T₂=0, T₁=0, T₀=1</code> → <code>111 ⊕ 001 = 110</code> → Bir sonraki saat vuruşunda <code>110</code> kesin geçerli duruma (<code>F</code> veya <code>C</code>) girer! <span class="ok">✓ En geç 2 saat vuruşunda kurtulur → KENDİNİ DÜZELTEN DEVRE!</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>📝 Durum İndirgeme Nasıl Yapılır? (6 Durum → 4 Durum Hızlı Örnek)</summary>
+          <div class="acc-body">
+            <p>Diyelim ki <code>E</code> ve <code>F</code> durumlarının ikisi de <code>x=0</code>’da <code>(A, Y=0)</code>, <code>x=1</code>’de <code>(C, Y=1)</code> veriyor → <strong><code>F = E</code></strong>! Tablodan <code>F</code> satırını sil, tablonun geri kalanındaki tüm <code>F</code> harflerini <code>E</code> yap, sonra tekrar bak — bu değişiklik başka iki durumu (ör. <code>B</code> ve <code>D</code>) da eşdeğer hâle getirebilir! Eşdeğer kalmayana kadar devam et.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ASM ==================== -->
+    <section id="tab-asm" class="tab-content">
+      <div class="card">
+        <h2>📊 4. ASM (Algoritmik Durum Makinesi) &amp; Kontrol Birimi <span class="tag kritik">Final Soru 3 · H11</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="story-box">
+              <div class="story-title">ASM’nin 3 Kutusu (Sınavda Karıştırma!)</div>
+              <ol style="margin-bottom:0">
+                <li><strong>Durum Kutusu (Dikdörtgen ▭):</strong> İçinde durum adı (<code>T₀</code>), ikili kodu (<code>00</code>) ve <strong>Moore çıkışları</strong> (sadece duruma bağlı — o duruma girilince 1 olan çıkışlar!).</li>
+                <li><strong>Karar Kutusu (Baklava ◇):</strong> Giriş değişkenini (<code>x</code>) test eder; <code>0</code> ve <code>1</code> çıkış yollarına ayrılır.</li>
+                <li><strong>Koşullu Çıkış Kutusu (Oval / Yuvarlak Köşeli):</strong> Karar kutusunun bir dalına bağlıdır — <strong>Mealy çıkışıdır!</strong> (Hem o durumdaysan HEM de o giriş koşulu doğruysa 1 olur!)</li>
+              </ol>
+            </div>
+            <div class="callout">
+              <strong>ASM Bloğu Kuralı:</strong> 1 Durum Kutusu + ona bağlı tüm Karar ve Koşullu Çıkış kutuları = <strong>1 ASM Bloğu = 1 Saat Vuruşu!</strong> Her ASM bloğunun <em>yalnızca 1 girişi</em> vardır ama koşullara göre birden fazla çıkışı olabilir.
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 235" xmlns="http://www.w3.org/2000/svg">
+              <g font-family="monospace" font-size="10" text-anchor="middle">
+                <!-- State box T0 -->
+                <text x="115" y="16" fill="#e89b3c" font-weight="bold">T0</text><text x="195" y="16" fill="#a6a5a0">00</text>
+                <rect x="105" y="20" width="100" height="36" fill="#212125" stroke="#e89b3c" stroke-width="2"/>
+                <text x="155" y="42" fill="#4ade80" font-weight="bold">Z = 1 (Moore)</text>
+                <line x1="155" y1="56" x2="155" y2="76" stroke="#e89b3c" stroke-width="1.8"/>
+                <!-- Decision diamond x -->
+                <polygon points="155,76 195,102 155,128 115,102" fill="#17171a" stroke="#d4a373" stroke-width="2"/>
+                <text x="155" y="106" fill="#f2f1ed" font-weight="bold">x</text>
+                <!-- 0 branch left -->
+                <line x1="115" y1="102" x2="55" y2="102" stroke="#f87171" stroke-width="1.8"/>
+                <line x1="55" y1="102" x2="55" y2="188" stroke="#f87171" stroke-width="1.8"/>
+                <text x="85" y="96" fill="#f87171">0</text>
+                <text x="55" y="204" fill="#f87171">→ T0’a dön</text>
+                <!-- 1 branch right to conditional output -->
+                <line x1="195" y1="102" x2="255" y2="102" stroke="#4ade80" stroke-width="1.8"/>
+                <line x1="255" y1="102" x2="255" y2="132" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="225" y="96" fill="#4ade80">1</text>
+                <rect x="200" y="132" width="110" height="34" rx="17" fill="rgba(74,222,128,0.12)" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="255" y="153" fill="#4ade80" font-weight="bold">Y = 1 (Mealy)</text>
+                <line x1="255" y1="166" x2="255" y2="192" stroke="#4ade80" stroke-width="1.8"/>
+                <text x="255" y="206" fill="#4ade80">→ T1’e git</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Bu ASM bloğunun tablo satırı: T0’da Z hep 1 (Moore); x=0 → T0, Y=0; x=1 → T1, Y=1 (Mealy)!</div>
+          </div>
+        </div>
+
+        <h3>📝 ASM’den Durum Tablosu &amp; Devreye 4 Adım</h3>
+        <ol>
+          <li>Her <strong>Durum Kutusu</strong> için tablonun bir satırını aç; durum kutusunun içindeki çıkış (<code>Z</code>) o satırın <em>tüm girişlerinde</em> <code>1</code>’dir (Moore).</li>
+          <li>Karar baklavalarından geçen her <code>x=0</code>, <code>x=1</code> yolu takip edilir: yolun ucunda hangi durum kutusuna gidiyorsa o <strong>Sonraki Durum</strong> olur.</li>
+          <li>O yol üzerinde <strong>Oval (Koşullu Çıkış)</strong> kutusu varsa o giriş için o Mealy çıkışı <code>1</code>, yoksa <code>0</code> yazılır!</li>
+          <li>Durum tablosu hazır olduktan sonra birebir <strong>Sekme 3</strong> adımları uygulanır: Durum indirgeme → FF uyarım tablosu → K-Map → Devre!</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ROM, PLA, PAL ==================== -->
+    <section id="tab-rom" class="tab-content">
+      <div class="card">
+        <h2>💾 5. ROM, PLA ve PAL ile Devre Tasarımı <span class="tag kritik">Final Soru 4 · H13</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="story-box">
+              <div class="story-title">ROM ile Devre Tasarlamak Neden Çok Kolay?</div>
+              <p style="margin:0">ROM’un içinde <strong><code>k</code> girişli sabit bir <code>k × 2ᵏ</code> Kod Çözücü (Decoder)</strong> ve çıkışta <strong>programlanabilir <code>n</code> tane OR kapısı</strong> vardır! Yani <strong>K-Haritası sadeleştirmesi YAPMANA GEREK YOK!</strong> Doğrudan doğruluk tablosundaki <code>1</code> olan satırların mintermlerini OR kapılarına çarpı (<code>×</code>) koyarak bağlarsın — bitti!</p>
+            </div>
+            <div class="formula-box"><span class="f-label">ROM Boyutu &amp; 4 Adımlık Sınav Reçetesi</span>• ROM Boyutu:  2ᵏ × n bit   (k = adres/giriş biti, n = ROM’a giren çıkış sayısı)
+• 1) Tüm giriş kombinasyonları için Doğruluk Tablosunu yaz.
+• 2) ROM GEREKTİRMEYEN çıkışları ayır! (Her zaman 0, her zaman 1,
+     veya doğrudan bir girişe Aᵢ ya da Aᵢ’ye eşit olan çıkışları ROM’a sokma!)
+• 3) Kalan n çıkış için ROM boyutunu (2ᵏ × n) ve Program Tablosunu yaz.
+• 4) k×2ᵏ Decoder + n adet OR kapısıyla ROM devresini çiz (1’lere × koy).</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 205" xmlns="http://www.w3.org/2000/svg">
+              <g font-family="monospace" font-size="9.5" text-anchor="middle">
+                <rect x="20" y="25" width="76" height="150" rx="8" fill="#212125" stroke="#e89b3c" stroke-width="2"/>
+                <text x="58" y="95" fill="#e89b3c" font-weight="bold">3 × 8</text>
+                <text x="58" y="110" fill="#f2f1ed">Decoder</text>
+                <text x="58" y="125" fill="#a6a5a0">(Sabit AND)</text>
+                <!-- 8 lines -->
+                <g stroke="#555" stroke-width="1.3">
+                  <line x1="96" y1="36" x2="295" y2="36"/><line x1="96" y1="54" x2="295" y2="54"/>
+                  <line x1="96" y1="72" x2="295" y2="72"/><line x1="96" y1="90" x2="295" y2="90"/>
+                  <line x1="96" y1="108" x2="295" y2="108"/><line x1="96" y1="126" x2="295" y2="126"/>
+                  <line x1="96" y1="144" x2="295" y2="144"/><line x1="96" y1="162" x2="295" y2="162"/>
+                </g>
+                <!-- 4 vertical OR columns -->
+                <g stroke="#4ade80" stroke-width="1.6">
+                  <line x1="145" y1="30" x2="145" y2="178"/><line x1="190" y1="30" x2="190" y2="178"/>
+                  <line x1="235" y1="30" x2="235" y2="178"/><line x1="280" y1="30" x2="280" y2="178"/>
+                </g>
+                <!-- sample fuse X marks for 3-bit square B5,B4,B3,B2 -->
+                <g fill="#e89b3c" font-weight="bold" font-size="11">
+                  <!-- B5: m6,m7 -->
+                  <text x="145" y="148">×</text><text x="145" y="166">×</text>
+                  <!-- B4: m4,m5,m7 -->
+                  <text x="190" y="112">×</text><text x="190" y="130">×</text><text x="190" y="166">×</text>
+                  <!-- B3: m3,m5,m6 -->
+                  <text x="235" y="94">×</text><text x="235" y="130">×</text><text x="235" y="148">×</text>
+                  <!-- B2: m2,m6 -->
+                  <text x="280" y="76">×</text><text x="280" y="148">×</text>
+                </g>
+                <text x="145" y="194" fill="#4ade80">B5</text><text x="190" y="194" fill="#4ade80">B4</text>
+                <text x="235" y="194" fill="#4ade80">B3</text><text x="280" y="194" fill="#4ade80">B2</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">3-bit Kare Alma Devresi: B0=A0 ve B1=0 ROM’a GİRMEZ! Geriye 8×4 ROM (32 bit) yeter!</div>
+          </div>
+        </div>
+
+        <details class="example-acc" open>
+          <summary>🔥 Klasik Sınav Örneği (Mano &amp; final-sinav.html): 3-Bit Sayının Karesini Alan ROM Devresi (B = A²)</summary>
+          <div class="acc-body">
+            <p>3-bit giriş <code>A₂A₁A₀</code> (0..7) → karesi en fazla <code>7² = 49</code> olduğu için 6-bit çıkış <code>B₅B₄B₃B₂B₁B₀</code> gerekir.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th class="num">A₂A₁A₀</th><th class="num">Sayı</th><th class="num">Karesi</th><th class="num">B₅</th><th class="num">B₄</th><th class="num">B₃</th><th class="num">B₂</th><th class="num">B₁ (Sabit 0!)</th><th class="num">B₀ (= A₀!)</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">0</td></tr>
+                  <tr><td class="num">001</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">1</td></tr>
+                  <tr><td class="num">010</td><td class="num">2</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num ok">0</td><td class="num hi">0</td></tr>
+                  <tr><td class="num">011</td><td class="num">3</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">1</td></tr>
+                  <tr><td class="num">100</td><td class="num">4</td><td class="num">16</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">0</td></tr>
+                  <tr><td class="num">101</td><td class="num">5</td><td class="num">25</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">1</td></tr>
+                  <tr><td class="num">110</td><td class="num">6</td><td class="num">36</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num ok">0</td><td class="num hi">0</td></tr>
+                  <tr><td class="num">111</td><td class="num">7</td><td class="num">49</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num ok">0</td><td class="num hi">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>ROM Gerektirmeyen Çıkışlar:</strong> <code>B₀ = A₀</code> (direkt tel bağla!) ve <code>B₁ = 0</code> (direkt toprak/0 bağla!).</li>
+              <li><strong>Gereken ROM Boyutu:</strong> <code>2³ × 4 = 8 × 4</code> (32 bit) ROM! (8×6 değil!).</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>⚖️ ROM vs. PLA vs. PAL Karşılaştırması (H13)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Yapı</th><th>AND Dizisi</th><th>OR Dizisi</th><th>Temel Özellik</th></tr></thead>
+            <tbody>
+              <tr><td><strong>PROM / ROM</strong></td><td><strong>Sabit</strong> (Kod çözücü — tüm mintermler)</td><td><strong>Programlanabilir</strong></td><td>Sadeleştirme gerekmez; çıkış sayısı çoksa ideal.</td></tr>
+              <tr><td><strong>PAL</strong></td><td><strong>Programlanabilir</strong></td><td><strong>Sabit</strong></td><td>Hızlı ve ucuz; her OR kapısının çarpım terimleri paylaşılamaz.</td></tr>
+              <tr><td><strong>PLA</strong></td><td><strong>Programlanabilir</strong></td><td><strong>Programlanabilir</strong></td><td>En esnek! Farklı çıkışlar ortak çarpım terimlerini paylaşabilir (K-Map sadeleştirme gerekir!).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: FUNDAMENTALS, COUNTERS & RISC ==================== -->
+    <section id="tab-misc" class="tab-content">
+      <div class="card">
+        <h2>⚙️ 6. Hızlı Temel Tekrar: Kombinasyonel, Yazmaç/Sayıcı &amp; Basit-RISC <span class="src-badge">H1–7, H12, H14</span></h2>
+        <div class="grid-2">
+          <div class="story-box">
+            <div class="story-title">H1–H7 · Sayı Sistemleri, Boole &amp; Kombinasyonel Devreler</div>
+            <ul style="margin-bottom:0">
+              <li><strong>2’ye Tümleyen (Negatif Sayı):</strong> Bitleri tersle + 1 ekle! (Örn. 4-bit <code>−5</code>: <code>0101 → 1010 + 1 = 1011</code>).</li>
+              <li><strong>De Morgan:</strong> <code>(A + B)' = A'·B'</code> ve <code>(A·B)' = A' + B'</code>. <strong>NAND</strong> ve <strong>NOR</strong> evrensel kapılardır (tek başlarına tüm kapıları kurarlar).</li>
+              <li><strong>Tam Toplayıcı (Full Adder):</strong> <code>S = A ⊕ B ⊕ Cᵢₙ</code>, <code>Cₒᵤₜ = AB + Cᵢₙ(A ⊕ B)</code>.</li>
+              <li><strong>MUX (Çoklayıcı) ile Fonksiyon Gerçekleme:</strong> <code>n</code> değişkenli fonksiyon <code>2ⁿ⁻¹ × 1</code> MUX ile kurulur! İlk <code>n−1</code> değişken seçme uçlarına, veri girişlerine <code>0, 1, D, D'</code> bağlanır.</li>
+            </ul>
+          </div>
+          <div class="story-box">
+            <div class="story-title">H12 &amp; H14 · Yazmaçlar, Sayıcılar &amp; Basit-RISC İşlemci</div>
+            <ul style="margin-bottom:0">
+              <li><strong>Kaydırmalı Yazmaç (Shift Register):</strong> Her saat vuruşunda bitler 1 sağa/sola kayar (SISO, SIPO, PISO, PIPO).</li>
+              <li><strong>Halka Sayıcı (Ring Counter):</strong> <code>n</code> FF → <code>n</code> durum. <strong>Johnson Sayıcı:</strong> <code>Q'</code> geri beslenir → <code>n</code> FF ile <code>2n</code> durum!</li>
+              <li><strong>Senkron vs. Asenkron (Ripple) Sayıcı:</strong> Senkronda tüm FF’ler aynı saat sinyaliyle aynı anda tetiklenir (hızlı, gecikme birikmez).</li>
+              <li><strong>Basit-RISC &amp; Boru Hattı (H14):</strong> Komut döngüsü: <code>IF</code> (Getir) → <code>ID</code> (Çöz) → <code>EX</code> (Yürüt) → <code>MEM</code> (Bellek) → <code>WB</code> (Geri Yaz).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: 15 QUIZ CARDS ==================== -->
+    <section id="tab-quiz" class="tab-content">
+      <div class="card">
+        <h2>🧠 BİL 2017 — 15 Final Soru-Cevap Kartı</h2>
+        <div style="margin-bottom:12px;display:flex;gap:8px">
+          <button id="revealAllQuiz" class="sm">Tüm Cevapları Aç</button>
+          <button id="hideAllQuiz" class="sm">Tümünü Gizle</button>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORE_KEY = 'bil2017_saytas_state_v1';
+    let state = { theme: 'dark', checked: {} };
+    function load() { try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); state = { theme: s.theme || 'dark', checked: s.checked || {} }; } catch (_) {} }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme); document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema'; }
+
+    // ==================== INTERACTIVE 4x4 K-MAP SOLVER ====================
+    const GRAY = [0, 1, 3, 2];
+    const GRAY_LBL = ['00', '01', '11', '10'];
+    let kmap = Array(16).fill(0); // 0, 1, or 2 (X)
+
+    const KMAP_PRESETS = {
+      q11: [1,3,4,6,9,11,12,14],
+      q12: [1,3,4,5,6,7,9,11,13,15],
+      q13: [0,1,2,4,6,8,9],
+      q14: [1,5,7,13,15],
+      q15: [1,3,6,7,14,15],
+      q16: [1,5,9,11,13,15],
+      clear: []
+    };
+
+    function solveKMap(cells) {
+      const ones = [], allowed = new Set();
+      cells.forEach((v, m) => { if (v === 1) { ones.push(m); allowed.add(m); } else if (v === 2) allowed.add(m); });
+      if (!ones.length) return '0';
+      if (allowed.size === 16) return '1';
+
+      // Generate all valid implicants (pattern of 4 chars: '0','1','-')
+      const imps = [];
+      const vals = ['0', '1', '-'];
+      for (const a of vals) for (const b of vals) for (const c of vals) for (const d of vals) {
+        const pat = a + b + c + d;
+        const cov = [];
+        let ok = true;
+        for (let m = 0; m < 16; m++) {
+          const bits = m.toString(2).padStart(4, '0');
+          let match = true;
+          for (let i = 0; i < 4; i++) if (pat[i] !== '-' && pat[i] !== bits[i]) { match = false; break; }
+          if (match) { if (!allowed.has(m)) { ok = false; break; } cov.push(m); }
+        }
+        if (ok && cov.some(m => cells[m] === 1)) imps.push({ pat, cov: new Set(cov), lits: pat.replace(/-/g, '').length });
+      }
+      // Keep only prime implicants (not subset of another)
+      const primes = imps.filter((p, i) => !imps.some((q, j) => i !== j && q.cov.size > p.cov.size && [...p.cov].every(x => q.cov.has(x))));
+
+      // Exact minimal cover (small search since 4-var <= 16 primes)
+      let best = null;
+      function search(idx, chosen, covered) {
+        if (best && chosen.length > best.length) return;
+        if (ones.every(m => covered.has(m))) {
+          const lits = chosen.reduce((s, p) => s + p.lits, 0);
+          if (!best || chosen.length < best.length || (chosen.length === best.length && lits < best.reduce((s, p) => s + p.lits, 0))) {
+            best = [...chosen];
+          }
+          return;
+        }
+        if (idx >= primes.length) return;
+        // Pick first uncovered minterm to branch tightly
+        const target = ones.find(m => !covered.has(m));
+        for (let i = idx; i < primes.length; i++) {
+          if (primes[i].cov.has(target)) {
+            const nc = new Set(covered);
+            primes[i].cov.forEach(x => nc.add(x));
+            chosen.push(primes[i]);
+            search(i + 1, chosen, nc);
+            chosen.pop();
+          }
+        }
+      }
+      search(0, [], new Set());
+
+      const vars = ['A', 'B', 'C', 'D'];
+      const patToStr = pat => pat.split('').map((ch, i) => ch === '1' ? vars[i] : (ch === '0' ? vars[i] + "'" : '')).join('') || '1';
+      return best ? best.map(p => patToStr(p.pat)).join(' + ') : '0';
+    }
+
+    function renderKMap() {
+      const wrap = document.getElementById('kmapTableWrap');
+      let html = `<table class="kmap-grid"><thead><tr><th>AB \\ CD</th>${GRAY_LBL.map(l => `<th>${l}</th>`).join('')}</tr></thead><tbody>`;
+      for (let r = 0; r < 4; r++) {
+        html += `<tr><th>${GRAY_LBL[r]}</th>`;
+        for (let c = 0; c < 4; c++) {
+          const m = (GRAY[r] << 2) | GRAY[c];
+          const v = kmap[m];
+          const cls = v === 1 ? 'v1' : (v === 2 ? 'vx' : 'v0');
+          html += `<td class="kmap-cell ${cls}" data-m="${m}"><span class="m-idx">${m}</span>${v === 2 ? 'X' : v}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll('.kmap-cell').forEach(td => td.addEventListener('click', () => {
+        const m = parseInt(td.dataset.m, 10);
+        kmap[m] = (kmap[m] + 1) % 3;
+        renderKMap();
+      }));
+
+      const minList = kmap.map((v, m) => v === 1 ? m : -1).filter(m => m >= 0);
+      const dcList  = kmap.map((v, m) => v === 2 ? m : -1).filter(m => m >= 0);
+      const expr = solveKMap(kmap);
+      document.getElementById('kmapResult').innerHTML =
+        `<strong>En Sade SOP:</strong> <code style="font-size:0.96rem;color:var(--success)">F(A,B,C,D) = ${expr}</code>` +
+        `<br><span style="font-size:0.8rem">Σ(${minList.join(',') || '∅'})${dcList.length ? ' + d(' + dcList.join(',') + ')' : ''}</span>`;
+    }
+
+    function applyKMapPreset(key) {
+      kmap.fill(0);
+      (KMAP_PRESETS[key] || []).forEach(m => kmap[m] = 1);
+      renderKMap();
+    }
+
+    const QUIZ = [
+      { tag: 'H4 · K-Map', q: '4 değişkenli K-Map’te 0, 2, 8, 10 köşe hücreleri birleşirse hangi terim çıkar?', a: 'B\'D\'! Çünkü A ve C değişir (0 ve 1 alır), B=0 ve D=0 sabit kalır.' },
+      { tag: 'H4 · K-Map', q: 'K-Map’te Don’t Care (X) hücreleri ne zaman 1, ne zaman 0 kabul edilir?', a: 'Yalnızca mevcut bir 1 grubunu büyütüp (ör. 2’liyi 4’lü yapıp) terimi sadeleştiriyorsa 1 alınır; tek başına X’ler için asla grup kurulmaz.' },
+      { tag: 'H8 · Flip-Flop', q: 'Mandal (Latch) ile Flip-Flop arasındaki temel fark nedir?', a: 'Latch seviye tetiklemelidir (clock=1 iken sürekli geçirir); Flip-Flop kenar tetiklemelidir (sadece yükselen ↑ veya düşen ↓ kenarda güncellenir).' },
+      { tag: 'H8 · Uyarım', q: 'T Flip-Flop uyarım kuralı tek cümlede nedir?', a: 'Durum değişmiyorsa (0→0 veya 1→1) T = 0; durum değişiyorsa (0→1 veya 1→0) T = 1.' },
+      { tag: 'H8 · Uyarım', q: 'JK Flip-Flop uyarım tablosunda 0→0, 0→1, 1→0, 1→1 için (J, K) değerleri nedir?', a: '0→0: (0, X), 0→1: (1, X), 1→0: (X, 1), 1→1: (X, 0).' },
+      { tag: 'H9 · Moore/Mealy', q: 'Moore makinesi ile Mealy makinesi arasındaki fark nedir?', a: 'Moore’da çıkış yalnızca mevcut duruma bağlıdır; Mealy’de çıkış hem mevcut duruma hem de girişe bağlıdır (genelde daha az durum gerektirir).' },
+      { tag: 'H10 · İndirgeme', q: 'İki durumun eşdeğer (indirgenebilir) olması için 2 şart nedir?', a: 'Her olası girişte (1) aynı çıkışı vermeleri VE (2) aynı (veya eşdeğer) sonraki durumlara gitmeleri gerekir.' },
+      { tag: 'H10 · Self-Correct', q: 'Bir ardışıl devrenin "kendini düzelten (self-correcting)" olduğu nasıl ispatlanır?', a: 'Kullanılmayan ikili durumların tamamı FF giriş denklemlerinde yerine konur; tüm giriş kombinasyonlarında sonlu saat vuruşunda geçerli bir duruma döndükleri (kendi aralarında döngüye girmedikleri) gösterilir.' },
+      { tag: 'H11 · ASM', q: 'ASM diyagramında Moore çıkışı nereye, Mealy çıkışı nereye yazılır?', a: 'Moore çıkışı Dikdörtgen (Durum Kutusu) içine; Mealy çıkışı karar baklavasından sonraki Oval (Koşullu Çıkış Kutusu) içine yazılır.' },
+      { tag: 'H11 · ASM', q: 'Bir ASM bloğu kaç saat vuruşunu (clock cycle) temsil eder?', a: 'Tam olarak 1 saat vuruşunu! (1 durum kutusu + ona bağlı karar ve koşullu çıkış kutuları).' },
+      { tag: 'H13 · ROM', q: 'k girişli ve ROM’a bağlanan n çıkışlı bir devrede ROM boyutu kaç bittir?', a: '2ᵏ × n bittir (k×2ᵏ sabit kod çözücü + n adet programlanabilir OR kapısı).' },
+      { tag: 'H13 · ROM', q: '3-bit sayının karesini alan devrede neden 8×6 yerine 8×4 ROM yeterlidir?', a: 'Çünkü B₀ = A₀ (doğrudan girişe eşit) ve B₁ = 0 (sabit 0) olduğundan bu 2 çıkış ROM gerektirmez!' },
+      { tag: 'H13 · PLA/PAL', q: 'ROM, PAL ve PLA arasında hangisinde hem AND hem OR dizisi programlanabilir?', a: 'PLA’da ikisi de programlanabilir. ROM’da AND sabit/OR prog.; PAL’da AND prog./OR sabittir.' },
+      { tag: 'H7 · MUX', q: '4 değişkenli bir Boole fonksiyonu en küçük hangi MUX ile ek kapısız (sadece NOT ile) gerçeklenebilir?', a: '8×1 MUX ile! (A, B, C seçme uçlarına; 8 veri girişine 0, 1, D veya D\' bağlanır).' },
+      { tag: 'H12 · Sayıcı', q: '4 Flip-Flop ile Halka Sayıcı (Ring) ve Johnson Sayıcı kaç farklı durum sayar?', a: 'Halka sayıcı n = 4 durum; Johnson sayıcı (Q\' geri beslemeli) 2n = 8 durum sayar.' }
+    ];
+
+    function init() {
+      load(); applyTheme();
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); });
+      document.querySelectorAll('#topicChecklist input[type="checkbox"]').forEach(cb => {
+        const k = cb.dataset.k; cb.checked = !!state.checked[k]; cb.closest('.topic-check').classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => { state.checked[k] = cb.checked; cb.closest('.topic-check').classList.toggle('done', cb.checked); save(); });
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      }));
+
+      document.getElementById('kmapPreset').addEventListener('change', e => applyKMapPreset(e.target.value));
+      applyKMapPreset('q11');
+
+      const g = document.getElementById('quizGrid');
+      g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
+      g.querySelectorAll('.toggle-q').forEach(b => b.addEventListener('click', () => { const c = b.closest('.quiz-card'); const r = c.classList.toggle('revealed'); b.textContent = r ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster'; }));
+      document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
+      document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
+    }
+    init();
+  </script>
+</body>
+</html>
