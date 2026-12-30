@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİL 2009 — Çizge Kuramı | Adım Adım Öğrenme Rehberi</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-elev: #121214;
+      --bg-card: #17171a;
+      --bg-card-hover: #1f1f23;
+      --bg-soft: #212125;
+      --border: #2b2b30;
+      --border-strong: #3d3d44;
+      --text: #f2f1ed;
+      --text-muted: #a6a5a0;
+      --text-dim: #74736e;
+      --primary: #e89b3c;
+      --primary-ink: #121110;
+      --primary-soft: rgba(232, 155, 60, 0.14);
+      --primary-border: rgba(232, 155, 60, 0.36);
+      --primary-hover: #f3ae55;
+      --accent: #d4a373;
+      --accent-soft: rgba(212, 163, 115, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #faf8f4;
+      --bg-soft: #efeae0;
+      --border: #e2dbd0;
+      --border-strong: #c9bfb0;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-dim: #78716c;
+      --primary: #c26d14;
+      --primary-ink: #ffffff;
+      --primary-soft: rgba(194, 109, 20, 0.11);
+      --primary-border: rgba(194, 109, 20, 0.32);
+      --primary-hover: #a65b0e;
+      --accent: #9a5b25;
+      --accent-soft: rgba(154, 91, 37, 0.11);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 18px 18px 72px; }
+
+    /* Course Switcher */
+    .course-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 14px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; }
+    .course-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .course-link { text-decoration: none; color: var(--text-muted); font-size: 0.84rem; font-weight: 700; padding: 7px 13px; border-radius: 9px; border: 1px solid transparent; transition: all 0.15s ease; }
+    .course-link:hover { background: var(--bg-soft); color: var(--text); }
+    .course-link.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .course-nav-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); }
+
+    /* Header */
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: linear-gradient(135deg, var(--bg-card), var(--bg-elev)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand h1 { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-pill { font-family: var(--mono); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-weight: 600; }
+    .brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+    .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    button { font-family: var(--font); font-size: 0.84rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px; }
+    button:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Checklist */
+    .checklist-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .checklist-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .checklist-strip { grid-template-columns: repeat(2, 1fr); } }
+    .topic-check { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: all 0.15s; user-select: none; }
+    .topic-check:hover { border-color: var(--border-strong); }
+    .topic-check.done { border-color: rgba(74, 222, 128, 0.45); background: var(--success-soft); }
+    .topic-check input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+    .topic-check span { font-size: 0.81rem; font-weight: 600; line-height: 1.25; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 13px; font-size: 0.85rem; border-radius: var(--radius-sm); }
+    .tab-btn:hover { color: var(--text); background: var(--bg-soft); transform: none; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Cards & Layout */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 10px; color: var(--primary); }
+    .card p { color: var(--text-muted); font-size: 0.91rem; margin-bottom: 10px; }
+    .card ul, .card ol { padding-left: 20px; color: var(--text-muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .card strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .visual-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 12px; }
+    @media (max-width: 860px) { .visual-split { grid-template-columns: 1fr; } }
+
+    .diagram-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .diagram-box svg { width: 100%; height: auto; max-height: 260px; display: block; margin: 0 auto; }
+    .diagram-caption { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
+
+    .story-box { background: var(--bg-elev); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    .story-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 800; margin-bottom: 6px; }
+
+    .step-timeline { display: flex; flex-direction: column; gap: 9px; margin: 12px 0; }
+    .t-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+    .t-num { font-family: var(--mono); font-size: 0.76rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); padding: 3px 8px; border-radius: 7px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .t-body { font-size: 0.88rem; color: var(--text-muted); }
+    .t-body strong { color: var(--text); }
+
+    .formula-box { background: var(--bg-elev); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-family: var(--mono); font-size: 0.86rem; color: var(--text); overflow-x: auto; line-height: 1.72; white-space: pre-wrap; }
+    .formula-box .f-label { display: block; font-family: var(--font); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+
+    .callout { background: var(--bg-soft); border-left: 3px solid var(--warning); border-radius: 0 10px 10px 0; padding: 12px 14px; margin: 12px 0; font-size: 0.87rem; color: var(--text-muted); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .callout.success { border-left-color: var(--success); background: var(--success-soft); color: var(--text); }
+
+    .src-badge { font-family: var(--mono); font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--accent); border: 1px solid var(--border); font-weight: 600; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.kritik { background: var(--danger-soft); color: var(--danger); }
+    .tag.yuksek { background: var(--warning-soft); color: var(--warning); }
+    .tag.tamam { background: var(--success-soft); color: var(--success); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0; background: var(--bg-elev); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { font-family: var(--mono); text-align: center; }
+    tr.active-row { background: var(--primary-soft); }
+
+    code { font-family: var(--mono); font-size: 0.82rem; background: var(--bg-soft); color: var(--accent); padding: 2px 6px; border-radius: 5px; }
+    pre.code-block { font-family: var(--mono); font-size: 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; overflow-x: auto; color: var(--text); line-height: 1.55; margin: 10px 0; }
+    .ok { color: var(--success); font-weight: 700; }
+    .no { color: var(--danger); font-weight: 700; }
+    .hi { color: var(--primary); font-weight: 700; }
+
+    /* Interactive Step Player */
+    .player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--bg-elev); border: 1px solid var(--primary-border); border-radius: 10px; margin-bottom: 12px; }
+    .player-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .step-counter { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; color: var(--primary); padding: 4px 10px; background: var(--primary-soft); border-radius: 999px; }
+    .narrative-box { background: var(--bg-elev); border: 1px solid var(--border-strong); border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; font-size: 0.9rem; }
+    .narrative-box h4 { font-size: 0.94rem; color: var(--primary); margin-bottom: 5px; }
+    .narrative-box p { margin: 0; color: var(--text); }
+
+    .struct-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 0.82rem; margin-top: 10px; }
+    .struct-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .s-chip { padding: 4px 10px; border-radius: 7px; background: var(--bg-soft); border: 1px solid var(--border-strong); font-weight: 700; }
+    .s-chip.top { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .s-chip.done { background: var(--success-soft); border-color: rgba(74, 222, 128, 0.45); color: var(--success); }
+
+    details.example-acc { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; }
+    details.example-acc summary { padding: 12px 16px; cursor: pointer; font-weight: 700; font-size: 0.91rem; background: rgba(255, 255, 255, 0.015); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    details.example-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+    details.example-acc .acc-body { padding: 14px 16px; }
+
+    select { font-family: var(--mono); background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.83rem; outline: none; }
+    select:focus { border-color: var(--primary); }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Quiz */
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .quiz-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .quiz-q { font-weight: 700; font-size: 0.91rem; }
+    .quiz-a { display: none; font-size: 0.84rem; color: var(--text-muted); background: var(--bg-soft); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--success); }
+    .quiz-card.revealed .quiz-a { display: block; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .course-nav, .top-actions, .tabs, .checklist-strip, button { display: none !important; }
+      .tab-content { display: block !important; }
+      .card, details.example-acc { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- COURSE SWITCHER -->
+    <nav class="course-nav">
+      <div class="course-links">
+        <a class="course-link" href="index.html">📘 BİL 2011 · Algoritmalar ve Veri Yapıları</a>
+        <a class="course-link" href="sayisal.html">📐 BİL 2013 · Sayısal Çözümleme</a>
+        <a class="course-link active" href="cizge.html">🕸️ BİL 2009 · Çizge Kuramı</a>
+      </div>
+      <span class="course-nav-meta">DEÜ · 2026–2027 Güz · Finaller Hub</span>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="course-pill">BİL 2009</span>
+          Çizge Kuramı — Sıfırdan Adım Adım Öğrenme Rehberi
+        </h1>
+        <p>Her konu günlük hayat benzetmesi, elle çözümlü tablo/matris örnekleri ve <strong>◀ Önceki / ▶ Sonraki Adım</strong> canlı oynatıcısıyla anlatılır</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn">☀️ Açık Tema</button>
+        <button onclick="window.print()">🖨️ PDF Yazdır</button>
+      </div>
+    </header>
+
+    <!-- CHECKLIST -->
+    <section class="checklist-strip" id="topicChecklist">
+      <label class="topic-check"><input type="checkbox" data-k="matrices" /><span>1. Temeller &amp; Matrisler</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="coloring" /><span>2. Tepe Boyama (Welsh-Powell)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="dijkstra" /><span>3. En Kısa Yol (Dijkstra)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="mst" /><span>4. Kapsayan Ağaç (MST)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="dfsbfs" /><span>5. Dolaşma (DFS &amp; BFS)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="matching" /><span>6. Eşlemeler &amp; Macar Alg.</span></label>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="basics">1️⃣ Temeller, Matrisler &amp; Boyama</button>
+      <button class="tab-btn" data-tab="dijkstra">2️⃣ En Kısa Yol (Dijkstra)</button>
+      <button class="tab-btn" data-tab="mst">3️⃣ Kapsayan Ağaç (MST)</button>
+      <button class="tab-btn" data-tab="dfsbfs">4️⃣ Dolaşma (DFS &amp; BFS)</button>
+      <button class="tab-btn" data-tab="matching">5️⃣ Eşlemeler &amp; Macar Algoritması</button>
+      <button class="tab-btn" data-tab="player">🎬 Adım Adım Canlı Oynatıcı</button>
+      <button class="tab-btn" data-tab="exam">✍️ Sınav Provası &amp; 12 Kart</button>
+    </nav>
+
+    <!-- ==================== TAB 1: BASICS, MATRICES & COLORING ==================== -->
+    <section id="tab-basics" class="tab-content active">
+      <div class="card">
+        <h2>1️⃣ Çizge Nedir? Temel Kelimeler (Sıfırdan) <span class="src-badge">Hafta 1 &amp; 3</span></h2>
+        <div class="story-box">
+          <div class="story-title">Günlük Hayat Benzetmesi</div>
+          <p style="margin:0">Çizge (Graph) dediğimiz şey aslında bir <strong>harita veya arkadaşlık ağıdır</strong>. Şehirler (veya kişiler) = <strong>Tepeler (<code>V</code>)</strong>, şehirleri bağlayan yollar = <strong>Ayrıtlar (<code>E</code>)</strong>. Bir şehirden kaç yol çıkıyorsa o şehrin <strong>derecesi (<code>deg(v)</code>)</strong> odur. Yollar tek yönlüyse <strong>yönlü çizge</strong>, çift yönlüyse <strong>yönsüz çizge</strong> deriz.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout" style="margin:0">
+            <strong>El Sıkışma Lemması:</strong><br>
+            Her yolun 2 ucu olduğu için tüm tepelerin derecelerini toplarsan her zaman <code>2 × |E|</code> çıkar! Yani <strong>tek dereceli tepe sayısı asla tek olamaz</strong> (0, 2, 4… tane olur).
+          </div>
+          <div class="callout success" style="margin:0">
+            <strong>Ağaç (Tree) = En Ekonomik Bağlantı:</strong><br>
+            Hiçbir kapalı döngü (<strong>çevre</strong>) yok ve her yerden her yere gidilebiliyor (<strong>bağlantılı</strong>). <code>n</code> tepe varsa <strong>tam <code>n − 1</code> ayrıt</strong> vardır! 1 ayrıt eklesen çevre olur, 1 ayrıt silsen kopar!
+          </div>
+          <div class="callout" style="margin:0">
+            <strong>İki Parçalı Çizge (Bipartite):</strong><br>
+            Tepeler Sol (<code>X</code>) ve Sağ (<code>Y</code>) diye 2 takıma ayrılır; kendi takım içi kenar yoktur, tüm kenarlar karşı takıma gider (ör. İşçiler ↔ İşler).
+          </div>
+        </div>
+
+        <h3>🔢 Komşuluk Matrisi (A) ve Bitişiklik Matrisi (B) Nasıl Kurulur? (Somut Örnek!)</h3>
+        <p>Sınavda bir çizge verilip "Komşuluk ve Bitişiklik matrislerini yazınız" denirse nasıl yapacaksın? Aşağıdaki <strong>4 tepeli, 5 ayrıtlı</strong> çizge üzerinde adım adım görelim:</p>
+
+        <div class="visual-split">
+          <div class="diagram-box">
+            <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#e89b3c" stroke-width="2.2">
+                <line x1="70" y1="45" x2="250" y2="45"/>   <!-- e1: 1-2 -->
+                <line x1="250" y1="45" x2="250" y2="145"/> <!-- e2: 2-3 -->
+                <line x1="250" y1="145" x2="70" y2="145"/> <!-- e3: 3-4 -->
+                <line x1="70" y1="145" x2="70" y2="45"/>   <!-- e4: 4-1 -->
+                <line x1="70" y1="45" x2="250" y2="145"/>  <!-- e5: 1-3 -->
+              </g>
+              <g fill="#4ade80" font-size="11" font-family="monospace" font-weight="bold">
+                <text x="160" y="37" text-anchor="middle">e1</text>
+                <text x="266" y="98">e2</text>
+                <text x="160" y="162" text-anchor="middle">e3</text>
+                <text x="48" y="98">e4</text>
+                <text x="168" y="92">e5</text>
+              </g>
+              <g fill="#17171a" stroke="#e89b3c" stroke-width="2.2">
+                <circle cx="70" cy="45" r="14"/><circle cx="250" cy="45" r="14"/>
+                <circle cx="250" cy="145" r="14"/><circle cx="70" cy="145" r="14"/>
+              </g>
+              <g fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">
+                <text x="70" y="49">v1</text><text x="250" y="49">v2</text>
+                <text x="250" y="149">v3</text><text x="70" y="149">v4</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">4 Tepe (v1..v4), 5 Ayrıt (e1..e5). Dereceler: deg(v1)=3, deg(v2)=2, deg(v3)=3, deg(v4)=2 → Toplam = 10 = 2×5 ✓</div>
+          </div>
+
+          <div>
+            <div class="step-timeline" style="margin-top:0">
+              <div class="t-step"><span class="t-num">KURAL A</span><div class="t-body"><strong>Komşuluk Matrisi (<code>n × n = 4 × 4</code>):</strong> Satır da tepe, sütun da tepe! "<code>v1</code> ile <code>v2</code> arasında çizgi var mı?" Varsa <code>1</code>, yoksa <code>0</code> yaz. Köşegen <code>0</code>’dır (döngü yoksa). Yönsüzde matris <strong>simetriktir</strong>!</div></div>
+              <div class="t-step"><span class="t-num">KURAL B</span><div class="t-body"><strong>Bitişiklik Matrisi (<code>n × m = 4 × 5</code>):</strong> Satır = <strong>Tepe</strong>, Sütun = <strong>Ayrıt</strong>! Örn. <code>e5</code> ayrıtı <code>v1</code> ve <code>v3</code>’e dokunuyor → <code>e5</code> sütununda sadece <code>v1</code> ve <code>v3</code> satırına <code>1</code> yaz, diğerleri <code>0</code>! (Yönlü olsaydı çıkan uca <code>+1</code>, giren uca <code>−1</code> yazardın!)</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Komşuluk (A)</th><th class="num">v1</th><th class="num">v2</th><th class="num">v3</th><th class="num">v4</th><th class="num">Satır Top. (=deg)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>v1</strong></td><td class="num">0</td><td class="num ok">1</td><td class="num ok">1</td><td class="num ok">1</td><td class="num hi">3</td></tr>
+                <tr><td><strong>v2</strong></td><td class="num ok">1</td><td class="num">0</td><td class="num ok">1</td><td class="num">0</td><td class="num hi">2</td></tr>
+                <tr><td><strong>v3</strong></td><td class="num ok">1</td><td class="num ok">1</td><td class="num">0</td><td class="num ok">1</td><td class="num hi">3</td></tr>
+                <tr><td><strong>v4</strong></td><td class="num ok">1</td><td class="num">0</td><td class="num ok">1</td><td class="num">0</td><td class="num hi">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bitişiklik (B)</th><th class="num">e1 (1-2)</th><th class="num">e2 (2-3)</th><th class="num">e3 (3-4)</th><th class="num">e4 (4-1)</th><th class="num">e5 (1-3)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>v1</strong></td><td class="num ok">1</td><td class="num">0</td><td class="num">0</td><td class="num ok">1</td><td class="num ok">1</td></tr>
+                <tr><td><strong>v2</strong></td><td class="num ok">1</td><td class="num ok">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><td><strong>v3</strong></td><td class="num">0</td><td class="num ok">1</td><td class="num ok">1</td><td class="num">0</td><td class="num ok">1</td></tr>
+                <tr><td><strong>v4</strong></td><td class="num">0</td><td class="num">0</td><td class="num ok">1</td><td class="num ok">1</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎨 Tepe Boyama (Welsh-Powell) — Adım Adım Tam Anlatım <span class="src-badge">Hafta 2</span></h2>
+        <div class="story-box">
+          <div class="story-title">Neden Boyuyoruz? (Sınav Çizelgeleme Benzetmesi)</div>
+          <p style="margin:0">Tepeler <strong>dersler</strong>, aralarındaki kenarlar <strong>"bu iki dersi alan ortak öğrenci var"</strong> demek olsun. Aynı anda sınava giremeyecek dersler (komşu tepeler) <strong>farklı saatlere (farklı renklere)</strong> konmalıdır! En az kaç sınav saati gerekir? = <strong>Kromatik Sayı <code>χ(G)</code></strong>!</p>
+        </div>
+
+        <div class="visual-split">
+          <div class="step-timeline" style="margin:0">
+            <div class="t-step"><span class="t-num">ADIM 1</span><div class="t-body"><strong>Dereceleri say ve büyükten küçüğe diz:</strong><br>Sağdaki çizgede: <code>v1 (deg=5)</code>, <code>v2 (3)</code>, <code>v3 (3)</code>, <code>v4 (3)</code>, <code>v5 (2)</code>, <code>v6 (2)</code>.</div></div>
+            <div class="t-step"><span class="t-num">ADIM 2</span><div class="t-body"><strong>Renk 1 (Kehribar) turu:</strong> Listenin başındaki <code>v1</code>’i <strong>Renk 1</strong> yap. Şimdi aşağıya doğru tek tek sor: "<code>v2</code>, <code>v1</code>’e komşu mu? EVET (geç). <code>v3, v4, v5, v6</code> hepsi <code>v1</code>’e komşu → HEPSİNİ GEÇ!" → <strong>Renk 1 = {v1}</strong>.</div></div>
+            <div class="t-step"><span class="t-num">ADIM 3</span><div class="t-body"><strong>Renk 2 (Yeşil) turu:</strong> Kalan en büyük tepe <code>v2</code> → <strong>Renk 2</strong> yap. Aşağı inip sor:<br>• <code>v3</code>, <code>v2</code>’ye komşu mu? EVET (geç).<br>• <code>v4</code>, <code>v2</code>’ye komşu mu? EVET (geç).<br>• <code>v5</code>, <code>v2</code>’ye komşu mu? <strong>HAYIR!</strong> → <code>v5</code> = <strong>Renk 2</strong>!<br>• <code>v6</code>, Renk 2’lilerden (<code>v2</code> veya <code>v5</code>) birine komşu mu? <strong>HAYIR!</strong> → <code>v6</code> = <strong>Renk 2</strong>!<br>→ <strong>Renk 2 = {v2, v5, v6}</strong>.</div></div>
+            <div class="t-step"><span class="t-num">ADIM 4</span><div class="t-body"><strong>Renk 3 (Kırmızı) turu:</strong> Kalan <code>v3</code> → <strong>Renk 3</strong>. Sıradaki <code>v4</code>, <code>v3</code>’e komşu mu? <strong>HAYIR!</strong> → <code>v4</code> = <strong>Renk 3</strong>!<br>Boyanmamış tepe kalmadı → <strong>Toplam 3 renk! <code>χ(G) = 3</code></strong>.</div></div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 320 195" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#555" stroke-width="2">
+                <line x1="160" y1="35" x2="75" y2="95"/><line x1="160" y1="35" x2="245" y2="95"/>
+                <line x1="160" y1="35" x2="160" y2="110"/><line x1="75" y1="95" x2="160" y2="110"/>
+                <line x1="245" y1="95" x2="160" y2="110"/><line x1="75" y1="95" x2="115" y2="165"/>
+                <line x1="245" y1="95" x2="205" y2="165"/><line x1="160" y1="110" x2="115" y2="165"/>
+                <line x1="160" y1="110" x2="205" y2="165"/>
+              </g>
+              <circle cx="160" cy="110" r="16" fill="#e89b3c"/><text x="160" y="114" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v1(5)</text>
+              <circle cx="160" cy="35" r="16" fill="#4ade80"/><text x="160" y="39" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v2(3)</text>
+              <circle cx="75" cy="95" r="16" fill="#f87171"/><text x="75" y="99" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v3(3)</text>
+              <circle cx="245" cy="95" r="16" fill="#f87171"/><text x="245" y="99" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v4(3)</text>
+              <circle cx="115" cy="165" r="16" fill="#4ade80"/><text x="115" y="169" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v5(2)</text>
+              <circle cx="205" cy="165" r="16" fill="#4ade80"/><text x="205" y="169" fill="#121110" font-size="10.5" font-weight="bold" text-anchor="middle">v6(2)</text>
+            </svg>
+            <div class="diagram-caption">Hiçbir komşu iki tepe aynı renkte değil ✓</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DIJKSTRA ==================== -->
+    <section id="tab-dijkstra" class="tab-content">
+      <div class="card">
+        <h2>2️⃣ En Kısa Yol (Dijkstra) — Hiç Bilmeyen Biri İçin Adım Adım <span class="src-badge">Hafta 6</span></h2>
+        <div class="story-box">
+          <div class="story-title">Günlük Hayat Benzetmesi (Google Maps Mantığı)</div>
+          <p style="margin:0"><strong>1 numaralı şehirdesin</strong> (uzaklığın <code>0</code>) ve diğer tüm şehirlere en kısa yolu bulmak istiyorsun. Başta diğer bütün şehirlerin uzaklığı bilinmiyor (<code>∞</code>). Her adımda iki basit hareket yaparsın:<br>
+          <strong>(1) KİLİTLE:</strong> Henüz kilitlemediklerin içinde <strong>sayısı en küçük olan şehri</strong> seç ve yıldızla (<code>*</code>) — "bu şehre daha kısa bir yol kesinlikle çıkamaz!"<br>
+          <strong>(2) GÜNCELLE (Gevşetme):</strong> Kilitlediğin şehrin komşularına bak: <em>"Benim üzerinden gelirsen daha mı kısa oluyor?"</em> Evetse eski sayıyı silip yenisini + kimden geldiğini yaz!</p>
+        </div>
+
+        <h3>🚶‍♂️ Hocanın 8 Tepeli Çizgesinde Adım Adım Anlatım (1 → 8)</h3>
+        <div class="step-timeline">
+          <div class="t-step"><span class="t-num">BAŞLANGIÇ</span><div class="t-body"><code>d[1] = 0</code>, diğer tüm tepeler <code>∞</code>. En küçük olan <strong>Tepe 1</strong>’i kilitliyoruz (<code>1*</code>).</div></div>
+          <div class="t-step"><span class="t-num">ADIM 1 (1*)</span><div class="t-body">1’in komşuları: <code>2</code> (yol=8) ve <code>3</code> (yol=7).<br>• <code>d[2] = 0 + 8 = 8 (1’den)</code> &nbsp;|&nbsp; <code>d[3] = 0 + 7 = 7 (1’den)</code>.<br>Şimdi kilitli olmayanlara bak: <code>2:8, 3:7, diğerleri:∞</code> → En küçük <strong>Tepe 3 (d=7)</strong> → <strong>3* KİLİTLENDİ!</strong></div></div>
+          <div class="t-step"><span class="t-num">ADIM 2 (3*)</span><div class="t-body">3’ün kilitli olmayan komşuları: <code>2</code> (4), <code>5</code> (3), <code>6</code> (6).<br>• 2 için dene: <code>7 + 4 = 11</code>. Ama 2’nin mevcut değeri <code>8</code> zaten daha küçük! → <strong>DEĞİŞTİRME! (8 kalır)</strong><br>• 5 için dene: <code>7 + 3 = 10 &lt; ∞</code> → <strong><code>d[5] = 10 (3’ten)</code></strong>!<br>• 6 için dene: <code>7 + 6 = 13 &lt; ∞</code> → <strong><code>d[6] = 13 (3’ten)</code></strong>!<br>Kilitli olmayan en küçük kim? <code>2:8, 5:10, 6:13</code> → <strong>Tepe 2 (d=8) → 2* KİLİTLENDİ!</strong></div></div>
+          <div class="t-step"><span class="t-num">ADIM 3 (2*)</span><div class="t-body">2’nin kilitli olmayan tek komşusu <code>4</code> (6): <code>8 + 6 = 14 &lt; ∞</code> → <strong><code>d[4] = 14 (2’den)</code></strong>.<br>Kilitli olmayan en küçük: <code>5:10, 6:13, 4:14</code> → <strong>Tepe 5 (d=10) → 5* KİLİTLENDİ!</strong></div></div>
+          <div class="t-step"><span class="t-num">ADIM 4 (5*)</span><div class="t-body">5’in kilitli olmayan komşuları: <code>4</code> (2), <code>6</code> (6), <code>7</code> (5), <code>8</code> (4).<br>• 4 için dene: <code>10 + 2 = 12 &lt; 14</code>! <strong>DAHA KISA BULDUK!</strong> Eski <code>14 (2)</code> silinir → <strong><code>d[4] = 12 (5’ten)</code></strong>!<br>• 6 için dene: <code>10 + 6 = 16</code> (mevcut <code>13</code> daha küçük → değiştirme!)<br>• 7 için: <code>10 + 5 = 15 (5’ten)</code> &nbsp;|&nbsp; 8 için: <code>10 + 4 = 14 (5’ten)</code>.<br>En küçük: <code>4:12</code> → <strong>4*</strong>, sonra <code>6:13</code> → <strong>6*</strong>, sonra <strong><code>8:14 → 8* KİLİTLENDİ!</code></strong></div></div>
+          <div class="t-step"><span class="t-num">SONUÇ</span><div class="t-body">Parantezlerdeki "kimden geldi" izini geriye takip et: <strong><code>8 ← 5 ← 3 ← 1</code></strong> ⇒ En kısa yol <strong><code>1 → 3 → 5 → 8</code></strong>, uzunluk <strong><code>7 + 3 + 4 = 14</code></strong>!</div></div>
+        </div>
+
+        <div class="callout danger">
+          <strong>⚠️ Neden Negatif Kenarda Dijkstra BOZULUR? (3 Tepeli Kanıt!)</strong><br>
+          Diyelim ki <code>A → B = 2</code>, <code>A → C = 5</code>, <code>C → B = −10</code>. Dijkstra önce <code>B</code>’yi <strong>2</strong> olarak <strong>KİLİTLER</strong> (çünkü 2 &lt; 5) ve bir daha <code>B</code>’ye hiç bakmaz! Halbuki <code>A → C → B = 5 + (−10) = −5</code> çok daha kısadır! Bu yüzden negatif kenar varsa Dijkstra KULLANILMAZ (Bellman-Ford veya Floyd-Warshall gerekir).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MST ==================== -->
+    <section id="tab-mst" class="tab-content">
+      <div class="card">
+        <h2>3️⃣ En Küçük Kapsayan Ağaç (MST) — Sıfırdan &amp; Adım Adım <span class="src-badge">EN+KÜÇÜK+KAPSAYAN+AĞAÇ.docx</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Günlük Hayat Benzetmesi (Fiber Kablo Döşeme!)</div>
+          <p style="margin:0">8 tane bina var. Tüm binaları birbirine internet kablosuyla bağlamak istiyorsun ama <strong>en az metre kablo</strong> harcayarak! Bir binadan diğerine zaten dolaylı ulaşım varsa araya gereksiz fazladan kablo (<strong>çevre / döngü</strong>) çekmek israftır. İşte hiç çevre yapmadan tüm binaları en ucuz kablolarla bağlayan bu ağa <strong>En Küçük Kapsayan Ağaç (MST)</strong> denir!</p>
+        </div>
+
+        <h3>👀 Görsel Fark: Kapsayan Çizge vs. Kapsayan Ağaç (Hocanın Sayfa 1–2 Çizimi)</h3>
+        <div class="grid-3">
+          <div class="diagram-box">
+            <svg viewBox="0 0 180 110"><g stroke="#f87171" stroke-width="2.2"><line x1="35" y1="30" x2="145" y2="30"/><line x1="35" y1="80" x2="145" y2="80"/></g><g fill="#17171a" stroke="#f87171" stroke-width="2"><circle cx="35" cy="30" r="9"/><circle cx="145" cy="30" r="9"/><circle cx="35" cy="80" r="9"/><circle cx="145" cy="80" r="9"/></g></svg>
+            <div class="diagram-caption"><span class="no">✕ Ağaç DEĞİL</span> — Kopuk (bağlantısız)! Sadece kapsayan çizge.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 180 110"><g stroke="#f87171" stroke-width="2.2"><line x1="35" y1="30" x2="145" y2="30"/><line x1="145" y1="30" x2="145" y2="80"/><line x1="145" y1="80" x2="35" y2="80"/><line x1="35" y1="80" x2="35" y2="30"/></g><g fill="#17171a" stroke="#f87171" stroke-width="2"><circle cx="35" cy="30" r="9"/><circle cx="145" cy="30" r="9"/><circle cx="35" cy="80" r="9"/><circle cx="145" cy="80" r="9"/></g></svg>
+            <div class="diagram-caption"><span class="no">✕ Ağaç DEĞİL</span> — Kapalı ÇEVRE (döngü) var!</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 180 110"><g stroke="#4ade80" stroke-width="2.6"><line x1="35" y1="30" x2="145" y2="30"/><line x1="145" y1="30" x2="145" y2="80"/><line x1="145" y1="80" x2="35" y2="80"/></g><g fill="#17171a" stroke="#4ade80" stroke-width="2"><circle cx="35" cy="30" r="9"/><circle cx="145" cy="30" r="9"/><circle cx="35" cy="80" r="9"/><circle cx="145" cy="80" r="9"/></g></svg>
+            <div class="diagram-caption"><span class="ok">✓ KAPSAYAN AĞAÇ!</span> — Bağlantılı + Çevresiz + 3 ayrıt (n−1).</div>
+          </div>
+        </div>
+
+        <h3>⚖️ Kruskal vs. Prim: Aradaki Farkı 1 Dakikada Anla!</h3>
+        <div class="grid-2">
+          <div class="step-timeline">
+            <div class="t-step"><span class="t-num">KRUSKAL</span><div class="t-body"><strong>"Önce en ucuz kabloları masaya diz!"</strong><br>1) Tüm kenarları en küçükten en büyüğe sırala.<br>2) Sıradaki kenarı al: İki ucu <em>zaten dolaylı bağlıysa</em> çevre yapar → <strong>ATLA ✕</strong>. Bağlı değilse → <strong>EKLE ✓</strong>.<br>3) <code>n − 1</code> kenar seçince <strong>DUR!</strong></div></div>
+            <div class="t-step"><span class="t-num">ÖRNEK (8 Tepe)</span><div class="t-body">
+              <code>(4,5)=2</code> <span class="ok">✓</span> → <code>(3,5)=3</code> <span class="ok">✓</span> → <code>(2,3)=4</code> <span class="ok">✓</span> → <code>(5,8)=4</code> <span class="ok">✓</span> → <code>(5,7)=5</code> <span class="ok">✓</span><br>
+              → <code>(2,4)=6</code> <span class="no">✕ RED! (Çünkü 2–3–5–4 zaten bağlı, kapalı kare oluşur!)</span><br>
+              → <code>(5,6)=6</code> <span class="ok">✓</span> <em>(VEYA <code>(3,6)=6</code> → alternatif optimal çözüm!)</em><br>
+              → <code>(1,3)=7</code> <span class="ok">✓</span> → <strong>7 kenar bitti! Toplam = 31</strong>.
+            </div></div>
+          </div>
+
+          <div class="step-timeline">
+            <div class="t-step"><span class="t-num">PRİM</span><div class="t-body"><strong>"Bir şehirden başla, ağacı leke gibi tek parça büyüt!"</strong><br>1) Bir başlangıç tepesi seç (örn. <code>{1}</code>).<br>2) Mevcut kümeden <strong>dışarıdaki</strong> tepelere giden tüm kenarlara bak, <strong>en küçüğünü</strong> ekle.<br>3) Tüm tepeler kümeye girince <strong>DUR!</strong> (Çevre kontrolüne bile gerek kalmaz!)</div></div>
+            <div class="t-step"><span class="t-num">ADIMLAR ({1})</span><div class="t-body">
+              • <code>{1}</code>’den çıkanlar: <code>(1,2)=8, (1,3)=7</code> → En küçük <strong><code>(1,3)=7</code></strong> → <code>{1,3}</code><br>
+              • <code>{1,3}</code>’ten dışarı çıkanlar: <code>8, (3,2)=4, (3,5)=3, (3,6)=6</code> → En küçük <strong><code>(3,5)=3</code></strong> → <code>{1,3,5}</code><br>
+              • <code>{1,3,5}</code>’ten dışarı: <code>(5,4)=2</code> en küçük! → <code>{1,3,5,4}</code><br>
+              • Sırayla <code>(3,2)=4</code>, <code>(5,8)=4</code>, <code>(5,7)=5</code>, <code>(5,6)=6</code> (veya <code>(3,6)=6</code>) → <strong>Σ = 31!</strong>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Bonus — Sollin (Borůvka) Algoritması (Hocanın Notunda Geçiyor!):</strong> Her tepeyi başlangıçta ayrı bir ada say. <strong>1. Tur:</strong> Her ada kendine en yakın komşusuna tek bir en ucuz köprü atar (adalar birleşir). <strong>2. Tur:</strong> Yeni oluşan büyük adaların her biri diğer adalara giden en ucuz köprüyü atar. Tek bir büyük ada kalınca MST hazırdır!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DFS & BFS ==================== -->
+    <section id="tab-dfsbfs" class="tab-content">
+      <div class="card">
+        <h2>4️⃣ Çizgede Dolaşma: DFS vs. BFS — Yığın ve Kuyruk Kutusu Nasıl Doldurulur? <span class="src-badge">Kaynak: bfs.docx</span></h2>
+
+        <div class="grid-2">
+          <div class="story-box">
+            <div class="story-title">DFS (Derinine Arama) = Labirentte İlerlemek (YIĞIN / LIFO)</div>
+            <p style="margin:0">Bir labirente girdiğini düşün: önüne yol ayrımı çıkınca <strong>ilk gördüğün koridora dalıyorsun</strong> ve hiç durmadan dibine kadar gidiyorsun! Çıkmaz sokağa çarpınca <strong>en son geçtiğin kavşağa geri dönüp (pop)</strong> diğer koridora dalıyorsun. En son girdiğin yerden ilk çıktığın için bu bir <strong>Yığın (Stack — LIFO)</strong>’dır!</p>
+          </div>
+          <div class="story-box">
+            <div class="story-title">BFS (Enine Arama) = Suya Taş Atmak (KUYRUK / FIFO)</div>
+            <p style="margin:0">Suya taş atınca dalgalar önce <strong>1 adım uzağındaki tüm komşulara</strong>, sonra <strong>2 adım uzağındakilere</strong>, sonra 3 adım uzağındakilere yayılır. İlk gördüğün kişiyi önce işleme aldığın (market sırası gibi!) için bu bir <strong>Kuyruk (Queue — FIFO)</strong>’tur!</p>
+          </div>
+        </div>
+
+        <h3>📝 Hocanın <code>bfs.docx</code> 6 Tepeli Örneğinde Adım Adım Kutu Tablosu (Başlangıç = 1)</h3>
+        <p>Çizge ayrıtları: <code>(1,2), (1,3), (1,4), (2,3), (2,5), (3,6)</code>. Komşuları her zaman <strong>küçük numaradan büyüğe</strong> seçiyoruz:</p>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="color:var(--primary);margin-bottom:6px">⬇️ DFS Adım Adım (LIFO — Özyineleme / Yığın)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Adım</th><th>Ne Yapıldı?</th><th>Yığın (Üst sağda)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><strong>1</strong>’i ziyaret et, ✓ koy. En küçük boş komşusu → <code>2</code></td><td><code>[1]</code></td></tr>
+                  <tr><td>2</td><td><strong>2</strong>’yi ziyaret et, ✓ koy. En küçük boş komşusu → <code>3</code></td><td><code>[1, 2]</code></td></tr>
+                  <tr><td>3</td><td><strong>3</strong>’ü ziyaret et, ✓ koy. <code>1,2</code> ✓’li → boş komşu <code>6</code>!</td><td><code>[1, 2, 3]</code></td></tr>
+                  <tr><td>4</td><td><strong>6</strong>’yı ziyaret et, ✓ koy. Boş komşu yok → <strong>6’yı ÇİZ (pop)!</strong></td><td><code>[1, 2, 3, 6✕]</code></td></tr>
+                  <tr><td>5</td><td>3’e döndük: başka boş komşu yok → <strong>3’ü ÇİZ (pop)!</strong></td><td><code>[1, 2, 3✕]</code></td></tr>
+                  <tr><td>6</td><td>2’ye döndük: boş komşusu <code>5</code> var! <strong>5</strong>’e dal → boş yok, <strong>5✕</strong>, <strong>2✕</strong></td><td><code>[1, 2✕, 5✕]</code></td></tr>
+                  <tr><td>7</td><td>1’e döndük: boş komşusu <code>4</code> var! <strong>4</strong>’e dal → <strong>4✕</strong>, <strong>1✕</strong> → BİTTİ!</td><td><code>[]</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>DFS Sırası:</strong> <span class="hi">1 → 2 → 3 → 6 → 5 → 4</span></p>
+          </div>
+
+          <div>
+            <h4 style="color:var(--success);margin-bottom:6px">➡️ BFS Adım Adım (FIFO — Kuyruk)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Adım</th><th>Önden Çıkan (Dequeue)</th><th>Boş Komşuları Sona Ekle</th><th>Kuyruk (Ön solda)</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>— (Başla: 1’e ✓ koy)</td><td><code>1</code> girer</td><td><code>[1]</code></td></tr>
+                  <tr><td>1</td><td><strong>1</strong> çıkar (üstünü çiz)</td><td><code>2, 3, 4</code> ✓ koy &amp; ekle</td><td><code>[2, 3, 4]</code></td></tr>
+                  <tr><td>2</td><td><strong>2</strong> çıkar</td><td><code>1,3</code> zaten ✓’li → sadece <code>5</code> ekle!</td><td><code>[3, 4, 5]</code></td></tr>
+                  <tr><td>3</td><td><strong>3</strong> çıkar</td><td><code>1,2</code> ✓’li → sadece <code>6</code> ekle!</td><td><code>[4, 5, 6]</code></td></tr>
+                  <tr><td>4</td><td><strong>4</strong> çıkar</td><td>boş komşu yok</td><td><code>[5, 6]</code></td></tr>
+                  <tr><td>5</td><td><strong>5</strong> çıkar</td><td>boş komşu yok</td><td><code>[6]</code></td></tr>
+                  <tr><td>6</td><td><strong>6</strong> çıkar → Kuyruk BOŞ → BİTTİ!</td><td>—</td><td><code>[]</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>BFS Sırası:</strong> <span class="ok">1 → 2 → 3 → 4 → 5 → 6</span></p>
+          </div>
+        </div>
+
+        <details class="example-acc">
+          <summary>💻 Hocanın Birebir DFS &amp; BFS Sözde Kodları (bfs.docx)</summary>
+          <div class="acc-body">
+            <div class="grid-2">
+              <pre class="code-block">DFS(G, v)
+  visit(v); mark(v)
+  for every edge vw in G do
+      if w is not marked then
+          DFS(G, w)
+      end if
+  end for</pre>
+              <pre class="code-block">BFS(G, v)
+  visit(v); mark(v); enqueue(v)
+  while queue is not empty do
+      dequeue(x)
+      for every edge xw in G do
+          if w is not marked then
+              visit(w); mark(w); enqueue(w)
+          end if
+      end for
+  end while</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MATCHINGS & HUNGARIAN (INTERACTIVE!) ==================== -->
+    <section id="tab-matching" class="tab-content">
+      <div class="card">
+        <h2>5️⃣ Eşlemeler &amp; Macar Algoritması — Sıfırdan &amp; İnteraktif Adım Adım! <span class="src-badge">hafta8+_1_.pdf · 31.12 · 7.01</span></h2>
+
+        <div class="story-box">
+          <div class="story-title">Günlük Hayat Benzetmesi — "İşçi &amp; İş Atama" (10 Saniyede Kavra!)</div>
+          <p style="margin:0">Sol tarafta <strong>4 işçi (a, b, c, d)</strong>, sağ tarafta <strong>4 iş (1, 2, 3, 4)</strong> var. Bir işçi hangi işi yapabiliyorsa arada çizgi var.<br>
+          • <strong>Eşleme (M):</strong> Geçerli bir atama listesi! <strong>Kural:</strong> Aynı işçiye 2 iş veremezsin, aynı işi 2 işçiye veremezsin (yani seçilen iki kenar <em>ortak tepede buluşamaz</em>!).<br>
+          • <strong>Doyurulmuş Tepe:</strong> İşi olan işçi (veya atanmış iş). <strong>Doyurulmamış Tepe:</strong> Boşta kalmış işçi/iş!<br>
+          • <strong>Mükemmel Eşleme:</strong> Hiç kimse boşta değil! Herkesin işi var (<code>|M| = |V|/2</code>).<br>
+          • <strong>En Büyük Eşleme:</strong> Mümkün olan en çok sayıda kişiye iş verilen atama!</p>
+        </div>
+
+        <h3>🧐 Seçenekli Yol vs. Arttıran Yol — En Çok Karıştırılan Ayrım!</h3>
+        <div class="grid-3">
+          <div class="callout danger" style="margin:0">
+            <strong>❌ Seçenekli Yol DEĞİL:</strong><br>
+            İki kesikli kenar arka arkaya veya iki düz kenar arka arkaya gelirse seçenekli olmaz! Mutlaka <strong>kesikli – düz – kesikli – düz</strong> diye zikzak yapmalı.
+          </div>
+          <div class="callout" style="margin:0">
+            <strong>🟡 Seçenekli AMA Arttıran DEĞİL:</strong><br>
+            Kenarlar sırayla değişiyor ama başlangıç veya bitiş tepesinden biri <strong>zaten doyurulmuşsa</strong> (işi varsa) bu yol eşlemeyi büyütemez!
+          </div>
+          <div class="callout success" style="margin:0">
+            <strong>✅ GERÇEK ARTTIRAN YOL:</strong><br>
+            1) Kenarlar <code>kesikli – düz – kesikli … – kesikli</code> sırayla gider (tek sayıda kenar!),<br>
+            2) <strong>BAŞI da SONU da DOYURULMAMIŞ</strong> (boşta!) tepedir!<br>
+            → Düzleri silip kesiklileri eklersen eşleme <strong>+1 BÜYÜR!</strong>
+          </div>
+        </div>
+
+        <h3>🎬 İnteraktif Adım Adım Macar Algoritması Oynatıcısı (Tıkla &amp; İzle!)</h3>
+        <p>Aşağıdaki <strong>◀ Önceki</strong> / <strong>▶ Sonraki Adım</strong> butonlarına basarak <code>|M|=2</code> başlangıç eşlemesinin arttıran yollarla nasıl önce <code>3</code>’e sonra <code>4</code>’e (Mükemmel Eşleme!) çıktığını adım adım gör:</p>
+
+        <div class="player-bar">
+          <div class="player-btns">
+            <button id="mPrev" class="sm">◀ Önceki Adım</button>
+            <button id="mNext" class="primary sm">▶ Sonraki Adım</button>
+            <button id="mReset" class="sm">↺ Başa Al</button>
+          </div>
+          <span class="step-counter" id="mCounter">Adım 0 / 5</span>
+        </div>
+
+        <div class="visual-split">
+          <div class="diagram-box" id="matchSvgWrap"></div>
+          <div>
+            <div class="narrative-box" id="matchNarrative"></div>
+            <div class="formula-box" style="margin-top:0"><span class="f-label">Berge Teoremi (Sınavda Kesin Sorulur!)</span>"Bir M eşlemesinin EN BÜYÜK EŞLEME olması için gerek ve yeter koşul, çizgede hiç M-ARTTIRAN YOL kalmamasıdır."</div>
+          </div>
+        </div>
+
+        <details class="example-acc">
+          <summary>📚 Hocanın 7.01.docx &amp; 31.12.docx Büyük Sınav Örnekleri (Referans)</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>7.01.docx (a..g ↔ 1..8):</strong> <code>M={a2,b4,c1}</code> → <code>d-3</code> ekle → arttıran yol <code>e-4=b-2=a-3=d-8</code> → arttıran yol <code>g-4=e-7</code> → arttıran yol <code>f-8=d-3=a-6</code> → <strong>En büyük eşleme (7 ayrıt): <code>{c1, b2, g4, e7, a6, d3, f8}</code></strong>.</li>
+              <li><strong>31.12.docx (a..i ↔ 1..9):</strong> Arttıran yollarla büyütülerek <strong>En büyük eşleme (8 ayrıt): <code>{f2, 7b, 5a, 1c, 4i, 8e, 9d, 3h}</code></strong> bulunur; <code>g</code> ve <code>6</code>’dan arttıran yol çıkmadığı için durulur.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: STEP-BY-STEP LIVE ALGORITHM PLAYER ==================== -->
+    <section id="tab-player" class="tab-content">
+      <div class="card">
+        <h2>🎬 Adım Adım Canlı Algoritma Oynatıcısı (Hocanın 8 Tepeli Çizgesi!)</h2>
+        <p>Bir algoritma seç, ardından <strong>▶ Sonraki Adım</strong>’a tek tek basarak her kararın <strong>neden alındığını</strong>, hangi kenarın çevre yaptığı için reddedildiğini ve yığın/kuyruk/mesafe tablosunun o anki halini canlı izle!</p>
+
+        <div class="player-bar">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <div class="field">
+              <label for="simAlgo">Algoritma</label>
+              <select id="simAlgo">
+                <option value="kruskal">1. Kruskal MST (Σ = 31)</option>
+                <option value="prim">2. Prim MST</option>
+                <option value="dijkstra">3. Dijkstra En Kısa Yol</option>
+                <option value="bfs">4. BFS — Enine Arama (Kuyruk)</option>
+                <option value="dfs">5. DFS — Derinine Arama (Yığın)</option>
+                <option value="coloring">6. Welsh-Powell Tepe Boyama</option>
+              </select>
+            </div>
+            <div class="field" id="startNodeWrap">
+              <label for="simStart">Başlangıç</label>
+              <select id="simStart">
+                <option value="1">Tepe 1</option><option value="2">Tepe 2</option>
+                <option value="3">Tepe 3</option><option value="4">Tepe 4</option>
+                <option value="5">Tepe 5</option><option value="6">Tepe 6</option>
+                <option value="7">Tepe 7</option><option value="8">Tepe 8</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="player-btns">
+            <button id="pPrev" class="sm">◀ Önceki</button>
+            <button id="pNext" class="primary sm">▶ Sonraki Adım</button>
+            <button id="pAll" class="sm">⏩ Sona Atla</button>
+            <button id="pReset" class="sm">↺ Sıfırla</button>
+            <span class="step-counter" id="pCounter">Adım 0 / 0</span>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="diagram-box" id="simSvgWrap"></div>
+          <div>
+            <div class="narrative-box" id="simNarrative"></div>
+            <div class="struct-box" id="simStruct"></div>
+          </div>
+        </div>
+
+        <div id="simTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: EXAM PRACTICE & QUIZ ==================== -->
+    <section id="tab-exam" class="tab-content">
+      <div class="card">
+        <h2>✍️ Sınav Provası — Önce Kağıda Çöz, Sonra Aç! <span class="tag yuksek">5 Temel Soru</span></h2>
+
+        <details class="example-acc">
+          <summary>Soru 1 (Matrisler): 5 tepeli, 6 ayrıtlı yönsüz çizgenin dereceler toplamı ve Bitişiklik Matrisi boyutu/toplamı nedir?</summary>
+          <div class="acc-body">
+            <ul>
+              <li><code>Σ deg(v) = 2|E| = 12</code>.</li>
+              <li>Bitişiklik matrisi boyutu <code>5 × 6</code> (tepe × ayrıt). Yönsüzde her sütunda iki tane <code>1</code> olduğundan toplam <strong>12</strong> (yönlüde her sütun <code>+1−1=0</code> olduğundan toplam <strong>0</strong>).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 2 (Boyama): K₄, C₅ ve K₃,₃ çizgelerinin kromatik sayıları χ(G) kaçtır?</summary>
+          <div class="acc-body">
+            <ul>
+              <li><code>χ(K₄) = 4</code> (hepsi komşu), <code>χ(C₅) = 3</code> (tek çevreye 2 renk yetmez), <code>χ(K₃,₃) = 2</code> (iki parçalı çizge).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 3 (MST): 10 tepeli bağlantılı çizgede kapsayan ağaç kaç ayrıtlıdır? İki farklı MST ne zaman çıkar?</summary>
+          <div class="acc-body">
+            <ul>
+              <li>Tam <code>n − 1 = 9</code> ayrıtlıdır. Çizgede <strong>eşit ağırlıklı ayrıtlar</strong> varsa aynı toplam maliyetli birden fazla MST (alternatif optimal çözüm) oluşabilir.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 4 (DFS/BFS): A–B, A–C, B–D, B–E, C–F ağacında A’dan başlayarak alfabetik DFS ve BFS sıralarını yazın.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>DFS (LIFO):</strong> <code>A → B → D → E → C → F</code> &nbsp;|&nbsp; <strong>BFS (FIFO):</strong> <code>A → B → C → D → E → F</code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 5 (Eşlemeler): M = {a2, b4} iken e–4=b–2=a–3 arttıran yolu uygulanırsa yeni eşleme M’ ne olur?</summary>
+          <div class="acc-body">
+            <ul>
+              <li>Yol üzerindeki eski <code>M</code> kenarları <code>{b4, a2}</code> silinir, kesikli <code>{e4, b2, a3}</code> eklenir → <strong><code>M' = {e4, b2, a3}</code></strong> (<code>|M|</code> 2’den 3’e büyüdü!).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>🧠 12 Final Soru-Cevap Kartı</h2>
+        <div style="margin-bottom:12px;display:flex;gap:8px">
+          <button id="revealAllQuiz" class="sm">Tüm Cevapları Aç</button>
+          <button id="hideAllQuiz" class="sm">Tümünü Gizle</button>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORE_KEY = 'bil2009_cizge_state_v2';
+    let state = { theme: 'dark', checked: {} };
+
+    function load() { try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); state = { theme: s.theme || 'dark', checked: s.checked || {} }; } catch (_) {} }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema';
+    }
+
+    // ==================== INTERACTIVE MATCHING PLAYER (TAB 5) ====================
+    const M_NODES = {
+      a: { x: 75, y: 40 }, b: { x: 75, y: 95 }, c: { x: 75, y: 150 }, d: { x: 75, y: 205 },
+      1: { x: 275, y: 40 }, 2: { x: 275, y: 95 }, 3: { x: 275, y: 150 }, 4: { x: 275, y: 205 }
+    };
+    const M_EDGES = [
+      ['a','1'], ['a','2'], ['b','2'], ['b','4'], ['c','2'], ['d','3'], ['d','4']
+    ];
+    const MATCH_STEPS = [
+      {
+        title: 'Adım 0 — Başlangıç Eşlemesi M = {a2, b4} (|M| = 2)',
+        desc: 'Kalın kehribar çizgiler mevcut eşlemedir (a→2, b→4). Kırmızı halkalı tepeler (c, d ve 1, 3) henüz DOYURULMAMIŞ (boşta!). Macar Algoritması sorar: "Doyurulmamış tepe var mı?" EVET → c’den başlıyoruz!',
+        M: ['a-2', 'b-4'], path: [], focusNodes: ['c']
+      },
+      {
+        title: 'Adım 1 — c’den Seçenekli Yola Başla: c – 2 (Kesikli: E\\M)',
+        desc: 'Boşta olan c’den eşleme dışı (kesikli) kenarla karşıdaki 2’ye geçiyoruz. 2 boşta mı? HAYIR, 2 zaten a ile eşli (doyurulmuş)! O yüzden durmuyoruz, 2’nin eşleme kenarından geri döneceğiz.',
+        M: ['a-2', 'b-4'], path: ['c-2'], focusNodes: ['c', '2']
+      },
+      {
+        title: 'Adım 2 — 2’den Düz (M) Kenarla Geri Dön: c – 2 = a',
+        desc: 'Seçenekli yol kuralı gereği şimdi eşleme içi (düz) kenar olan a–2 üzerinden sol tarafa, a tepesine geçiyoruz. Sıra tekrar kesikli kenarda: a’nın gidebileceği boş bir iş var mı?',
+        M: ['a-2', 'b-4'], path: ['c-2', 'a-2'], focusNodes: ['c', '2', 'a']
+      },
+      {
+        title: 'Adım 3 — ARTTIRAN YOL BULUNDU! c – 2 = a – 1',
+        desc: 'a’dan kesikli kenarla karşıdaki 1’e geçtik ve 1 DOYURULMAMIŞ (boşta)!! Başı (c) da sonu (1) da boşta, kenarları kesikli–düz–kesikli! Bu bir M-ARTTIRAN YOLDUR!',
+        M: ['a-2', 'b-4'], path: ['c-2', 'a-2', 'a-1'], focusNodes: ['c', '2', 'a', '1']
+      },
+      {
+        title: 'Adım 4 — Ters Çevir (M ⊕ P): Eski Düzü SİL, Kesiklileri EKLE!',
+        desc: 'Yoldaki eski düz kenar (a2) SİLİNİR; yoldaki iki kesikli kenar (c2 ve a1) eşlemeye EKLENİR! Yeni eşleme: M = {c2, a1, b4} → Boyut 2’den 3’e çıktı! Sırada boşta kalan d var…',
+        M: ['c-2', 'a-1', 'b-4'], path: [], focusNodes: ['d', '3']
+      },
+      {
+        title: 'Adım 5 — d – 3 Arttıran Yolu → MÜKEMMEL EŞLEME! (|M| = 4)',
+        desc: 'Boştaki d tepesinden d–3 kenarıyla direkt boştaki 3’e ulaştık (1 kenarlı arttıran yol!). d3’ü ekleyince M = {c2, a1, b4, d3} oldu. Hiç doyurulmamış tepe kalmadı (arttıran yol yok) → BERGE TEOREMİ gereği bu EN BÜYÜK ve MÜKEMMEL eşlemedir!',
+        M: ['c-2', 'a-1', 'b-4', 'd-3'], path: [], focusNodes: []
+      }
+    ];
+    let mIdx = 0;
+
+    function renderMatchStep() {
+      const st = MATCH_STEPS[mIdx];
+      const mSet = new Set(st.M);
+      const pSet = new Set(st.path);
+      const sat = new Set();
+      st.M.forEach(k => { const [u, v] = k.split('-'); sat.add(u); sat.add(v); });
+
+      const edgesSvg = M_EDGES.map(([u, v]) => {
+        const k = `${u}-${v}`;
+        const p1 = M_NODES[u], p2 = M_NODES[v];
+        const inM = mSet.has(k), inP = pSet.has(k);
+        let stroke = '#3d3d44', width = 1.8, dash = '5 4';
+        if (inM && inP) { stroke = '#f87171'; width = 4; dash = ''; }
+        else if (inP) { stroke = '#4ade80'; width = 3.8; dash = '6 3'; }
+        else if (inM) { stroke = (mIdx === 5 ? '#4ade80' : '#e89b3c'); width = 3.4; dash = ''; }
+        return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+      }).join('');
+
+      const nodesSvg = Object.entries(M_NODES).map(([id, p]) => {
+        const isSat = sat.has(id);
+        const isFoc = st.focusNodes.includes(id);
+        const fill = isSat ? (mIdx === 5 ? '#4ade80' : '#e89b3c') : '#17171a';
+        const stroke = isFoc ? '#f2f1ed' : (isSat ? fill : '#f87171');
+        const txt = isSat ? '#121110' : '#f87171';
+        return `
+          <circle cx="${p.x}" cy="${p.y}" r="14" fill="${fill}" stroke="${stroke}" stroke-width="${isFoc ? 3 : 2.2}" />
+          <text x="${p.x}" y="${p.y + 4}" fill="${txt}" font-size="12" font-weight="bold" text-anchor="middle">${id}</text>
+        `;
+      }).join('');
+
+      document.getElementById('matchSvgWrap').innerHTML = `
+        <svg viewBox="0 0 350 240" xmlns="http://www.w3.org/2000/svg">
+          <text x="75" y="16" fill="#a6a5a0" font-size="10.5" font-weight="bold" text-anchor="middle">İŞÇİLER (X)</text>
+          <text x="275" y="16" fill="#a6a5a0" font-size="10.5" font-weight="bold" text-anchor="middle">İŞLER (Y)</text>
+          ${edgesSvg}${nodesSvg}
+        </svg>
+        <div class="diagram-caption">Düz turuncu/yeşil = M’deki kenar &nbsp;|&nbsp; Kesikli yeşil = Arttıran yol adayı &nbsp;|&nbsp; Kırmızı halka = Doyurulmamış (boşta) tepe</div>
+      `;
+      document.getElementById('matchNarrative').innerHTML = `<h4>${st.title}</h4><p>${st.desc}</p>`;
+      document.getElementById('mCounter').textContent = `Adım ${mIdx} / ${MATCH_STEPS.length - 1}`;
+      document.getElementById('mPrev').disabled = mIdx === 0;
+      document.getElementById('mNext').disabled = mIdx === MATCH_STEPS.length - 1;
+    }
+
+    // ==================== STEP-BY-STEP GRAPH ALGORITHM PLAYER (TAB 6) ====================
+    const NODES = {
+      1: { x: 42, y: 112 }, 2: { x: 112, y: 42 }, 3: { x: 112, y: 168 },
+      4: { x: 198, y: 42 }, 5: { x: 242, y: 112 }, 6: { x: 242, y: 194 },
+      7: { x: 305, y: 42 }, 8: { x: 338, y: 128 }
+    };
+    const EDGES = [
+      { u: 1, v: 2, w: 8 }, { u: 1, v: 3, w: 7 }, { u: 2, v: 3, w: 4 },
+      { u: 2, v: 4, w: 6 }, { u: 3, v: 5, w: 3 }, { u: 3, v: 6, w: 6 },
+      { u: 4, v: 5, w: 2 }, { u: 4, v: 7, w: 9 }, { u: 5, v: 6, w: 6 },
+      { u: 5, v: 7, w: 5 }, { u: 5, v: 8, w: 4 }, { u: 6, v: 8, w: 7 },
+      { u: 7, v: 8, w: 7 }
+    ];
+    const eKey = (u, v) => u < v ? `${u}-${v}` : `${v}-${u}`;
+
+    let simSteps = [], simIdx = 0;
+
+    function buildSteps(algo, start) {
+      const adj = {}; for (let i = 1; i <= 8; i++) adj[i] = [];
+      EDGES.forEach(e => { adj[e.u].push({ to: e.v, w: e.w }); adj[e.v].push({ to: e.u, w: e.w }); });
+      for (let i = 1; i <= 8; i++) adj[i].sort((a, b) => a.to - b.to);
+
+      const steps = [];
+
+      if (algo === 'kruskal') {
+        const parent = {}; for (let i = 1; i <= 8; i++) parent[i] = i;
+        const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));
+        const sorted = [...EDGES].sort((a, b) => a.w - b.w);
+        const picked = new Set(); let total = 0; const log = [];
+
+        steps.push({
+          title: 'Başlangıç — Tüm Ayrıtları Ağırlığa Göre Sıraladık',
+          desc: '8 tepeli çizgede MST için tam 7 ayrıt (n−1) seçeceğiz. En küçük ağırlıklı ayrıttan başlayıp çevre yapmayanları alacağız.',
+          accepted: new Set(), current: null, rejected: null, colors: {}, sub: {},
+          structTitle: 'Sıralı Ayrıt Kuyruğu', chips: sorted.map(e => `(${e.u},${e.v}):${e.w}`), log: []
+        });
+
+        for (const e of sorted) {
+          if (picked.size === 7) break;
+          const k = eKey(e.u, e.v);
+          const ru = find(e.u), rv = find(e.v);
+          if (ru !== rv) {
+            parent[ru] = rv; picked.add(k); total += e.w;
+            log.push({ a: `(${e.u}, ${e.v})`, b: e.w, c: `✓ EKLENDİ (${picked.size}/7) · Toplam=${total}` });
+            steps.push({
+              title: `Adım ${steps.length}: (${e.u}, ${e.v}) = ${e.w} → EKLENDİ ✓`,
+              desc: `${e.u} ve ${e.v} farklı bileşenlerde, yani aralarında henüz yol yok! Bu ayrıtı ekleyince ÇEVRE oluşmaz. Seçilen ayrıt sayısı: ${picked.size}/7, şu anki toplam = ${total}.`,
+              accepted: new Set(picked), current: k, rejected: null, colors: {}, sub: {},
+              structTitle: `Seçilen MST Ayrıtları (${picked.size}/7 · Σ=${total})`, chips: [...picked], log: [...log]
+            });
+          } else {
+            log.push({ a: `(${e.u}, ${e.v})`, b: e.w, c: '✕ REDDEDİLDİ (Çevre oluşturur!)' });
+            steps.push({
+              title: `Adım ${steps.length}: (${e.u}, ${e.v}) = ${e.w} → REDDEDİLDİ ✕ (ÇEVRE!)`,
+              desc: `DİKKAT! ${e.u} ve ${e.v} tepeleri zaten seçtiğimiz yeşil ayrıtlar üzerinden birbirine bağlı! (${e.u}, ${e.v}) ayrıtını eklersek kapalı ÇEVRE oluşur — bu yüzden atlıyoruz!`,
+              accepted: new Set(picked), current: null, rejected: k, colors: {}, sub: {},
+              structTitle: `Seçilen MST Ayrıtları (${picked.size}/7 · Σ=${total})`, chips: [...picked], log: [...log]
+            });
+          }
+        }
+      } else if (algo === 'prim') {
+        const inTree = new Set([start]), picked = new Set(); let total = 0; const log = [];
+        steps.push({
+          title: `Başlangıç — Tepe ${start} ile Ağacı Başlattık`,
+          desc: `Mevcut ağaç kümemiz sadece {${start}}. Her adımda ağaçtaki bir tepeyi ağaç DIŞINDAKİ bir tepeye bağlayan en ucuz ayrıtı seçeceğiz.`,
+          accepted: new Set(), current: null, rejected: null, colors: { [start]: 0 }, sub: {},
+          structTitle: 'Ağaçtaki Tepeler', chips: [String(start)], log: []
+        });
+        while (inTree.size < 8) {
+          let best = null, cands = [];
+          for (const e of EDGES) {
+            const aIn = inTree.has(e.u), bIn = inTree.has(e.v);
+            if (aIn !== bIn) { cands.push(`(${e.u},${e.v}):${e.w}`); if (!best || e.w < best.w) best = e; }
+          }
+          const added = inTree.has(best.u) ? best.v : best.u;
+          inTree.add(added); picked.add(eKey(best.u, best.v)); total += best.w;
+          const cols = {}; [...inTree].forEach(n => cols[n] = 1); cols[added] = 0;
+          log.push({ a: `(${best.u}, ${best.v})`, b: best.w, c: `Tepe ${added} eklendi · Toplam=${total}` });
+          steps.push({
+            title: `Adım ${picked.size}: En Ucuz Çıkış (${best.u}, ${best.v}) = ${best.w} → Tepe ${added} Eklendi`,
+            desc: `Ağaçtan dışarı çıkan aday ayrıtlar: ${cands.join(', ')}. Bunların en küçüğü (${best.u}, ${best.v}) = ${best.w} olduğundan Tepe ${added} ağaca bağlandı! Toplam = ${total}.`,
+            accepted: new Set(picked), current: eKey(best.u, best.v), rejected: null, colors: cols, sub: {},
+            structTitle: `Ağaçtaki Tepeler (${inTree.size}/8 · Σ=${total})`, chips: [...inTree].map(String), log: [...log]
+          });
+        }
+      } else if (algo === 'dijkstra') {
+        const dist = {}, prev = {}, vis = new Set();
+        for (let i = 1; i <= 8; i++) { dist[i] = Infinity; prev[i] = null; }
+        dist[start] = 0;
+        const log = [];
+        const makeSub = () => { const s = {}; for (let i = 1; i <= 8; i++) s[i] = dist[i] === Infinity ? '∞' : `d=${dist[i]}`; return s; };
+        const makeTree = () => { const t = new Set(); for (let i = 1; i <= 8; i++) if (prev[i] !== null) t.add(eKey(i, prev[i])); return t; };
+
+        steps.push({
+          title: `Başlangıç — Kaynak Tepe ${start} (d[${start}] = 0)`,
+          desc: `Başlangıç tepesi ${start}’in uzaklığı 0, diğer herkesin uzaklığı ∞. Her adımda kilitlenmemiş en küçük mesafeli tepeyi seçip komşularını güncelleyeceğiz.`,
+          accepted: new Set(), current: null, rejected: null, colors: { [start]: 0 }, sub: makeSub(),
+          structTitle: 'Kilitlenen (Kalıcı *) Tepeler', chips: [], log: []
+        });
+
+        for (let s = 1; s <= 8; s++) {
+          let u = null;
+          for (let i = 1; i <= 8; i++) if (!vis.has(i) && (u === null || dist[i] < dist[u])) u = i;
+          vis.add(u);
+          const updates = [];
+          for (const nb of adj[u]) {
+            if (!vis.has(nb.to)) {
+              const cand = dist[u] + nb.w;
+              if (cand < dist[nb.to]) {
+                const old = dist[nb.to] === Infinity ? '∞' : dist[nb.to];
+                dist[nb.to] = cand; prev[nb.to] = u;
+                updates.push(`d[${nb.to}]: ${old} → ${cand}`);
+              }
+            }
+          }
+          const cols = {}; [...vis].forEach(n => cols[n] = 1); cols[u] = 0;
+          log.push({ a: `Tepe ${u}*`, b: `d=${dist[u]}`, c: updates.length ? updates.join(', ') : 'Daha kısa yol yok' });
+          steps.push({
+            title: `Adım ${s}: Tepe ${u} Kilitlendi (d[${u}] = ${dist[u]})`,
+            desc: `Kilitli olmayanlar içinde en küçük değer Tepe ${u} (${dist[u]}) olduğu için kilitlendi. Komşular kontrol edildi: ${updates.length ? updates.join(' | ') : 'hiçbir komşu daha kısa olmadı'}.`,
+            accepted: makeTree(), current: prev[u] ? eKey(u, prev[u]) : null, rejected: null, colors: cols, sub: makeSub(),
+            structTitle: 'Kalıcı (*) Tepeler', chips: [...vis].map(v => `${v}* (${dist[v]})`), log: [...log]
+          });
+        }
+      } else if (algo === 'bfs') {
+        const vis = new Set([start]), q = [start], order = [], tree = new Set(), log = [];
+        steps.push({
+          title: `Başlangıç — Tepe ${start} Kuyruğa (FIFO) Alındı`,
+          desc: `Tepe ${start} işaretlendi (✓) ve kuyruğun içine kondu. Kuyruk boşalana kadar hep EN ÖNDEKİNİ çıkarıp boş komşularını SONA ekleyeceğiz.`,
+          accepted: new Set(), current: null, rejected: null, colors: { [start]: 0 }, sub: { [start]: 'Kuyrukta' },
+          structTitle: 'FIFO Kuyruk (Ön solda →)', chips: [String(start)], log: []
+        });
+        while (q.length) {
+          const x = q.shift(); order.push(x);
+          const added = [];
+          for (const nb of adj[x]) {
+            if (!vis.has(nb.to)) { vis.add(nb.to); q.push(nb.to); tree.add(eKey(x, nb.to)); added.push(nb.to); }
+          }
+          const cols = {}; order.forEach(n => cols[n] = 1); cols[x] = 0;
+          const sub = {}; order.forEach((v, i) => sub[v] = `#${i + 1}`);
+          log.push({ a: `Çıkan: ${x}`, b: added.length ? `+ ${added.join(', ')}` : '—', c: `Kuyruk: [${q.join(', ')}]` });
+          steps.push({
+            title: `Adım ${order.length}: Kuyruğun Önünden Tepe ${x} Çıktı (Dequeue)`,
+            desc: `Tepe ${x} ziyaret edildi (#${order.length}). İşaretlenmemiş komşuları ${added.length ? `[${added.join(', ')}] kuyruğun sonuna eklendi` : 'kalmadığı için kimse eklenmedi'}.`,
+            accepted: new Set(tree), current: null, rejected: null, colors: cols, sub,
+            structTitle: 'FIFO Kuyruk (Ön solda)', chips: q.length ? q.map(String) : ['BOŞ'], log: [...log]
+          });
+        }
+      } else if (algo === 'dfs') {
+        const vis = new Set(), order = [], tree = new Set(), stack = [], log = [];
+        function dfs(u, parent) {
+          vis.add(u); order.push(u); stack.push(u);
+          if (parent !== null) tree.add(eKey(u, parent));
+          const cols = {}; order.forEach(n => cols[n] = 1); cols[u] = 0;
+          const sub = {}; order.forEach((v, i) => sub[v] = `#${i + 1}`);
+          log.push({ a: `Dal: ${u}`, b: parent === null ? 'Başla' : `${parent}→${u}`, c: `Yığın: [${stack.join(', ')}]` });
+          steps.push({
+            title: `Adım ${steps.length + 1}: Tepe ${u} Ziyaret Edildi (#${order.length})`,
+            desc: parent === null
+              ? `Başlangıç tepesi ${u} yığına kondu ve işaretlendi. Şimdi en küçük boş komşusuna derine dalacağız.`
+              : `Tepe ${parent}’ten derine inerek boş komşu Tepe ${u}’ya geldik ve yığının üstüne ekledik.`,
+            accepted: new Set(tree), current: parent ? eKey(u, parent) : null, rejected: null, colors: cols, sub,
+            structTitle: 'LIFO Yığın (Üst sağda)', chips: stack.map(String), log: [...log]
+          });
+          for (const nb of adj[u]) if (!vis.has(nb.to)) dfs(nb.to, u);
+          stack.pop();
+        }
+        dfs(start, null);
+      } else if (algo === 'coloring') {
+        const degOrder = [1,2,3,4,5,6,7,8].sort((a, b) => adj[b].length - adj[a].length || a - b);
+        const colors = {}, names = ['Kehribar (R1)', 'Yeşil (R2)', 'Kırmızı (R3)', 'Altın (R4)'];
+        const log = [];
+        steps.push({
+          title: 'Başlangıç — Tepeler Dereceye Göre Sıralandı',
+          desc: `Welsh-Powell kuralı: En çok komşusu olan tepelerden başlıyoruz → Sıra: ${degOrder.map(v => `${v}(deg=${adj[v].length})`).join(', ')}.`,
+          accepted: new Set(), current: null, rejected: null, colors: {}, sub: {},
+          structTitle: 'Derece Sırası (Büyükten Küçüğe)', chips: degOrder.map(v => `${v} (d=${adj[v].length})`), log: []
+        });
+        let c = 0;
+        while (Object.keys(colors).length < 8) {
+          const group = [];
+          for (const v of degOrder) {
+            if (colors[v] !== undefined) continue;
+            if (!adj[v].some(nb => colors[nb.to] === c)) { colors[v] = c; group.push(v); }
+          }
+          log.push({ a: names[c], b: `${group.length} tepe`, c: `Boyananlar: {${group.join(', ')}}` });
+          steps.push({
+            title: `Tur ${c + 1}: ${names[c]} Atandı → {${group.join(', ')}}`,
+            desc: `Kalan en yüksek dereceli tepe (${group[0]}) ${names[c]} yapıldı. Listedeki diğer tepelerden bu renge komşu OLMAYANLAR (${group.slice(1).join(', ') || 'yok'}) aynı renge boyandı!`,
+            accepted: new Set(), current: null, rejected: null, colors: { ...colors }, sub: {},
+            structTitle: `Şu Ana Kadar Kullanılan Renkler (${c + 1})`, chips: log.map(r => `${r.a}: {${r.c.replace('Boyananlar: {','').replace('}','')}}`), log: [...log]
+          });
+          c++;
+        }
+      }
+      return steps;
+    }
+
+    function drawSimSVG(step) {
+      const palette = ['#e89b3c', '#4ade80', '#f87171', '#d4a373'];
+      const edgeSvg = EDGES.map(e => {
+        const a = NODES[e.u], b = NODES[e.v], k = eKey(e.u, e.v);
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        let stroke = '#3d3d44', width = 1.7, dash = '4 4';
+        if (step.rejected === k) { stroke = '#f87171'; width = 4; dash = '5 3'; }
+        else if (step.current === k) { stroke = '#e89b3c'; width = 4.2; dash = ''; }
+        else if (step.accepted.has(k)) { stroke = '#4ade80'; width = 3.2; dash = ''; }
+        return `
+          <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} />
+          <rect x="${mx - 9}" y="${my - 8}" width="18" height="15" rx="4" fill="#121214" />
+          <text x="${mx}" y="${my + 3}" fill="${stroke === '#3d3d44' ? '#9e9d99' : stroke}" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">${e.w}</text>
+        `;
+      }).join('');
+
+      const nodeSvg = Object.entries(NODES).map(([id, p]) => {
+        const cIdx = step.colors[id];
+        const fill = cIdx !== undefined ? palette[cIdx % palette.length] : '#17171a';
+        const txt = cIdx !== undefined ? '#121110' : '#f2f1ed';
+        const sub = step.sub[id] !== undefined ? `<text x="${p.x}" y="${p.y - 19}" fill="#e89b3c" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">${step.sub[id]}</text>` : '';
+        return `${sub}<circle cx="${p.x}" cy="${p.y}" r="14" fill="${fill}" stroke="#e89b3c" stroke-width="2" /><text x="${p.x}" y="${p.y + 4}" fill="${txt}" font-size="11.5" font-weight="bold" text-anchor="middle">${id}</text>`;
+      }).join('');
+
+      return `<svg viewBox="0 0 380 225" xmlns="http://www.w3.org/2000/svg">${edgeSvg}${nodeSvg}</svg>
+        <div class="diagram-caption">Turuncu = Şu an incelenen &nbsp;|&nbsp; Yeşil = Kesinleşen / Seçilen &nbsp;|&nbsp; Kırmızı = Reddedilen (Çevre)</div>`;
+    }
+
+    function renderSimStep() {
+      const st = simSteps[simIdx];
+      document.getElementById('simSvgWrap').innerHTML = drawSimSVG(st);
+      document.getElementById('simNarrative').innerHTML = `<h4>${st.title}</h4><p>${st.desc}</p>`;
+      document.getElementById('simStruct').innerHTML = `<strong>${st.structTitle}</strong><div class="struct-chips">${st.chips.map((c, i) => `<span class="s-chip ${i === st.chips.length - 1 ? 'top' : ''}">${c}</span>`).join('')}</div>`;
+      document.getElementById('pCounter').textContent = `Adım ${simIdx} / ${simSteps.length - 1}`;
+      document.getElementById('pPrev').disabled = simIdx === 0;
+      document.getElementById('pNext').disabled = simIdx === simSteps.length - 1;
+
+      if (st.log.length) {
+        document.getElementById('simTableWrap').innerHTML = `
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Öğe</th><th>Değer</th><th>Açıklama</th></tr></thead>
+            <tbody>${st.log.map((r, i) => `<tr class="${i === st.log.length - 1 ? 'active-row' : ''}"><td>${i + 1}</td><td><strong>${r.a}</strong></td><td><code>${r.b}</code></td><td>${r.c}</td></tr>`).join('')}</tbody>
+          </table></div>`;
+      } else {
+        document.getElementById('simTableWrap').innerHTML = '';
+      }
+    }
+
+    function resetSim() {
+      const algo = document.getElementById('simAlgo').value;
+      const start = parseInt(document.getElementById('simStart').value, 10);
+      document.getElementById('startNodeWrap').style.display = (algo === 'kruskal' || algo === 'coloring') ? 'none' : 'flex';
+      simSteps = buildSteps(algo, start);
+      simIdx = 0;
+      renderSimStep();
+    }
+
+    // ==================== QUIZ ====================
+    const QUIZ = [
+      { tag: 'Temeller', q: 'El Sıkışma Lemması nedir ve tek dereceli tepeler hakkında ne söyler?', a: 'Σ deg(v) = 2|E|. Her ayrıt iki uca +1 derece kattığı için toplam çifttir; dolayısıyla tek dereceli tepe sayısı daima çifttir.' },
+      { tag: 'Matrisler', q: 'Komşuluk Matrisi ile Bitişiklik Matrisi arasındaki temel fark nedir?', a: 'Komşuluk n×n (tepe×tepe) olup komşuluğu; Bitişiklik n×m (tepe×ayrıt) olup hangi tepenin hangi ayrıta dokunduğunu gösterir.' },
+      { tag: 'Tepe Boyama', q: 'Welsh-Powell algoritmasında tepeler neden büyükten küçüğe derecelerine göre sıralanır?', a: 'En çok komşusu olan (en kısıtlı) tepelere önce renk vermek, az dereceli tepelerin aynı renkleri paylaşmasını kolaylaştırır.' },
+      { tag: 'MST Tanımı', q: 'Kapsayan çizge ile kapsayan ağaç arasındaki fark nedir?', a: 'Kapsayan çizge tüm tepeleri içerir ama kopuk/çevreli olabilir. Kapsayan ağaç ise bağlantılı + çevresiz + tam n−1 ayrıtlıdır.' },
+      { tag: 'MST', q: 'Bir çizgede alternatif optimal MST ne zaman çıkar?', a: 'Eşit ağırlıklı ayrıtlar varsa! Tüm ayrıt ağırlıkları birbirinden farklıysa MST tektir.' },
+      { tag: 'Kruskal vs Prim', q: 'Kruskal ile Prim arasındaki en temel çalışma farkı nedir?', a: 'Kruskal ayrıt odaklıdır (sırala, çevre yapmayanı ekle — kopuk adacıklar birleşir). Prim tepe odaklıdır (tek tepeden tek parça büyür).' },
+      { tag: 'Dijkstra', q: 'Dijkstra algoritması neden negatif kenar ağırlığında hatalı çalışır?', a: 'En küçük mesafeli tepeyi kalıcı kilitleyip bir daha güncellemediği için, sonradan negatif kenarla oluşacak daha kısa yolu kaçırır.' },
+      { tag: 'Dolaşma', q: 'DFS ve BFS hangi veri yapılarını kullanır?', a: 'DFS: Yığın (Stack — LIFO) veya özyineleme. BFS: Kuyruk (Queue — FIFO).' },
+      { tag: 'BFS', q: 'Ağırlıksız çizgede en az kenarlı (en kısa) yolu hangisi garanti eder?', a: 'BFS (Enine Arama) — çünkü katman katman (1 adım, 2 adım, 3 adım…) yayılır.' },
+      { tag: 'Eşlemeler', q: 'Bir ayrıt kümesi M’nin eşleme (matching) olabilmesi için tek şart nedir?', a: 'M’deki hiçbir iki ayrıt ortak bir tepede buluşmamalıdır (her tepeden en fazla 1 eşleme kenarı geçer).' },
+      { tag: 'Arttıran Yol', q: 'Seçenekli yol ne zaman arttıran yol olur?', a: 'Başlangıç ve bitiş tepelerinin İKİSİ DE M-doyurulmamış (boşta) tepeler ise o seçenekli yol arttıran yoldur.' },
+      { tag: 'Berge Teoremi', q: 'Berge Teoremi bir eşlemenin en büyük olduğunu nasıl söyler?', a: 'Çizgede hiç M-arttıran yol kalmadıysa M kesinlikle en büyük eşlemedir!' }
+    ];
+
+    function init() {
+      load(); applyTheme();
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); });
+
+      document.querySelectorAll('#topicChecklist input[type="checkbox"]').forEach(cb => {
+        const k = cb.dataset.k;
+        cb.checked = !!state.checked[k];
+        cb.closest('.topic-check').classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => { state.checked[k] = cb.checked; cb.closest('.topic-check').classList.toggle('done', cb.checked); save(); });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Matching player
+      document.getElementById('mPrev').addEventListener('click', () => { if (mIdx > 0) { mIdx--; renderMatchStep(); } });
+      document.getElementById('mNext').addEventListener('click', () => { if (mIdx < MATCH_STEPS.length - 1) { mIdx++; renderMatchStep(); } });
+      document.getElementById('mReset').addEventListener('click', () => { mIdx = 0; renderMatchStep(); });
+      renderMatchStep();
+
+      // Algorithm player
+      document.getElementById('simAlgo').addEventListener('change', resetSim);
+      document.getElementById('simStart').addEventListener('change', resetSim);
+      document.getElementById('pPrev').addEventListener('click', () => { if (simIdx > 0) { simIdx--; renderSimStep(); } });
+      document.getElementById('pNext').addEventListener('click', () => { if (simIdx < simSteps.length - 1) { simIdx++; renderSimStep(); } });
+      document.getElementById('pAll').addEventListener('click', () => { simIdx = simSteps.length - 1; renderSimStep(); });
+      document.getElementById('pReset').addEventListener('click', () => { simIdx = 0; renderSimStep(); });
+      resetSim();
+
+      // Quiz
+      const g = document.getElementById('quizGrid');
+      g.innerHTML = QUIZ.map((q, i) => `
+        <div class="quiz-card">
+          <div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div>
+          <div class="quiz-a">${q.a}</div>
+          <div><button class="sm toggle-q">👁️ Cevabı Göster</button></div>
+        </div>`).join('');
+      g.querySelectorAll('.toggle-q').forEach(btn => btn.addEventListener('click', () => {
+        const card = btn.closest('.quiz-card'); const rev = card.classList.toggle('revealed');
+        btn.textContent = rev ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster';
+      }));
+      document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
+      document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
+    }
+
+    init();
+  </script>
+</body>
+</html>
