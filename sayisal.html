@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİL 2013 — Sayısal Çözümleme | Kapsamlı Final Rehberi</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-elev: #121214;
+      --bg-card: #17171a;
+      --bg-card-hover: #1f1f23;
+      --bg-soft: #212125;
+      --border: #2b2b30;
+      --border-strong: #3d3d44;
+      --text: #f2f1ed;
+      --text-muted: #a6a5a0;
+      --text-dim: #74736e;
+      --primary: #e89b3c;
+      --primary-ink: #121110;
+      --primary-soft: rgba(232, 155, 60, 0.14);
+      --primary-border: rgba(232, 155, 60, 0.36);
+      --primary-hover: #f3ae55;
+      --accent: #d4a373;
+      --accent-soft: rgba(212, 163, 115, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #faf8f4;
+      --bg-soft: #efeae0;
+      --border: #e2dbd0;
+      --border-strong: #c9bfb0;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-dim: #78716c;
+      --primary: #c26d14;
+      --primary-ink: #ffffff;
+      --primary-soft: rgba(194, 109, 20, 0.11);
+      --primary-border: rgba(194, 109, 20, 0.32);
+      --primary-hover: #a65b0e;
+      --accent: #9a5b25;
+      --accent-soft: rgba(154, 91, 37, 0.11);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 18px 72px;
+    }
+
+    /* Course Switcher */
+    .course-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    .course-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .course-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .course-link:hover { background: var(--bg-soft); color: var(--text); }
+    .course-link.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .course-nav-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 600;
+    }
+
+    .brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+    .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+    button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Progress Strip */
+    .checklist-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) { .checklist-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .checklist-strip { grid-template-columns: repeat(2, 1fr); } }
+
+    .topic-check {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .topic-check:hover { border-color: var(--border-strong); }
+    .topic-check.done { border-color: rgba(74, 222, 128, 0.45); background: var(--success-soft); }
+    .topic-check input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+    .topic-check span { font-size: 0.82rem; font-weight: 600; line-height: 1.25; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--bg-soft); transform: none; }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card h3 {
+      font-size: 0.99rem;
+      font-weight: 700;
+      margin: 18px 0 9px;
+      color: var(--primary);
+    }
+
+    .card p { color: var(--text-muted); font-size: 0.91rem; margin-bottom: 10px; }
+    .card ul, .card ol { padding-left: 20px; color: var(--text-muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .card strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .visual-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: center; margin-bottom: 12px; }
+    @media (max-width: 860px) { .visual-split { grid-template-columns: 1fr; } }
+
+    .diagram-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .diagram-box svg { width: 100%; height: auto; max-height: 220px; display: block; margin: 0 auto; }
+    .diagram-caption { font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; }
+
+    /* Intuition & Recipe boxes */
+    .intuition-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .intuition-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .recipe-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .step-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .step-pill h4 { font-size: 0.86rem; margin-bottom: 4px; color: var(--text); }
+    .step-pill p { font-size: 0.8rem; margin: 0; color: var(--text-muted); line-height: 1.45; }
+
+    .work-step {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 10px 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .work-step .ws-head {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+    }
+
+    .src-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.kritik { background: var(--danger-soft); color: var(--danger); }
+    .tag.yuksek { background: var(--warning-soft); color: var(--warning); }
+    .tag.tamam { background: var(--success-soft); color: var(--success); }
+
+    /* Formula Boxes */
+    .formula-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--text);
+      overflow-x: auto;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .formula-box .f-label {
+      display: block;
+      font-family: var(--font);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .callout {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+    .callout.success { border-left-color: var(--success); background: var(--success-soft); color: var(--text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 12px 0;
+      background: var(--bg-elev);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { font-family: var(--mono); text-align: right; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--bg-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    pre.code-block {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      overflow-x: auto;
+      color: var(--text);
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+
+    .ok { color: var(--success); font-weight: 700; }
+    .no { color: var(--danger); font-weight: 700; }
+    .hi { color: var(--primary); font-weight: 700; }
+
+    /* Solver */
+    .solver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: var(--mono);
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Accordions & Practice */
+    details.example-acc {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    details.example-acc summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.91rem;
+      background: rgba(255, 255, 255, 0.015);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    details.example-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--primary); }
+    details.example-acc .acc-body { padding: 14px 16px; }
+
+    /* Quiz */
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .quiz-q { font-weight: 700; font-size: 0.91rem; }
+    .quiz-a {
+      display: none;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--success);
+    }
+    .quiz-card.revealed .quiz-a { display: block; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .course-nav, .top-actions, .tabs, .checklist-strip, button { display: none !important; }
+      .tab-content { display: block !important; }
+      .card, details.example-acc { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- COURSE SWITCHER -->
+    <nav class="course-nav">
+      <div class="course-links">
+        <a class="course-link" href="index.html">📘 BİL 2011 · Algoritmalar ve Veri Yapıları</a>
+        <a class="course-link active" href="sayisal.html">📐 BİL 2013 · Sayısal Çözümleme</a>
+        <a class="course-link" href="cizge.html">🕸️ BİL 2009 · Çizge Kuramı</a>
+      </div>
+      <span class="course-nav-meta">DEÜ · 2026–2027 Güz · Finaller Hub</span>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="course-pill">BİL 2013</span>
+          Sayısal Çözümleme — Sıfırdan Kapsamlı Final Rehberi
+        </h1>
+        <p>Geometrik mantık, SVG şemalar, sınav reçeteleri, açık ara işlemler, 7 yöntemli canlı hesaplayıcı (1D &amp; 2D) ve sınav provası</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn">☀️ Açık Tema</button>
+        <button onclick="window.print()">🖨️ PDF Yazdır</button>
+      </div>
+    </header>
+
+    <!-- QUICK CHECKLIST -->
+    <section class="checklist-strip" id="topicChecklist">
+      <label class="topic-check"><input type="checkbox" data-k="bisection" /><span>Bisection (Yarılama)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="regulafalsi" /><span>Regula-Falsi</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="fixedpoint" /><span>Basit İterasyon (1D &amp; 2D)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="newton1d" /><span>Newton-Raphson (1D)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="newton2d" /><span>Newton-Raphson (2D Sistem)</span></label>
+      <label class="topic-check"><input type="checkbox" data-k="lagrange" /><span>Lagrange İnterpolasyonu</span></label>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="overview">📊 Genel Bakış &amp; Temel Matematik</button>
+      <button class="tab-btn" data-tab="bisection">✂️ Bisection</button>
+      <button class="tab-btn" data-tab="regulafalsi">📏 Regula-Falsi</button>
+      <button class="tab-btn" data-tab="fixedpoint">🔁 Basit İterasyon</button>
+      <button class="tab-btn" data-tab="newton">⚡ Newton-Raphson</button>
+      <button class="tab-btn" data-tab="lagrange">📈 Lagrange</button>
+      <button class="tab-btn" data-tab="practice">✍️ Sınav Provası (5 Soru)</button>
+      <button class="tab-btn" data-tab="lab">🧮 Canlı Hesaplayıcı (1D &amp; 2D) &amp; Kartlar</button>
+    </nav>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-content active">
+      <div class="card">
+        <h2>🧭 Büyük Resim: Bu Derste Neyi Çözüyoruz? <span class="tag kritik">Önce Bunu Oku</span></h2>
+        <div class="grid-2">
+          <div class="intuition-box">
+            <div class="intuition-title">1. Grup: Kök Bulma (f(x) = 0 veya Sistem)</div>
+            <p style="margin:0"><code>eˣ − 3x = 0</code> ya da <code>x = tan(x)</code> gibi denklemleri lisedeki gibi cebirsel olarak çözüp <code>x = ...</code> yazamayız. Bu yüzden <strong>yaklaşık bir noktadan başlayıp her adımda gerçeğe biraz daha yaklaşan (iteratif)</strong> algoritmalar kullanırız:</p>
+            <ul style="margin-top:8px;margin-bottom:0">
+              <li><strong>Kapalı (Aralık) Yöntemler:</strong> Bisection &amp; Regula-Falsi → Kökü <code>[a, b]</code> arasına hapseder, aralık daralır.</li>
+              <li><strong>Açık (Nokta) Yöntemler:</strong> Basit İterasyon &amp; Newton-Raphson → Tek noktadan (veya sistemde <code>(x₀, y₀)</code>’dan) atlayarak ilerler; yakınsama şartı tutmazsa uzaklaşabilir!</li>
+            </ul>
+          </div>
+          <div class="intuition-box">
+            <div class="intuition-title">2. Grup: İnterpolasyon (Lagrange)</div>
+            <p style="margin:0">Burada <strong>fonksiyonun formülü elimizde yok</strong>, sadece deney/ölçüm tablosu gibi birkaç <code>(xᵢ, yᵢ)</code> noktası var. Bu noktalardan <strong>tam olarak geçen</strong> en sade polinomu <code>Pₙ(x)</code> kurup, tabloda olmayan bir ara <code>x</code> değeri için tahminde bulunuyoruz.</p>
+          </div>
+        </div>
+
+        <h3>📋 Tüm Yöntemlerin Hızlı Karşılaştırması</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Yöntem</th><th>Problem</th><th>Formül</th><th>Olmazsa Olmaz Şart</th><th>Hız &amp; Karakter</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bisection</strong></td><td><code>f(x)=0</code></td><td><code>xₙ = (a+b)/2</code></td><td><code>f(a)·f(b) &lt; 0</code></td><td>Yavaş ama <strong>%100 yakınsar</strong>.</td></tr>
+              <tr><td><strong>Regula-Falsi</strong></td><td><code>f(x)=0</code></td><td><code>xₙ = (a·f(b)−b·f(a))/(f(b)−f(a))</code></td><td><code>f(a)·f(b) &lt; 0</code></td><td>Bisection’dan genelde hızlı; bir uç sabit kalabilir.</td></tr>
+              <tr><td><strong>Basit İterasyon</strong></td><td><code>f(x)=0</code><br><code>f(x,y)=0, g(x,y)=0</code></td><td><code>xₙ₊₁ = F(xₙ)</code><br><code>xᵢ₊₁=F(xᵢ,yᵢ), yᵢ₊₁=G(xᵢ,yᵢ)</code></td><td>1D: <code>|F'| &lt; 1</code><br>2D: <code>|Fₓ|+|Fᵧ|&lt;1</code> ve <code>|Gₓ|+|Gᵧ|&lt;1</code></td><td>Doğru çekim bulunursa kolay ama orta hızda.</td></tr>
+              <tr><td><strong>Newton-Raphson (1D)</strong></td><td><code>f(x)=0</code></td><td><code>xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)</code></td><td><code>|f·f''/(f')²| &lt; 1</code> ve <code>f(x₀)f''(x₀) &gt; 0</code></td><td><strong>En hızlı (kuadratik)</strong>: 4–6 adımda 6 basamak!</td></tr>
+              <tr><td><strong>Newton-Raphson (2D)</strong></td><td><code>f(x,y)=0, g(x,y)=0</code></td><td><code>xᵢ₊₁ = xᵢ − (f·gᵧ−g·fᵧ)/J</code><br><code>yᵢ₊₁ = yᵢ + (f·gₓ−g·fₓ)/J</code></td><td><code>J = fₓgᵧ − fᵧgₓ ≠ 0</code></td><td>Sistemlerde <strong>3–4 adımda</strong> kesin sonuç!</td></tr>
+              <tr><td><strong>Lagrange</strong></td><td>Tablo <code>(xᵢ, yᵢ)</code></td><td><code>Pₙ(x) = Σ yᵢ·Lᵢ(x)</code></td><td><code>xᵢ</code>’ler farklı olmalı</td><td>Eşit aralık gerekmez; sağlama <code>ΣLᵢ(x)=1</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>🧰 Sınav Öncesi Türev &amp; Kısmi Türev Hatırlatması</h2>
+          <p>Sayısal Çözümleme’de en sık işlem hatası türev alırken yapılır. Sınavda karşına çıkacak <strong>tüm türevler</strong> bunlar:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fonksiyon</th><th>Türev</th><th>Örnek / Not</th></tr></thead>
+              <tbody>
+                <tr><td><code>xⁿ</code></td><td><code>n·xⁿ⁻¹</code></td><td><code>(0.1x²)' = 0.2x</code></td></tr>
+                <tr><td><code>eˣ</code></td><td><code>eˣ</code></td><td><code>(e⁻²ˣ)' = −2·e⁻²ˣ</code></td></tr>
+                <tr><td><code>ln(x)</code></td><td><code>1 / x</code></td><td><code>(x·ln x)' = ln x + 1</code> (çarpım kuralı!)</td></tr>
+                <tr><td><code>sin(x)</code> / <code>cos(x)</code></td><td><code>cos(x)</code> / <code>−sin(x)</code></td><td><code>(−2cos x)' = +2sin(x)</code></td></tr>
+                <tr><td><code>tan(x)</code></td><td><code>1/cos²(x) = 1+tan²(x)</code></td><td>Radyan modunda hesapla!</td></tr>
+                <tr><td><code>√u</code></td><td><code>u' / (2√u)</code></td><td>Basit iterasyonda köklü çekim testi</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Kısmi Türev Altın Kuralı (<code>∂/∂x</code> ve <code>∂/∂y</code>):</strong><br>
+            • <code>∂/∂x</code> alırken <strong><code>y</code> bir sayı (mesela 5) gibi sabit</strong> kabul edilir!<br>
+            Örnek: <code>G(x, y) = 0.1xy² + 0.1x + 0.8</code> için:<br>
+            → <code>Gₓ = ∂G/∂x = 0.1y² + 0.1</code> (<code>y²</code> sabit katsayı gibi kaldı!)<br>
+            → <code>Gᵧ = ∂G/∂y = 0.2xy</code> (<code>0.1x</code> ve <code>0.8</code>’de <code>y</code> yok → türevi 0!)
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>⚠️ Puan Kaybettiren 6 Sınav Tuzağı</h2>
+          <ol>
+            <li><strong>Hesap makinesi RADYAN (RAD) modu:</strong> <code>x = tan(x)</code>, <code>eˣ − 2cos(x) = 0</code> sorularında makine <code>DEG</code> modundaysa bütün soru gider.</li>
+            <li><strong>Hata durma şartı ve 6 basamak:</strong> Hoca genelde <strong>virgülden sonra 6 basamak</strong> ve <code>ε = 1×10⁻⁶</code> ister. Durma şartı: <code>|xₙ − xₙ₋₁| ≤ ε</code>.</li>
+            <li><strong>Newton-Raphson uç seçimi:</strong> <code>x²−7=0</code> sorusunda hem <code>x=2</code> hem <code>x=3</code> için <code>|F'|&lt;1</code> tutar; ama <code>f(x₀)f''(x₀)&gt;0</code> şartını sadece <strong><code>x₀=3</code></strong> sağlar!</li>
+            <li><strong>Basit İterasyon yanlış çekim:</strong> <code>|Fₓ|+|Fᵧ| ≥ 1</code> çıkarsa o fonksiyonla devam etme; hemen denklemden <strong>1. derece (lineer) terimi</strong> yalnız bırakarak yeni <code>F, G</code> kur.</li>
+            <li><strong>2D Newton-Raphson işaret tuzağı:</strong> <code>xᵢ₊₁</code>’in önünde <code>−</code>, <code>yᵢ₊₁</code>’in önünde <strong><code>+</code></strong> vardır: <code>yᵢ₊₁ = yᵢ + (f·gₓ − g·fₓ)/J</code>.</li>
+            <li><strong>Lagrange sağlaması:</strong> Hesapladığın <code>L₀, L₁, ..., Lₙ</code> sayılarını topla. Toplam <strong>1.000000</strong> etmiyorsa paydada kesin işaret hatası yapmışsındır!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BISECTION ==================== -->
+    <section id="tab-bisection" class="tab-content">
+      <div class="card">
+        <h2>✂️ Yarılama (Bisection) Yöntemi <span class="src-badge">Kaynak: s1, s2, s3.docx</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="intuition-box">
+              <div class="intuition-title">Sıfırdan Mantık — Neden İşe Yarıyor?</div>
+              <p style="margin:0">Diyelim ki elinde sürekli bir eğri var; sol uç <code>a</code>’da eğri x-ekseninin <strong>altında</strong> (<code>f(a) &lt; 0</code>), sağ uç <code>b</code>’de <strong>üstünde</strong> (<code>f(b) &gt; 0</code>). Kalemi kaldırmadan alttan üste geçmek için x-eksenini en az 1 kez kesmek zorundasın (<strong>Bolzano Teoremi</strong>). Aralığın tam ortasına (<code>x₀ = (a+b)/2</code>) bakıyoruz: işaret hangi tarafla zıt kalıyorsa kök o yarımdadır; diğer yarımı çöpe atıyoruz! Her adımda hata <strong>yarıya iner</strong>.</p>
+            </div>
+            <div class="formula-box"><span class="f-label">Temel Formüller</span>1) Kök Varlığı:     f(a) · f(b) &lt; 0
+2) Orta Nokta:      xₙ = (a + b) / 2
+3) Aralık Güncelle: f(a)·f(xₙ) &lt; 0  ⇒  b = xₙ   (aksi halde a = xₙ)
+4) Durma Şartı:     |xₙ − xₙ₋₁| ≤ ε   veya   (b − a) / 2ⁿ ≤ ε
+5) Min. Adım Sayısı: n ≥ log₂((b − a) / ε) = ln((b − a) / ε) / ln(2)</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+              <line x1="25" y1="120" x2="340" y2="120" stroke="#555" stroke-width="1.5"/>
+              <line x1="45" y1="15" x2="45" y2="195" stroke="#555" stroke-width="1.5"/>
+              <text x="332" y="114" fill="#9e9d99" font-size="11">x</text>
+              <text x="52" y="25" fill="#9e9d99" font-size="11">y</text>
+              <!-- shaded surviving half -->
+              <rect x="190" y="25" width="115" height="155" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.3)" stroke-dasharray="4 3"/>
+              <!-- curve -->
+              <path d="M 70 175 Q 190 155 245 120 T 320 35" fill="none" stroke="#e89b3c" stroke-width="2.6"/>
+              <!-- points a, x0, b -->
+              <line x1="75" y1="120" x2="75" y2="173" stroke="#f87171" stroke-dasharray="3 3"/>
+              <circle cx="75" cy="173" r="4.5" fill="#f87171"/>
+              <text x="68" y="112" fill="#f87171" font-size="11" font-weight="bold">a (−)</text>
+
+              <line x1="305" y1="120" x2="305" y2="52" stroke="#4ade80" stroke-dasharray="3 3"/>
+              <circle cx="305" cy="52" r="4.5" fill="#4ade80"/>
+              <text x="295" y="135" fill="#4ade80" font-size="11" font-weight="bold">b (+)</text>
+
+              <line x1="190" y1="120" x2="190" y2="146" stroke="#d4a373" stroke-dasharray="3 3"/>
+              <circle cx="190" cy="146" r="4.5" fill="#d4a373"/>
+              <text x="172" y="112" fill="#d4a373" font-size="11" font-weight="bold">x₀ (−)</text>
+
+              <circle cx="245" cy="120" r="5" fill="#f2f1ed"/>
+              <text x="235" y="108" fill="#f2f1ed" font-size="11" font-weight="bold">x_kök</text>
+              <text x="198" y="172" fill="#4ade80" font-size="10.5">Yeni aralık [x₀, b]</text>
+            </svg>
+            <div class="diagram-caption">f(x₀) &lt; 0 ve f(b) &gt; 0 olduğundan sol yarı [a, x₀] atılır, [x₀, b] ile devam edilir.</div>
+          </div>
+        </div>
+
+        <h3>📝 Sınavda Kağıda Nasıl Yazılır? (4 Adım Reçete)</h3>
+        <div class="recipe-steps">
+          <div class="step-pill"><span class="step-num">ADIM 1</span><h4>Denklemi f(x) = 0 Yap</h4><p>Örn. <code>x = tan(x)</code> verildiyse mutlaka <code>f(x) = x − tan(x)</code> olarak yaz.</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 2</span><h4>Bolzano Kontrolü</h4><p><code>f(a)</code> ve <code>f(b)</code>’yi 6 basamak hesapla. "<code>f(a)·f(b) &lt; 0</code> olduğundan kök vardır" cümlesini yaz.</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 3</span><h4>Orta Nokta &amp; İşaret</h4><p><code>x₀ = (a+b)/2</code> ve <code>f(x₀)</code> bul. Zıt işaretli ucu koru, yeni aralığı parantezle yaz: <code>[a(−), x₀(+)]</code>.</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 4</span><h4>Hata Kontrolü &amp; Sonuç</h4><p><code>|xₙ − xₙ₋₁| ≤ ε</code> sağlandığında (veya istenen iterasyon sayısında) yaklaşık kökü cümleyle belirt.</p></div>
+        </div>
+
+        <h3>📚 Hocanın Ders Notlarından Çözümlü Örnekler (Açık Ara İşlemlerle)</h3>
+
+        <details class="example-acc" open>
+          <summary>Örnek 1 (s1.docx): x·ln(x) − 1 = 0, [1.5, 2], ε = 10⁻⁶ <span class="tag tamam">x_kök ≈ 1.763222</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Açık Ara İşlemler (İlk 3 Adımı Nasıl Hesaplıyoruz?)</div>
+              • <strong>Bolzano:</strong> <code>f(1.5) = 1.5·ln(1.5) − 1 = 1.5(0.405465) − 1 = −0.391802 (−)</code>; <code>f(2) = 2·ln(2) − 1 = 2(0.693147) − 1 = +0.386294 (+)</code> → Çarpım <code>&lt; 0</code> ✓.<br>
+              • <strong>Adım 0:</strong> <code>x₀ = (1.5 + 2) / 2 = 1.75</code> → <code>f(1.75) = 1.75·ln(1.75) − 1 = −0.020672 (−)</code>. Eksi çıktığı için eski eksi uç (<code>1.5</code>) yerine <code>1.75</code> geçer → <strong><code>[1.75(−), 2(+)]</code></strong>.<br>
+              • <strong>Adım 1:</strong> <code>x₁ = (1.75 + 2) / 2 = 1.875</code> → <code>f(1.875) = +0.178641 (+)</code>. Artı çıktığı için eski artı uç (<code>2</code>) yerine <code>1.875</code> geçer → <strong><code>[1.75(−), 1.875(+)]</code></strong>.<br>
+              • <strong>Adım 2:</strong> <code>x₂ = (1.75 + 1.875) / 2 = 1.8125</code> → <code>ε = |1.8125 − 1.875| = 0.0625</code>, <code>f(1.8125) = +0.077906 (+)</code> → <strong><code>[1.75(−), 1.8125(+)]</code></strong>.
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Adım</th><th>Aralık [a, b]</th><th class="num">xₙ</th><th class="num">f(xₙ)</th><th>Yeni Aralık</th></tr></thead>
+                <tbody>
+                  <tr><td>x₀</td><td>[1.5, 2]</td><td class="num">1.750000</td><td class="num">−0.020672</td><td>[1.75, 2]</td></tr>
+                  <tr><td>x₁</td><td>[1.75, 2]</td><td class="num">1.875000</td><td class="num">+0.178641</td><td>[1.75, 1.875]</td></tr>
+                  <tr><td>x₂</td><td>[1.75, 1.875]</td><td class="num">1.812500</td><td class="num">+0.077906</td><td>[1.75, 1.8125]</td></tr>
+                  <tr><td>x₃</td><td>[1.75, 1.8125]</td><td class="num">1.781250</td><td class="num">+0.028342</td><td>[1.75, 1.78125]</td></tr>
+                  <tr><td>x₄</td><td>[1.75, 1.78125]</td><td class="num">1.765625</td><td class="num">+0.003766</td><td>[1.75, 1.765625]</td></tr>
+                  <tr><td>x₅</td><td>[1.75, 1.765625]</td><td class="num">1.757812</td><td class="num">−0.008471</td><td>[1.757812, 1.765625]</td></tr>
+                  <tr><td><strong>x₁₈</strong></td><td>[1.763221, 1.763223]</td><td class="num hi">1.763222</td><td class="num">−0.000001</td><td><strong>ε = 1×10⁻⁶ → DUR</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Örnek 2 (s2.docx): x = tan(x), [4, 4.5] (RADYAN!) <span class="tag tamam">x_kök ≈ 4.493409</span></summary>
+          <div class="acc-body">
+            <p><code>f(x) = x − tan(x)</code>. <strong>RAD modunda:</strong> <code>tan(4) = 1.157821 ⇒ f(4) = 2.842178 (+)</code>, <code>tan(4.5) = 4.637333 ⇒ f(4.5) = −0.137333 (−)</code>. Çarpım <code>&lt; 0</code> ✓.</p>
+            <p><code>x₀ = 4.25 (f = +2.243690)</code> → <code>x₁ = 4.375 (+1.524387)</code> → <code>x₂ = 4.4375 (+0.891762)</code> → … → <code>x₅ = 4.492187 (+0.024540)</code> → <code>x₆ = 4.496093 (−0.054876)</code> → … → <strong><code>x₁₈ = 4.493409</code></strong>.</p>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Örnek 3 &amp; 4 (s3.docx): eˣ − x − 2 = 0 ve x³ + 2x² + 6x + 3 = 0 <span class="tag tamam">1.146193 &amp; −0.579507</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>eˣ − x − 2 = 0, [1, 1.8]:</strong> <code>f(1)=−0.281718</code>, <code>f(1.8)=+2.249647</code> → <code>x₀=1.4 (+0.655199)</code> → <code>x₁=1.2 (+0.120116)</code> → <code>x₂=1.1 (−0.095833)</code> → … → <strong><code>x₁₉ = 1.146193</code></strong>.</li>
+              <li><strong>x³ + 2x² + 6x + 3 = 0, [−1, 0]:</strong> <code>f(−1)=−2</code>, <code>f(0)=+3</code> → <code>x₀=−0.5 (+0.375)</code> → <code>x₁=−0.75 (−0.796875)</code> → <code>x₂=−0.625 (−0.212890)</code> → … → <strong><code>x₁₉ = −0.579507</code></strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: REGULA-FALSI ==================== -->
+    <section id="tab-regulafalsi" class="tab-content">
+      <div class="card">
+        <h2>📏 Regula-Falsi (Yer Değiştirme / Kiriş) Yöntemi <span class="src-badge">Kaynak: regula_falsi+_2_.docx</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="intuition-box">
+              <div class="intuition-title">Sıfırdan Mantık — Bisection’dan Farkı Ne?</div>
+              <p style="margin:0">Bisection, <code>f(a)</code>’nın sıfıra çok yakın olup <code>f(b)</code>’nin çok uzak olmasına hiç bakmaz, körlemesine tam ortayı seçer. Regula-Falsi daha akıllıdır: <code>A(a, f(a))</code> ile <code>B(b, f(b))</code> noktalarını <strong>düz bir çizgiyle (kiriş)</strong> birleştirir ve bu doğrunun x-eksenini kestiği noktayı (<code>x₀</code>) kök tahmini alır! Eğri bir uca daha yakınsa çizgi de doğal olarak o uca daha yakın keser.</p>
+            </div>
+            <div class="formula-box"><span class="f-label">Doğru Denkleminden Çıkarım (Sınavda İstenebilir!)</span>A(a, f(a)) ve B(b, f(b))’den geçen doğru:
+  y − f(a) = [ (f(b) − f(a)) / (b − a) ] · (x − a)
+
+x-eksenini kestiği nokta (x = x₀, y = 0) konursa:
+  −f(a) · (b − a) = (f(b) − f(a)) · (x₀ − a)
+  −b·f(a) + a·f(a) + a·f(b) − a·f(a) = x₀ · (f(b) − f(a))
+
+Sonuç Formülü:
+  xₙ = ( a · f(b) − b · f(a) ) / ( f(b) − f(a) )</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+              <line x1="25" y1="125" x2="340" y2="125" stroke="#555" stroke-width="1.5"/>
+              <line x1="45" y1="15" x2="45" y2="195" stroke="#555" stroke-width="1.5"/>
+              <!-- convex curve -->
+              <path d="M 75 170 Q 190 165 305 32" fill="none" stroke="#e89b3c" stroke-width="2.6"/>
+              <!-- chord 1 -->
+              <line x1="75" y1="170" x2="305" y2="32" stroke="#f87171" stroke-width="1.8"/>
+              <!-- x0 vertical to curve -->
+              <line x1="150" y1="125" x2="150" y2="151" stroke="#d4a373" stroke-dasharray="3 3"/>
+              <!-- chord 2 -->
+              <line x1="150" y1="151" x2="305" y2="32" stroke="#4ade80" stroke-width="1.8"/>
+              <!-- points -->
+              <circle cx="75" cy="170" r="4" fill="#f87171"/>
+              <text x="60" y="187" fill="#f87171" font-size="10.5">A(a, f(a))</text>
+              <circle cx="305" cy="32" r="4.5" fill="#4ade80"/>
+              <text x="260" y="25" fill="#4ade80" font-size="10.5">B(b, f(b)) sabit</text>
+              <circle cx="150" cy="125" r="4" fill="#f87171"/>
+              <text x="142" y="116" fill="#f87171" font-size="10.5" font-weight="bold">x₀</text>
+              <circle cx="184" cy="125" r="4" fill="#4ade80"/>
+              <text x="177" y="116" fill="#4ade80" font-size="10.5" font-weight="bold">x₁</text>
+              <circle cx="212" cy="125" r="4.5" fill="#f2f1ed"/>
+              <text x="205" y="141" fill="#f2f1ed" font-size="10.5" font-weight="bold">x_kök</text>
+            </svg>
+            <div class="diagram-caption">Eğri hep aynı yöne bükük olduğundan B ucu sabit kalır, x₀ → x₁ → x_kök sola/sağa yaklaşır.</div>
+          </div>
+        </div>
+
+        <details class="example-acc" open>
+          <summary>Örnek 1 (regula_falsi+_2_.docx): f(x) = 1 − x − e⁻²ˣ = 0, [0.5, 1] <span class="tag tamam">6 adımda x_kök ≈ 0.796811</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Açık Hesaplama (İlk 2 Adım)</div>
+              • <code>a = 0.5</code> → <code>f(0.5) = 1 − 0.5 − e⁻¹ = 0.5 − 0.367879 = +0.132120 (+)</code><br>
+              • <code>b = 1</code> → <code>f(1) = 1 − 1 − e⁻² = −0.135335 (−)</code> → Çarpım <code>&lt; 0</code> ✓.<br>
+              • <strong>x₀:</strong> <code>[0.5(−0.135335) − 1(0.132120)] / (−0.135335 − 0.132120) = −0.199788 / −0.267455 = 0.746994</code>.<br>
+              • <code>f(0.746994) = +0.028530 (+)</code> → Artı çıktığı için yeni <code>a = 0.746994</code>, <code>b = 1</code> sabit kalır → <strong><code>[0.746994, 1]</code></strong>.<br>
+              • <strong>x₁:</strong> <code>[0.746994(−0.135335) − 1(0.028530)] / (−0.135335 − 0.028530) = 0.791044</code> (<code>f = +0.003410</code>).
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Adım</th><th>[a, b]</th><th class="num">xₙ</th><th class="num">f(xₙ)</th><th class="num">|xₙ − xₙ₋₁|</th></tr></thead>
+                <tbody>
+                  <tr><td>x₀</td><td>[0.5, 1]</td><td class="num">0.746994</td><td class="num">+0.028530</td><td class="num">—</td></tr>
+                  <tr><td>x₁</td><td>[0.746994, 1]</td><td class="num">0.791044</td><td class="num">+0.003410</td><td class="num">0.044050</td></tr>
+                  <tr><td>x₂</td><td>[0.791044, 1]</td><td class="num">0.796179</td><td class="num">+0.000375</td><td class="num">0.005135</td></tr>
+                  <tr><td>x₃</td><td>[0.796179, 1]</td><td class="num">0.796742</td><td class="num">+0.000041</td><td class="num">0.000563</td></tr>
+                  <tr><td>x₄</td><td>[0.796742, 1]</td><td class="num">0.796803</td><td class="num">+0.000005</td><td class="num">0.000061</td></tr>
+                  <tr><td>x₅</td><td>[0.796803, 1]</td><td class="num">0.796810</td><td class="num">+0.000001</td><td class="num">7×10⁻⁶</td></tr>
+                  <tr><td><strong>x₆</strong></td><td>[0.796810, 1]</td><td class="num hi">0.796811</td><td class="num">≈ 0</td><td class="num ok">1×10⁻⁶ (DUR)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Örnek 2 + Hocanın Birebir C Kodu: eˣ − 2cos(x) = 0, [0, π/2] <span class="tag tamam">x_kök ≈ 0.539784</span></summary>
+          <div class="acc-body">
+            <p><strong>RAD modunda:</strong> <code>f(0) = −1</code>, <code>f(π/2) = 4.810477</code> → <code>x₀ = 0.270338</code> → <code>x₁ = 0.418165</code> → … → <strong><code>x₁₅ = 0.539784</code></strong>.</p>
+            <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#define hata 0.000001
+float f(float x) { return exp(x) - 2*cos(x); }
+int main() {
+    float a = 0, b = M_PI/2, x0, xk;
+    if (f(a)*f(b) &gt; 0) { printf("Aralik uygun degil\n"); return 0; }
+    x0 = (a*f(b) - b*f(a)) / (f(b) - f(a));
+    if (f(a)*f(x0) &lt; 0) b = x0; else a = x0;
+    do {
+        xk = x0;
+        x0 = (a*f(b) - b*f(a)) / (f(b) - f(a));
+        if (f(a)*f(x0) &lt; 0) b = x0; else a = x0;
+    } while (fabs(xk - x0) &gt; hata);
+    printf("yaklasik kok = %f\n", x0);
+}</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FIXED POINT ==================== -->
+    <section id="tab-fixedpoint" class="tab-content">
+      <div class="card">
+        <h2>🔁 Basit İterasyon — Tek Denklem &amp; Doğrusal Olmayan Sistemler <span class="src-badge">Kaynak: 28.11.docx</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="intuition-box">
+              <div class="intuition-title">Sıfırdan Mantık — Neden |F'(x)| &lt; 1 Şartı Var?</div>
+              <p style="margin:0"><code>f(x) = 0</code> denklemini <strong><code>x = F(x)</code></strong> biçiminde yeniden yazıyoruz. Bu şu demek: <code>y = x</code> doğrusu ile <code>y = F(x)</code> eğrisinin kesiştiği noktayı arıyoruz! Başlangıç <code>x₀</code>’ı <code>F</code>’ye sokup çıkan sonucu (<code>x₁ = F(x₀)</code>) tekrar <code>F</code>’ye sokuyoruz. Eğer <code>F</code> eğrisinin eğimi (<code>|F'(x)|</code>) <strong>1’den küçükse</strong> her adım hatayı küçültür (köke çekilir); eğim <strong>1’den büyükse</strong> her adım hatayı büyütür (kökten fırlayıp uzaklaşır!).</p>
+            </div>
+            <div class="formula-box"><span class="f-label">Tek Denklem (1D) ve Sistem (2D / nD) Şartları</span>• 1D:  x = F(x)        →  Şart: |F'(x)| &lt; 1          →  xₙ₊₁ = F(xₙ)
+• 2D:  x = F(x, y)     →  Şart 1: |∂F/∂x| + |∂F/∂y| &lt; 1
+       y = G(x, y)     →  Şart 2: |∂G/∂x| + |∂G/∂y| &lt; 1
+                       →  İterasyon: xᵢ₊₁ = F(xᵢ, yᵢ),  yᵢ₊₁ = G(xᵢ, yᵢ)
+• nD:  Her i=1..n için Σⱼ |∂Fᵢ/∂xⱼ| &lt; 1</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left: Convergent |F'|<1 -->
+              <text x="88" y="18" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">Yakınsak (|F'| &lt; 1) ✓</text>
+              <line x1="20" y1="180" x2="165" y2="180" stroke="#555"/>
+              <line x1="25" y1="28" x2="25" y2="185" stroke="#555"/>
+              <line x1="25" y1="180" x2="155" y2="40" stroke="#74736e" stroke-dasharray="4 3"/>
+              <text x="148" y="38" fill="#74736e" font-size="9.5">y=x</text>
+              <path d="M 25 130 Q 95 96 160 84" fill="none" stroke="#4ade80" stroke-width="2.2"/>
+              <text x="146" y="77" fill="#4ade80" font-size="9.5">F(x)</text>
+              <!-- staircase converging -->
+              <polyline points="45,180 45,118 82,118 82,101 98,101 98,96 104,96" fill="none" stroke="#e89b3c" stroke-width="1.7"/>
+              <circle cx="106" cy="94" r="3.8" fill="#f2f1ed"/>
+              <text x="41" y="195" fill="#e89b3c" font-size="10">x₀</text>
+
+              <!-- Divider -->
+              <line x1="180" y1="15" x2="180" y2="195" stroke="#2b2b30" stroke-dasharray="3 3"/>
+
+              <!-- Right: Divergent |F'|>1 -->
+              <text x="272" y="18" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">Iraksak (|F'| &gt; 1) ✕</text>
+              <line x1="195" y1="180" x2="345" y2="180" stroke="#555"/>
+              <line x1="200" y1="28" x2="200" y2="185" stroke="#555"/>
+              <line x1="200" y1="180" x2="330" y2="40" stroke="#74736e" stroke-dasharray="4 3"/>
+              <path d="M 225 182 Q 268 110 302 28" fill="none" stroke="#f87171" stroke-width="2.2"/>
+              <polyline points="274,180 274,94 280,94 280,78 296,78 296,42 330,42" fill="none" stroke="#e89b3c" stroke-width="1.7"/>
+              <circle cx="268" cy="107" r="3.8" fill="#f2f1ed"/>
+              <text x="270" y="195" fill="#e89b3c" font-size="10">x₀</text>
+            </svg>
+            <div class="diagram-caption">Solda eğim 1’den küçük olduğu için basamaklar kesişime (kök) iner; sağda dışarı fırlar.</div>
+          </div>
+        </div>
+
+        <h3>📝 Sınavda F(x, y) ve G(x, y) Seçmenin Altın İpucu</h3>
+        <div class="recipe-steps">
+          <div class="step-pill"><span class="step-num">ADIM 1</span><h4>Lineer Terimi Yalnız Bırak</h4><p>1. denklemde <code>−x</code> varsa hemen <code>x = ...</code> diye çek; 2. denklemde <code>−y</code> varsa <code>y = ...</code> diye çek! Genelde en küçük türevi bu verir.</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 2</span><h4>4 Kısmi Türevi Al</h4><p><code>Fₓ, Fᵧ, Gₓ, Gᵧ</code> türevlerini ayrı ayrı yaz ve başlangıç noktası <code>(x₀, y₀)</code>’ı yerine koy.</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 3</span><h4>Mutlak Değer Toplamı &lt; 1</h4><p><code>|Fₓ| + |Fᵧ| &lt; 1</code> VE <code>|Gₓ| + |Gᵧ| &lt; 1</code> ikisi birden sağlanmalı. Biri bile ≥ 1 ise çekimi değiştir!</p></div>
+          <div class="step-pill"><span class="step-num">ADIM 4</span><h4>Eş Zamanlı Yerine Koy</h4><p><code>x₁ = F(x₀, y₀)</code> ve <code>y₁ = G(x₀, y₀)</code> hesapla. Sonraki adımda <code>(x₁, y₁)</code> ikilisini yerine yaz.</p></div>
+        </div>
+
+        <details class="example-acc">
+          <summary>Örnek 1 (1D Basit İterasyon): x³ + x − 1 = 0, x₀ = 0.5 <span class="tag tamam">Yakınsayan vs Yakınsamayan Çekim</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>❌ Yanlış çekim:</strong> <code>x = 1 − x³ = F(x)</code> → <code>F'(x) = −3x²</code>. Kök civarında (<code>x ≈ 0.7</code>) <code>|F'(0.7)| = 1.47 &gt; 1</code> → <strong>Iraksar!</strong></li>
+              <li><strong>✅ Doğru çekim:</strong> <code>x(x² + 1) = 1 ⇒ x = 1 / (x² + 1) = F(x)</code> → <code>F'(x) = −2x / (x² + 1)²</code>. <code>x₀ = 0.5</code>’te <code>|F'(0.5)| = 1 / 1.5625 = 0.64 &lt; 1</code> ✓.</li>
+              <li><strong>İlk adımlar:</strong> <code>x₁ = 1/(0.25+1) = 0.800000</code> → <code>x₂ = 1/(0.64+1) = 0.609756</code> → <code>x₃ = 0.728968</code> → <code>x₄ = 0.653000</code> → … → <strong><code>x_kök ≈ 0.682328</code></strong>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc" open>
+          <summary>Örnek 2 (Hocanın 28.11.docx Sistemi — Tam Çözüm): 0.1x²+0.1y²−x+0.8=0 &amp; 0.1xy²+0.1x−y+0.8=0 <span class="tag kritik">Çok Yüksek Sınav İhtimali</span></summary>
+          <div class="acc-body">
+            <p>Başlangıç: <code>x₀ = 0.5, y₀ = 0.5</code>.</p>
+            <div class="grid-2">
+              <div class="callout danger">
+                <strong>❌ Deneme 1 (Yanlış Çekim — Hoca derste bilerek gösteriyor):</strong><br>
+                <code>F(x,y) = √((−0.1x² + x − 0.8)/0.1)</code> → <code>|Fₓ|+|Fᵧ| = 2.496150 ≮ 1 ❌</code><br>
+                <code>G(x,y) = (−0.1xy² + y − 0.8)/0.1</code> → <code>|Gₓ|+|Gᵧ| = 0.25 + 9.5 = 9.75 ≮ 1 ❌</code>
+              </div>
+              <div class="callout success">
+                <strong>✅ Deneme 2 (Lineer terimleri −x ve −y çek):</strong><br>
+                <code>x = F(x, y) = 0.1x² + 0.1y² + 0.8</code><br>
+                <code>y = G(x, y) = 0.1xy² + 0.1x + 0.8</code><br>
+                • <code>Fₓ = 0.2x = 0.1</code>, <code>Fᵧ = 0.2y = 0.1</code> → <strong><code>|0.1| + |0.1| = 0.2 &lt; 1 ✓</code></strong><br>
+                • <code>Gₓ = 0.1y² + 0.1 = 0.125</code>, <code>Gᵧ = 0.2xy = 0.05</code> → <strong><code>|0.125| + |0.05| = 0.175 &lt; 1 ✓</code></strong>
+              </div>
+            </div>
+            <div class="work-step">
+              <div class="ws-head">Adım Adım Açık Yerine Koyma</div>
+              • <strong>Adım 1:</strong> <code>x₁ = 0.1(0.5)² + 0.1(0.5)² + 0.8 = 0.025 + 0.025 + 0.8 = 0.850000</code><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>y₁ = 0.1(0.5)(0.5)² + 0.1(0.5) + 0.8 = 0.0125 + 0.05 + 0.8 = 0.862500</code><br>
+              • <strong>Adım 2:</strong> <code>x₂ = 0.1(0.85)² + 0.1(0.8625)² + 0.8 = 0.072250 + 0.074391 + 0.8 = 0.946640</code><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>y₂ = 0.1(0.85)(0.8625)² + 0.1(0.85) + 0.8 = 0.063232 + 0.085 + 0.8 = 0.948232</code>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>n</th><th class="num">xₙ</th><th class="num">yₙ</th><th>n</th><th class="num">xₙ</th><th class="num">yₙ</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td class="num">0.500000</td><td class="num">0.500000</td><td>6</td><td class="num">0.998722</td><td class="num">0.998723</td></tr>
+                  <tr><td>1</td><td class="num">0.850000</td><td class="num">0.862500</td><td>8</td><td class="num">0.999795</td><td class="num">0.999795</td></tr>
+                  <tr><td>2</td><td class="num">0.946640</td><td class="num">0.948232</td><td>12</td><td class="num">0.999994</td><td class="num">0.999994</td></tr>
+                  <tr><td>3</td><td class="num">0.979527</td><td class="num">0.979780</td><td><strong>14</strong></td><td class="num hi">0.999998</td><td class="num hi">0.999998</td></tr>
+                  <tr><td>4</td><td class="num">0.991944</td><td class="num">0.991984</td><td><strong>15</strong></td><td class="num ok">0.999999</td><td class="num ok">0.999999</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: NEWTON-RAPHSON ==================== -->
+    <section id="tab-newton" class="tab-content">
+      <div class="card">
+        <h2>⚡ Bölüm A: Tek Denklem için Newton-Raphson <span class="src-badge">Kaynak: Hafta+7+_1_+_5_.docx</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="intuition-box">
+              <div class="intuition-title">Sıfırdan Mantık — Teğet Çizip Aşağı İniyoruz!</div>
+              <p style="margin:0">Bulunduğun noktadan <code>(x₀, f(x₀))</code> eğriye bir <strong>teğet doğrusu</strong> çiziyorsun (eğimi <code>f'(x₀)</code>). Bu teğetin x-eksenini kestiği nokta senin yeni tahminin <code>x₁</code> oluyor. Kök civarında eğri teğete çok benzediği için her adımda doğru basamak sayısı neredeyse <strong>iki katına çıkar</strong> (kuadratik yakınsama)! <code>f(x₀)·f''(x₀) &gt; 0</code> seçmemizin sebebi: teğet çizildiğinde aralığın dışına fırlamasın, doğrudan kökün olduğu tarafa düşsün!</p>
+            </div>
+            <div class="formula-box"><span class="f-label">Formül &amp; Yakınsama Şartı (Bölüm Türeviyle Çıkarım)</span>İterasyon:      xₙ₊₁ = xₙ − f(xₙ) / f'(xₙ)
+
+F(x) = x − f(x)/f'(x) ⇒ F'(x) = 1 − [f'·f' − f·f''] / (f')² = f(x)·f''(x) / (f'(x))²
+
+Şart 1 (Yakınsama):      | f(x) · f''(x) / (f'(x))² | &lt; 1
+Şart 2 (Uç Seçimi):      f(x₀) · f''(x₀) &gt; 0
+Şart 3 (Aralık):         [a, b] içinde f'(x) ve f''(x) işaret değiştirmemeli.</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+              <line x1="25" y1="150" x2="340" y2="150" stroke="#555" stroke-width="1.5"/>
+              <line x1="45" y1="15" x2="45" y2="195" stroke="#555" stroke-width="1.5"/>
+              <!-- convex curve crossing x-axis around x=110 -->
+              <path d="M 75 182 Q 155 135 305 26" fill="none" stroke="#e89b3c" stroke-width="2.6"/>
+              <!-- x0 = 285 -> y=42 -->
+              <line x1="285" y1="150" x2="285" y2="42" stroke="#74736e" stroke-dasharray="3 3"/>
+              <circle cx="285" cy="42" r="4" fill="#e89b3c"/>
+              <!-- tangent 1 from (285,42) to x1=195 on y=150 -->
+              <line x1="285" y1="42" x2="195" y2="150" stroke="#4ade80" stroke-width="1.9"/>
+              <circle cx="195" cy="150" r="4" fill="#4ade80"/>
+              <!-- x1 vertical up to curve y=104 -->
+              <line x1="195" y1="150" x2="195" y2="104" stroke="#74736e" stroke-dasharray="3 3"/>
+              <circle cx="195" cy="104" r="4" fill="#d4a373"/>
+              <!-- tangent 2 from (195,104) to x2=142 on y=150 -->
+              <line x1="195" y1="104" x2="142" y2="150" stroke="#d4a373" stroke-width="1.9"/>
+              <circle cx="142" cy="150" r="4" fill="#d4a373"/>
+              <!-- root -->
+              <circle cx="122" cy="150" r="4.5" fill="#f2f1ed"/>
+              <text x="278" y="167" fill="#e89b3c" font-size="11" font-weight="bold">x₀</text>
+              <text x="188" y="167" fill="#4ade80" font-size="11" font-weight="bold">x₁</text>
+              <text x="137" y="167" fill="#d4a373" font-size="11" font-weight="bold">x₂</text>
+              <text x="102" y="142" fill="#f2f1ed" font-size="10.5" font-weight="bold">x_kök</text>
+              <text x="242" y="88" fill="#4ade80" font-size="10">Teğet 1</text>
+            </svg>
+            <div class="diagram-caption">f(x₀)&gt;0 ve f''(x₀)&gt;0 (yukarı bükük) olduğu için teğetler her adımda tam x_kök’e iner.</div>
+          </div>
+        </div>
+
+        <details class="example-acc" open>
+          <summary>Örnek 1 (Hafta+7): eˣ − 3x = 0, [0, 1] <span class="tag tamam">5 adımda x_kök ≈ 0.619060</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">1) Türevler &amp; Başlangıç Ucu Testi</div>
+              <code>f(x) = eˣ − 3x</code>, &nbsp; <code>f'(x) = eˣ − 3</code>, &nbsp; <code>f''(x) = eˣ</code>.<br>
+              • <code>x = 0</code>: <code>f(0)=1</code>, <code>f'(0)=−2</code>, <code>f''(0)=1</code> → <code>|(1)(1)/(−2)²| = 0.25 &lt; 1 ✓</code> ve <code>f(0)f''(0) = +1 &gt; 0 ✓</code> ⇒ <strong><code>x₀ = 0</code> seçilir!</strong><br>
+              • <code>x = 1</code>: <code>f(1)=−0.281718</code>, <code>f'(1)=−0.281718</code>, <code>f''(1)=2.718281</code> → <code>|F'(1)| = 9.648943 ≮ 1 ❌</code>.
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>n</th><th class="num">xₙ</th><th class="num">f(xₙ)</th><th class="num">f'(xₙ)</th><th class="num">xₙ₊₁ = xₙ − f/f'</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td class="num">0.000000</td><td class="num">1.000000</td><td class="num">−2.000000</td><td class="num">0.500000</td></tr>
+                  <tr><td>1</td><td class="num">0.500000</td><td class="num">0.148721</td><td class="num">−1.351278</td><td class="num">0.610059</td></tr>
+                  <tr><td>2</td><td class="num">0.610059</td><td class="num">0.010362</td><td class="num">−1.159460</td><td class="num">0.618995</td></tr>
+                  <tr><td>3</td><td class="num">0.618995</td><td class="num">0.000075</td><td class="num">−1.142939</td><td class="num">0.619060</td></tr>
+                  <tr><td><strong>4</strong></td><td class="num">0.619060</td><td class="num">0.000001</td><td class="num">−1.142818</td><td class="num hi">0.619060 (DUR)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Örnek 2 &amp; 3 (Hafta+7): x² − 7 = 0 [2, 3] ve x³ + 7x² − 5x − 20 = 0 (x₀=8) <span class="tag tamam">2.645751 &amp; 1.816201</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>x² − 7 = 0, [2, 3]:</strong> <code>f'(x)=2x, f''(x)=2</code>. <code>x=2</code>’de <code>|F'|=0.375&lt;1</code> ama <code>f(2)f''(2)=−6&lt;0 ❌</code>. <code>x=3</code>’te <code>|F'|=0.111&lt;1</code> ve <code>f(3)f''(3)=+4&gt;0 ✓</code> → <strong><code>x₀=3</code></strong> → <code>x₁=2.666666</code> → <code>x₂=2.645833</code> → <strong><code>x₃=2.645751</code></strong>.</li>
+              <li><strong>x³ + 7x² − 5x − 20 = 0, x₀ = 8:</strong> <code>f(8)=900, f'(8)=299, f''(8)=62</code> → <code>|F'(8)|=0.624&lt;1</code>, <code>f(8)f''(8)&gt;0 ✓</code> → <code>x₁=4.989966</code> → <code>x₂=3.172829</code> → <code>x₃=2.217011</code> → <code>x₄=1.868394</code> → <code>x₅=1.817282</code> → <strong><code>x₆=1.816201</code></strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Bölüm B: 2 Bilinmeyenli Sistemler için Newton-Raphson <span class="src-badge">Kaynak: Yeni PDF (6 Sayfa)</span></h2>
+        <div class="intuition-box">
+          <div class="intuition-title">Sıfırdan Mantık — 1D’deki Teğet Doğrusu, 2D’de Teğet Düzlemi Olur!</div>
+          <p style="margin:0">İki denklem <code>f(x, y) = 0</code> ve <code>g(x, y) = 0</code> için <code>(xᵢ, yᵢ)</code> noktasında 1. mertebe Taylor açılımı yaparak iki doğrusal denklem kuruyoruz. Bu 2×2 lineer sistemi <strong>Cramer Kuralı</strong> ile çözdüğümüzde paydada meşhur <strong>Jacobian Determinantı</strong> <code>J = fₓgᵧ − fᵧgₓ</code> çıkar!</p>
+        </div>
+
+        <div class="formula-box"><span class="f-label">2D Newton-Raphson Ezberlemesi Kolay Formül (Yeni PDF Sayfa 5)</span>Jacobian Matrisi ve Determinantı:
+      ┌ fₓ  fᵧ ┐
+  J = │        │ = fₓ · gᵧ − fᵧ · gₓ    (≠ 0 olmalı)
+      └ gₓ  gᵧ ┘
+
+İterasyon Formülleri:
+  xᵢ₊₁ = xᵢ  −  ( f · gᵧ − g · fᵧ ) / J
+  yᵢ₊₁ = yᵢ  +  ( f · gₓ − g · fₓ ) / J     ← DİKKAT: Başında (+) var!
+     (veya ikisini de eksi istersen: yᵢ₊₁ = yᵢ − ( g · fₓ − f · gₓ ) / J)</div>
+
+        <details class="example-acc" open>
+          <summary>🔥 Hocanın Yeni PDF Örneği (Sayfa 5–6): x² + xy − 10 = 0 &amp; y + 3xy² − 57 = 0 (x₀=1.5, y₀=3.5) <span class="tag kritik">Kesin Çalış! (4 adımda (2, 3))</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Kısmi Türevler &amp; Adım 0’ın Birebir Açık Hesabı</div>
+              • <code>f(x, y) = x² + xy − 10</code> &nbsp;⇒&nbsp; <code>∂f/∂x = 2x + y</code>, &nbsp; <code>∂f/∂y = x</code><br>
+              • <code>g(x, y) = y + 3xy² − 57</code> &nbsp;⇒&nbsp; <code>∂g/∂x = 3y²</code>, &nbsp; <code>∂g/∂y = 1 + 6xy</code><br>
+              • <strong>(1.5, 3.5) noktasında değerler:</strong><br>
+              &nbsp;&nbsp;<code>f(1.5, 3.5) = 2.25 + 5.25 − 10 = −2.5</code> &nbsp;|&nbsp; <code>g(1.5, 3.5) = 3.5 + 3(1.5)(12.25) − 57 = +1.625</code><br>
+              &nbsp;&nbsp;<code>fₓ = 2(1.5)+3.5 = 6.5</code>, &nbsp; <code>fᵧ = 1.5</code>, &nbsp; <code>gₓ = 3(3.5)² = 36.75</code>, &nbsp; <code>gᵧ = 1 + 6(1.5)(3.5) = 32.5</code><br>
+              • <strong>Jacobian:</strong> <code>J = (6.5)(32.5) − (1.5)(36.75) = 211.25 − 55.125 = 156.125</code><br>
+              • <strong>x₁:</strong> <code>1.5 − [(−2.5)(32.5) − (1.625)(1.5)] / 156.125 = 1.5 − (−83.6875 / 156.125) = </code> <strong class="hi">2.036028</strong><br>
+              • <strong>y₁:</strong> <code>3.5 + [(−2.5)(36.75) − (1.625)(6.5)] / 156.125 = 3.5 + (−102.4375 / 156.125) = </code> <strong class="hi">2.843875</strong>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>i</th><th class="num">xᵢ</th><th class="num">yᵢ</th><th class="num">f</th><th class="num">g</th><th class="num">xᵢ₊₁</th><th class="num">yᵢ₊₁</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td class="num">1.500000</td><td class="num">3.500000</td><td class="num">−2.500000</td><td class="num">+1.625000</td><td class="num">2.036028</td><td class="num">2.843875</td></tr>
+                  <tr><td>1</td><td class="num">2.036028</td><td class="num">2.843875</td><td class="num">−0.064380</td><td class="num">−4.756232</td><td class="num">1.998700</td><td class="num">3.002288</td></tr>
+                  <tr><td>2</td><td class="num">1.998700</td><td class="num">3.002288</td><td class="num">−0.004525</td><td class="num">+0.049533</td><td class="num hi">1.999999</td><td class="num hi">2.999999</td></tr>
+                  <tr><td><strong>3</strong></td><td class="num">1.999999</td><td class="num">2.999999</td><td class="num">−0.000008</td><td class="num">−0.000063</td><td class="num ok">1.999999</td><td class="num ok">3.000000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Ek Uygulama: 28.11.docx Sistemini 2D Newton-Raphson ile Çözüm (15 adım yerine 3 adım!) <span class="tag tamam">(1, 1)</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Adım 0’ın Tüm Açık Hesabı (Tek Tek Yerine Koyma)</div>
+              • <strong>Kısmi türevler:</strong> <code>fₓ = 0.2x − 1</code>, <code>fᵧ = 0.2y</code>, <code>gₓ = 0.1y² + 0.1</code>, <code>gᵧ = 0.2xy − 1</code>.<br>
+              • <strong>(0.5, 0.5) değerleri:</strong><br>
+              &nbsp;&nbsp;<code>f = 0.1(0.25) + 0.1(0.25) − 0.5 + 0.8 = +0.350000</code><br>
+              &nbsp;&nbsp;<code>g = 0.1(0.5)(0.25) + 0.1(0.5) − 0.5 + 0.8 = +0.362500</code><br>
+              &nbsp;&nbsp;<code>fₓ = −0.9</code>, &nbsp; <code>fᵧ = 0.1</code>, &nbsp; <code>gₓ = 0.125</code>, &nbsp; <code>gᵧ = −0.95</code><br>
+              • <strong>Jacobian:</strong> <code>J = (−0.9)(−0.95) − (0.1)(0.125) = 0.855 − 0.0125 = 0.842500</code><br>
+              • <strong>x₁:</strong> <code>0.5 − [(0.35)(−0.95) − (0.3625)(0.1)] / 0.8425 = 0.5 − (−0.36875 / 0.8425) = 0.5 + 0.437685 = 0.937685</code><br>
+              • <strong>y₁:</strong> <code>0.5 + [(0.35)(0.125) − (0.3625)(−0.9)] / 0.8425 = 0.5 + (0.370000 / 0.8425) = 0.5 + 0.439169 = 0.939169</code>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>i</th><th class="num">xᵢ</th><th class="num">yᵢ</th><th class="num">f</th><th class="num">g</th><th class="num">J</th><th class="num">xᵢ₊₁</th><th class="num">yᵢ₊₁</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td class="num">0.500000</td><td class="num">0.500000</td><td class="num">0.350000</td><td class="num">0.362500</td><td class="num">0.842500</td><td class="num">0.937685</td><td class="num">0.939169</td></tr>
+                  <tr><td>1</td><td class="num">0.937685</td><td class="num">0.939169</td><td class="num">0.038444</td><td class="num">0.037307</td><td class="num">0.634014</td><td class="num">0.998694</td><td class="num">0.998388</td></tr>
+                  <tr><td>2</td><td class="num">0.998694</td><td class="num">0.998388</td><td class="num">0.000723</td><td class="num">0.001029</td><td class="num">0.600804</td><td class="num hi">0.999999</td><td class="num hi">0.999999</td></tr>
+                  <tr><td><strong>3</strong></td><td class="num">0.999999</td><td class="num">0.999999</td><td class="num">0.000000</td><td class="num">0.000001</td><td class="num">0.600001</td><td class="num ok">1.000000</td><td class="num ok">1.000000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: LAGRANGE ==================== -->
+    <section id="tab-lagrange" class="tab-content">
+      <div class="card">
+        <h2>📈 Lagrange İnterpolasyonu <span class="src-badge">Kaynak: Yeni Lagrange PDF (4 Sayfa)</span></h2>
+
+        <div class="visual-split">
+          <div>
+            <div class="intuition-box">
+              <div class="intuition-title">Sıfırdan Mantık — İnter = Ara, Polasyon = Tahmin ("Aç/Kapa Anahtarı")</div>
+              <p style="margin:0">Elinde sadece ölçüm noktaları <code>(x₀, y₀), …, (xₙ, yₙ)</code> var ve aradaki bir <code>x</code> değerini tahmin etmek istiyorsun. Lagrange, her nokta için bir <strong>katsayı polinomu <code>Lᵢ(x)</code></strong> kurar: kendi noktası <code>xᵢ</code>’de <strong>1</strong>, diğer tüm noktalarda (<code>j ≠ i</code>) <strong>0</strong> verir! Böylece <code>P(x) = L₀(x)y₀ + L₁(x)y₁ + … + Lₙ(x)yₙ</code> her veri noktasından tam geçer.</p>
+            </div>
+            <div class="formula-box"><span class="f-label">Hocanın PDF’teki C Sabiti ile İspatı (Sayfa 1)</span>Şartlar:  Lᵢ(xᵢ) = 1   ve   Lᵢ(xⱼ) = 0  (i ≠ j)
+
+Lᵢ(x) = C · (x − x₀)…(x − xᵢ₋₁)(x − xᵢ₊₁)…(x − xₙ)
+x = xᵢ yazılırsa:  1 = C · (xᵢ − x₀)…(xᵢ − xᵢ₋₁)(xᵢ − xᵢ₊₁)…(xᵢ − xₙ)
+C = 1 / [ (xᵢ − x₀)…(xᵢ − xᵢ₋₁)(xᵢ − xᵢ₊₁)…(xᵢ − xₙ) ]
+
+Sonuç Formülü:
+  Lᵢ(x) = [ (x − x₀)…(x − xᵢ₋₁)(x − xᵢ₊₁)…(x − xₙ) ]
+          ────────────────────────────────────────────
+          [ (xᵢ − x₀)…(xᵢ − xᵢ₋₁)(xᵢ − xᵢ₊₁)…(xᵢ − xₙ) ]
+
+• 2 Nokta (Doğrusal):  P(x) = [(x−x₁)/(x₀−x₁)]y₀ + [(x−x₀)/(x₁−x₀)]y₁
+• 3 Nokta (Quadratik): P(x) = L₀(x)y₀ + L₁(x)y₁ + L₂(x)y₂
+• Altın Sağlama:       L₀(x) + L₁(x) + … + Lₙ(x) = 1</div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+              <line x1="25" y1="175" x2="340" y2="175" stroke="#555" stroke-width="1.5"/>
+              <line x1="45" y1="18" x2="45" y2="190" stroke="#555" stroke-width="1.5"/>
+              <path d="M 55 182 Q 160 92 325 44" fill="none" stroke="#e89b3c" stroke-width="2.6"/>
+              <circle cx="75" cy="166" r="5" fill="#4ade80"/>
+              <text x="64" y="190" fill="#4ade80" font-size="10.5">(x₀, y₀)</text>
+              <circle cx="155" cy="111" r="5" fill="#4ade80"/>
+              <text x="140" y="99" fill="#4ade80" font-size="10.5">(x₁, y₁)</text>
+              <circle cx="305" cy="50" r="5" fill="#4ade80"/>
+              <text x="275" y="40" fill="#4ade80" font-size="10.5">(x₂, y₂)</text>
+              <line x1="230" y1="175" x2="230" y2="75" stroke="#d4a373" stroke-dasharray="4 3" stroke-width="1.6"/>
+              <line x1="45" y1="75" x2="230" y2="75" stroke="#d4a373" stroke-dasharray="4 3" stroke-width="1.6"/>
+              <circle cx="230" cy="75" r="5.5" fill="#f2f1ed" stroke="#e89b3c" stroke-width="2"/>
+              <text x="216" y="190" fill="#d4a373" font-size="10.5" font-weight="bold">x* (ara)</text>
+              <text x="52" y="70" fill="#d4a373" font-size="10.5" font-weight="bold">P₂(x*)</text>
+            </svg>
+            <div class="diagram-caption">P(x) yeşil veri noktalarından tam geçer; aradaki x* için y(x*) tahmin edilir.</div>
+          </div>
+        </div>
+
+        <h3>🎯 Sınavda Çıkan 2 Farklı Soru Tipi (Hocanın PDF’inde İkisini de Birlikte Yapıyor!)</h3>
+        <div class="grid-2">
+          <div class="callout success">
+            <strong>Hızlı Yol (Sadece y(3) istenirse):</strong><br>
+            Soru sadece sayısal değeri soruyorsa <code>x = 3</code>’ü doğrudan <code>L₀(3), L₁(3), L₂(3), L₃(3)</code> içine koyup çarp-topla — parantez açmadan 30 saniyede <code>19</code> bulunur!
+          </div>
+          <div class="callout">
+            <strong>Polinom Yolu (P(x) denklemi de istenirse — Hocanın PDF’i):</strong><br>
+            Paydaları eşitleyip parantezleri aç, <code>x³, x², x, 1</code> terimlerini topla. Bulduğun <code>P(x)</code>’te tablodaki 1–2 noktayı koyup tutuyorsa işlem %100 doğrudur!
+          </div>
+        </div>
+
+        <details class="example-acc" open>
+          <summary>🔥 Hocanın PDF Örnek 1 (Sayfa 2–3 · 4 Nokta): (1,1), (2,6), (4,46), (5,93) → P(x) ve y(3) <span class="tag kritik">P(x) = x³−2x²+4x−2 · P(3)=19</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Adım Adım Çözüm (4 Terim + Payda 12’de Birleştirme)</div>
+              • <strong>L₀(x)·y₀:</strong> <code>[(x−2)(x−4)(x−5) / ((1−2)(1−4)(1−5))] · 1 = (−1/12)·(x−2)(x−4)(x−5)</code><br>
+              • <strong>L₁(x)·y₁:</strong> <code>[(x−1)(x−4)(x−5) / ((2−1)(2−4)(2−5))] · 6 = (6/6)·(x−1)(x−4)(x−5) = 1·(x−1)(x−4)(x−5)</code><br>
+              • <strong>L₂(x)·y₂:</strong> <code>[(x−1)(x−2)(x−5) / ((4−1)(4−2)(4−5))] · 46 = (46/−6)·(x−1)(x−2)(x−5) = (−23/3)·(x−1)(x−2)(x−5)</code><br>
+              • <strong>L₃(x)·y₃:</strong> <code>[(x−1)(x−2)(x−4) / ((5−1)(5−2)(5−4))] · 93 = (93/12)·(x−1)(x−2)(x−4) = (31/4)·(x−1)(x−2)(x−4)</code><br><br>
+              • <strong>Payda 12’de açılıp toplandığında:</strong><br>
+              &nbsp;&nbsp;<code>P(x) = (12x³ − 24x² + 48x − 24) / 12 = </code> <strong class="hi">x³ − 2x² + 4x − 2</strong><br>
+              • <strong>Tahmin:</strong> <code>P(3) = 27 − 18 + 12 − 2 = </code> <strong class="ok">19</strong>!<br>
+              • <strong>Hızlı kontrol (direkt x=3 koyarak):</strong> <code>L₀(3)=−2/12</code>, <code>L₁(3)=4/6</code>, <code>L₂(3)=4/6</code>, <code>L₃(3)=−2/12</code> → <code>ΣL=1 ✓</code> ve <code>(−2/12)(1)+(4/6)(6)+(4/6)(46)+(−2/12)(93) = 19 ✓</code>!
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc" open>
+          <summary>🔥 Hocanın PDF Örnek 2 (Sayfa 3 · 3 Nokta): (−1,−3), (1,0), (2,4) → P(x) ve y(1.5) <span class="tag kritik">P(1.5) = 1.791667</span></summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Adım Adım Çözüm (y₁ = 0 olduğu için ortadaki terim direkt sıfırlanır!)</div>
+              • <strong>L₀(x)·y₀:</strong> <code>[(x−1)(x−2) / ((−1−1)(−1−2))] · (−3) = [(x²−3x+2) / 6] · (−3) = (−x² + 3x − 2) / 2</code><br>
+              • <strong>L₁(x)·y₁:</strong> <code>[(x+1)(x−2) / ((1+1)(1−2))] · 0 = 0</code> (y₁=0 kolaylığı!)<br>
+              • <strong>L₂(x)·y₂:</strong> <code>[(x+1)(x−1) / ((2+1)(2−1))] · 4 = 4·(x² − 1) / 3</code><br>
+              • <strong>Payda 6’da birleştir:</strong> <code>[3(−x²+3x−2) + 8(x²−1)] / 6 = (5x² + 9x − 14) / 6</code><br>
+              • <strong>Polinom:</strong> <strong class="hi">P(x) = (5/6)x² + (3/2)x − 7/3</strong><br>
+              • <strong>Tahmin:</strong> <code>P(1.5) = (5/6)(2.25) + (3/2)(1.5) − 7/3 = 1.875 + 2.25 − 2.333333 = </code> <strong class="ok">1.791667</strong>.
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Ek Örnek (ln tablosu): ln(1)=0, ln(2)=0.693147, ln(4)=1.386294 → P₂(3) = 1.155245</summary>
+          <div class="acc-body">
+            <div class="work-step">
+              <div class="ws-head">Adım Adım Hesaplama (x = 3)</div>
+              • <code>L₀(3) = −1/3</code>, <code>L₁(3) = +1</code>, <code>L₂(3) = +1/3</code> → <code>ΣL = 1 ✓</code><br>
+              • <code>P₂(3) = 0·(−1/3) + 0.693147·(1) + 1.386294·(1/3) = </code> <strong class="hi">1.155245</strong> (Gerçek <code>ln 3 = 1.098612</code>, mutlak hata <code>0.056633</code>).
+            </div>
+          </div>
+        </details>
+
+        <details class="example-acc" open>
+          <summary>💻 Hocanın Birebir C Kodu (Yeni Lagrange PDF · Sayfa 4 · malloc ile)</summary>
+          <div class="acc-body">
+            <pre class="code-block">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n, i, j;
+    float *x, *y, xh, c, p;
+    printf("kac tane olcum noktasi var?\n");
+    scanf("%d", &amp;n);
+    x = (float *)malloc(n * sizeof(float));
+    y = (float *)malloc(n * sizeof(float));
+
+    for (i = 0; i &lt; n; i++) {
+        printf("%d. olcum icin x ve y degerlerini giriniz:\n", i);
+        scanf("%f %f", &amp;x[i], &amp;y[i]);
+    }
+    printf("tahmin edilecek polinom icin x degerini giriniz:");
+    scanf("%f", &amp;xh);
+
+    p = 0;
+    for (i = 0; i &lt; n; i++) {
+        c = 1;
+        for (j = 0; j &lt; n; j++)
+            if (i != j) c *= (xh - x[j]) / (x[i] - x[j]);
+        p += c * y[i];
+    }
+    printf("Deger=%f", p);
+    return 0;
+}</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: PRACTICE EXAM ==================== -->
+    <section id="tab-practice" class="tab-content">
+      <div class="card">
+        <h2>✍️ Sınav Provası — Önce Kağıda Çöz, Sonra Çözümü Aç! <span class="tag yuksek">5 Temel Soru</span></h2>
+        <p>Her konudan birebir sınav zorluğunda 1 soru seçildi. Eline kağıt-kalem ve hesap makinesi alıp önce kendin çöz, ardından çözüm kutusunu açıp her satırını karşılaştır.</p>
+
+        <details class="example-acc">
+          <summary>Soru 1 (Bisection): f(x) = x³ − x − 1 = 0 denkleminin [1, 2] aralığındaki ilk 4 adımını (x₀..x₃) bulun ve ε = 10⁻⁴ için kaç adım gerektiğini hesaplayın.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Bolzano:</strong> <code>f(1) = −1 (−)</code>, <code>f(2) = +5 (+)</code> → <code>f(1)·f(2) &lt; 0</code> ✓.</li>
+              <li><code>x₀ = 1.5</code> → <code>f(1.5) = 3.375 − 1.5 − 1 = +0.875 (+)</code> → <code>[1(−), 1.5(+)]</code></li>
+              <li><code>x₁ = 1.25</code> → <code>f(1.25) = −0.296875 (−)</code> → <code>[1.25(−), 1.5(+)]</code></li>
+              <li><code>x₂ = 1.375</code> → <code>f(1.375) = +0.224609 (+)</code> → <code>[1.25(−), 1.375(+)]</code></li>
+              <li><code>x₃ = 1.3125</code> → <code>f(1.3125) = −0.051514 (−)</code> → <code>[1.3125(−), 1.375(+)]</code></li>
+              <li><strong>Min. adım sayısı:</strong> <code>n ≥ log₂((2 − 1) / 10⁻⁴) = log₂(10000) ≈ 13.29 → </code> <strong>14 adım</strong>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 2 (Regula-Falsi): Aynı denklem f(x) = x³ − x − 1 = 0, [1, 2] aralığında ilk 2 Regula-Falsi adımını (x₀, x₁) bulun.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><code>a=1, f(1)=−1</code> ve <code>b=2, f(2)=5</code>.</li>
+              <li><code>x₀ = [1(5) − 2(−1)] / (5 − (−1)) = 7 / 6 = 1.166667</code> → <code>f(1.166667) = −0.578704 (−)</code> → Yeni aralık <code>[1.166667, 2]</code>.</li>
+              <li><code>x₁ = [1.166667(5) − 2(−0.578704)] / (5 + 0.578704) = 6.990743 / 5.578704 = 1.253112</code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 3 (Newton-Raphson 1D): f(x) = x³ − x − 1 = 0, [1, 2] aralığında hangi uç noktadan başlanacağını kanıtlayın ve x₁, x₂ değerlerini bulun.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><code>f'(x) = 3x² − 1</code>, <code>f''(x) = 6x</code>.</li>
+              <li><code>x=1</code>: <code>f(1)=−1, f''(1)=6</code> → <code>f(1)f''(1) = −6 &lt; 0 ❌</code> (seçilmez).</li>
+              <li><code>x=2</code>: <code>f(2)=5, f'(2)=11, f''(2)=12</code> → <code>|5·12 / 121| = 0.495868 &lt; 1 ✓</code> ve <code>f(2)f''(2) = +60 &gt; 0 ✓</code> ⇒ <strong><code>x₀ = 2</code></strong>!</li>
+              <li><code>x₁ = 2 − 5/11 = 1.545455</code></li>
+              <li><code>x₂ = 1.545455 − f(1.545455)/f'(1.545455) = 1.545455 − 1.145755 / 6.165289 = 1.359615</code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 4 (2D Newton-Raphson): x² + y² − 4 = 0 ve x·y − 1 = 0 sisteminde (x₀, y₀) = (2, 0.5) alarak ilk 2 iterasyonu yapın.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><code>fₓ = 2x, fᵧ = 2y, gₓ = y, gᵧ = x</code>.</li>
+              <li><strong>Adım 0 (2, 0.5):</strong> <code>f = 0.25</code>, <code>g = 0</code>, <code>fₓ=4, fᵧ=1, gₓ=0.5, gᵧ=2</code> → <code>J = 4(2) − 1(0.5) = 7.5</code>.</li>
+              <li><code>x₁ = 2 − [0.25(2) − 0(1)] / 7.5 = 2 − 0.5/7.5 = </code> <strong><code>1.933333</code></strong></li>
+              <li><code>y₁ = 0.5 + [0.25(0.5) − 0(4)] / 7.5 = 0.5 + 0.125/7.5 = </code> <strong><code>0.516667</code></strong></li>
+              <li><strong>Adım 1:</strong> <code>f = 0.004722, g = −0.001111, J = 6.941667</code> → <strong><code>x₂ = 1.931853, y₂ = 0.517637</code></strong> (3. adımda 6 basamak tam tutar!).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="example-acc">
+          <summary>Soru 5 (Lagrange): (−1, 3), (1, 1), (2, 3) noktalarından geçen P₂(x) polinomunu bulun ve P₂(0) değerini hesaplayın.</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Önce Tip A (direkt x=0):</strong> <code>L₀(0) = (−1)(−2)/[(−2)(−3)] = +1/3</code>, <code>L₁(0) = (1)(−2)/[(2)(−1)] = +1</code>, <code>L₂(0) = (1)(−1)/[(3)(1)] = −1/3</code>. Sağlama: <code>1/3 + 1 − 1/3 = 1 ✓</code>.</li>
+              <li><code>P₂(0) = 3(1/3) + 1(1) + 3(−1/3) = 1 + 1 − 1 = </code> <strong><code>1</code></strong>.</li>
+              <li><strong>Tip B (açık polinom):</strong> <code>P₂(x) = 3·(x−1)(x−2)/6 + 1·(x+1)(x−2)/(−2) + 3·(x+1)(x−1)/3 = </code> <strong class="hi">x² − x + 1</strong>. (Kontrol: <code>P(−1)=3, P(1)=1, P(2)=3, P(0)=1 ✓</code>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: LAB & QUIZ ==================== -->
+    <section id="tab-lab" class="tab-content">
+      <div class="card">
+        <h2>🧮 7 Yöntemli Canlı Hesaplayıcı (1D &amp; 2D Sistemler Dahil!)</h2>
+        <p>Elinde çözdüğün her adımı 6 ondalık basamakla anında doğrula. Fonksiyonlarda JS sözdizimi kullanılır (<code>Math.exp(x)</code>, <code>Math.log(x)</code>, <code>Math.cos(x)</code>, <code>Math.tan(x)</code>, <code>x*x</code>).</p>
+
+        <div class="solver-grid">
+          <div class="field">
+            <label for="calcMethod">Yöntem Seç</label>
+            <select id="calcMethod">
+              <option value="bisection">1. Bisection (Yarılama · 1D)</option>
+              <option value="regulafalsi">2. Regula-Falsi (1D)</option>
+              <option value="fixed1d">3. Basit İterasyon (1D)</option>
+              <option value="fixed2d">4. Basit İterasyon (2D Sistem)</option>
+              <option value="newton">5. Newton-Raphson (1D)</option>
+              <option value="newton2d">6. Newton-Raphson (2D Sistem)</option>
+              <option value="lagrange">7. Lagrange İnterpolasyonu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcPreset">Hazır Örnek (Sakai &amp; Pratik)</label>
+            <select id="calcPreset">
+              <option value="s1">Bisection (s1): x·ln(x) − 1 = 0 [1.5, 2]</option>
+              <option value="s2">Bisection (s2): x − tan(x) = 0 [4, 4.5]</option>
+              <option value="rf1">Regula-Falsi: 1 − x − e⁻²ˣ [0.5, 1]</option>
+              <option value="rf2">Regula-Falsi: eˣ − 2cos(x) [0, π/2]</option>
+              <option value="fp1">Basit İterasyon 1D: x = 1/(x²+1)</option>
+              <option value="fp2">Basit İterasyon 2D (28.11.docx Sistemi!)</option>
+              <option value="nr1">Newton 1D (Hafta+7): eˣ − 3x = 0 (x₀=0)</option>
+              <option value="nr2">Newton 1D (Hafta+7): x² − 7 = 0 (x₀=3)</option>
+              <option value="nr2d_pdf">🔥 Newton 2D (Yeni PDF): x²+xy−10=0, y+3xy²−57=0</option>
+              <option value="nr2d_a">Newton 2D: 28.11.docx Sistemi (3 adım!)</option>
+              <option value="nr2d_b">Newton 2D: x²+y²−4=0, xy−1=0</option>
+              <option value="lag_pdf1">🔥 Lagrange (Yeni PDF 1): (1,1),(2,6),(4,46),(5,93) → x=3</option>
+              <option value="lag_pdf2">🔥 Lagrange (Yeni PDF 2): (−1,−3),(1,0),(2,4) → x=1.5</option>
+              <option value="lag1">Lagrange: ln(1), ln(2), ln(4) → x=3</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1D Inputs -->
+        <div id="box1D">
+          <div class="solver-grid">
+            <div class="field" style="grid-column: span 2">
+              <label for="exprF" id="lblF">f(x) İfadesi</label>
+              <input type="text" id="exprF" value="x*Math.log(x) - 1" />
+            </div>
+            <div class="field" id="dfWrap" style="display:none">
+              <label for="exprDF">f'(x) İfadesi</label>
+              <input type="text" id="exprDF" value="Math.exp(x) - 3" />
+            </div>
+            <div class="field">
+              <label for="valA" id="lblA">a (Alt Sınır)</label>
+              <input type="number" step="any" id="valA" value="1.5" />
+            </div>
+            <div class="field" id="bWrap">
+              <label for="valB">b (Üst Sınır)</label>
+              <input type="number" step="any" id="valB" value="2" />
+            </div>
+            <div class="field">
+              <label for="valEps">Hata (ε)</label>
+              <input type="number" step="any" id="valEps" value="0.000001" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D System Inputs -->
+        <div id="box2D" style="display:none">
+          <div class="solver-grid">
+            <div class="field" style="grid-column: span 2">
+              <label for="expr2F" id="lbl2F">F(x, y) veya f(x, y)</label>
+              <input type="text" id="expr2F" value="0.1*x*x + 0.1*y*y + 0.8" />
+            </div>
+            <div class="field" style="grid-column: span 2">
+              <label for="expr2G" id="lbl2G">G(x, y) veya g(x, y)</label>
+              <input type="text" id="expr2G" value="0.1*x*y*y + 0.1*x + 0.8" />
+            </div>
+            <div class="field">
+              <label for="valX0">x₀</label>
+              <input type="number" step="any" id="valX0" value="0.5" />
+            </div>
+            <div class="field">
+              <label for="valY0">y₀</label>
+              <input type="number" step="any" id="valY0" value="0.5" />
+            </div>
+            <div class="field">
+              <label for="valEps2">Hata (ε)</label>
+              <input type="number" step="any" id="valEps2" value="0.000001" />
+            </div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-dim)">Kısmi türevler (<code>Fₓ, Fᵧ, Gₓ, Gᵧ</code> ve Jacobian <code>J</code>) merkezi sonlu farklarla otomatik hesaplanıp yakınsama testi de gösterilir.</p>
+        </div>
+
+        <!-- Lagrange Inputs -->
+        <div id="boxLag" style="display:none">
+          <div class="solver-grid">
+            <div class="field" style="grid-column: span 2">
+              <label for="lagPts">Noktalar (her satıra: x, y)</label>
+              <textarea id="lagPts" rows="4">1, 0
+2, 0.693147
+4, 1.386294</textarea>
+            </div>
+            <div class="field">
+              <label for="lagX">İstenen x değeri</label>
+              <input type="number" step="any" id="lagX" value="3" />
+            </div>
+          </div>
+        </div>
+
+        <button class="primary" id="runCalcBtn">▶ Hesapla &amp; Adım Adım Tabloyu Göster</button>
+        <div id="calcOutput" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧠 Sınav Öncesi 10 Kritik Soru-Cevap Kartı</h2>
+        <div style="margin-bottom:12px;display:flex;gap:8px">
+          <button id="revealAllQuiz" class="sm">Tüm Cevapları Aç</button>
+          <button id="hideAllQuiz" class="sm">Tümünü Gizle</button>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORE_KEY = 'bil2013_notes_state_v1';
+    let state = { theme: 'dark', checked: {} };
+
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        state = { theme: s.theme || 'dark', checked: s.checked || {} };
+      } catch (_) {}
+    }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema';
+    }
+
+    const QUIZ = [
+      { tag: 'Bisection', q: 'Bisection yönteminde [a, b] aralığında kök garantisi nedir ve n adımda hata üst sınırı kaçtır?', a: 'f(x) sürekli ve f(a)·f(b) < 0 ise en az bir kök vardır. n iterasyonda hata ≤ (b−a)/2ⁿ olur; dolayısıyla gereken minimum adım n ≥ log₂((b−a)/ε).' },
+      { tag: 'Regula-Falsi', q: 'Regula-Falsi formülü nereden çıkarılır ve dezavantajı nedir?', a: 'A(a, f(a)) ve B(b, f(b)) noktalarından geçen kiriş doğrusunun x-eksenini kestiği noktadan: x = (a·f(b) − b·f(a)) / (f(b) − f(a)). Eğri tek yöne bükükse bir uç sabit kalabilir.' },
+      { tag: 'Basit İterasyon 1D', q: 'x = F(x) iterasyonunun yakınsama şartı neden |F\'(x)| < 1’dir?', a: 'Her adımda yeni hata ≈ |F\'(x)| · (eski hata) olur. |F\'(x)| < 1 ise hata her adımda küçülerek 0’a gider; ≥ 1 ise hata büyür ve iterasyon ıraksar.' },
+      { tag: 'Basit İterasyon 2D', q: '2 bilinmeyenli sistemde x=F(x,y), y=G(x,y) yakınsama şartları nelerdir?', a: 'Başlangıç noktası civarında İKİSİ DE sağlanmalıdır: |Fₓ| + |Fᵧ| < 1 VE |Gₓ| + |Gᵧ| < 1.' },
+      { tag: 'Newton-Raphson 1D', q: 'Newton-Raphson’da [a, b] aralığının hangi ucundan başlanır?', a: '|f(x)·f\'\'(x) / (f\'(x))²| < 1 ve f(x₀)·f\'\'(x₀) > 0 şartını sağlayan uç noktadan başlanır; ayrıca f\' ve f\'\' aralıkta işaret değiştirmemelidir.' },
+      { tag: 'Newton-Raphson 1D', q: 'Newton-Raphson’da yakınsama şartı |f·f\'\'/(f\')²| < 1 nereden gelir?', a: 'Newton-Raphson bir basit iterasyondur: F(x) = x − f(x)/f\'(x). Bölüm kuralıyla türevi alındığında F\'(x) = f(x)·f\'\'(x) / (f\'(x))² çıkar ve |F\'(x)| < 1 yazılır.' },
+      { tag: 'Newton-Raphson 2D', q: '2D Newton-Raphson’da Jacobian determinantı J ve (xᵢ₊₁, yᵢ₊₁) formülleri nedir?', a: 'J = fₓ·gᵧ − fᵧ·gₓ (≠ 0). xᵢ₊₁ = xᵢ − (f·gᵧ − g·fᵧ)/J ve yᵢ₊₁ = yᵢ + (f·gₓ − g·fₓ)/J.' },
+      { tag: 'Lagrange', q: 'Lagrange interpolasyonunda n+1 nokta için polinom derecesi en fazla kaçtır ve noktalar eşit aralıklı olmalı mı?', a: 'En fazla n. derecedendir. Eşit aralıklı olması GEREKMEZ; yalnızca xᵢ değerleri birbirinden farklı olmalıdır.' },
+      { tag: 'Lagrange', q: 'Lagrange taban polinomları Lᵢ(x) için sınavda işlem sağlaması nasıl yapılır?', a: '1) Lᵢ(xᵢ) = 1 ve k≠i için Lᵢ(xₖ) = 0.  2) Herhangi bir x değerinde tüm taban polinomlarının toplamı Σ Lᵢ(x) = 1 etmelidir.' },
+      { tag: 'Sınav Pratiği', q: 'Trigonometrik sorularda (x = tan x, eˣ − 2cos x) hesap makinesinde en kritik ayar nedir?', a: 'Hesap makinesi mutlaka RADYAN (RAD) modunda olmalıdır! Derece (DEG) modunda tüm iterasyonlar yanlış çıkar.' }
+    ];
+
+    function renderQuiz() {
+      const g = document.getElementById('quizGrid');
+      g.innerHTML = QUIZ.map((q, i) => `
+        <div class="quiz-card">
+          <div>
+            <div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div>
+            <div class="quiz-q">${i + 1}. ${q.q}</div>
+          </div>
+          <div class="quiz-a">${q.a}</div>
+          <div><button class="sm toggle-q">👁️ Cevabı Göster</button></div>
+        </div>
+      `).join('');
+      g.querySelectorAll('.toggle-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.quiz-card');
+          const rev = card.classList.toggle('revealed');
+          btn.textContent = rev ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster';
+        });
+      });
+    }
+
+    const PRESETS = {
+      s1:     { m: 'bisection',   f: 'x*Math.log(x) - 1', a: 1.5, b: 2, eps: 1e-6 },
+      s2:     { m: 'bisection',   f: 'x - Math.tan(x)', a: 4, b: 4.5, eps: 1e-6 },
+      rf1:    { m: 'regulafalsi', f: '1 - x - Math.exp(-2*x)', a: 0.5, b: 1, eps: 1e-6 },
+      rf2:    { m: 'regulafalsi', f: 'Math.exp(x) - 2*Math.cos(x)', a: 0, b: 1.57079632679, eps: 1e-6 },
+      fp1:    { m: 'fixed1d',     f: '1 / (x*x + 1)', a: 0.5, eps: 1e-6 },
+      fp2:    { m: 'fixed2d',     f2: '0.1*x*x + 0.1*y*y + 0.8', g2: '0.1*x*y*y + 0.1*x + 0.8', x0: 0.5, y0: 0.5, eps: 1e-6 },
+      nr1:    { m: 'newton',      f: 'Math.exp(x) - 3*x', df: 'Math.exp(x) - 3', a: 0, eps: 1e-6 },
+      nr2:    { m: 'newton',      f: 'x*x - 7', df: '2*x', a: 3, eps: 1e-6 },
+      nr2d_pdf: { m: 'newton2d',  f2: 'x*x + x*y - 10', g2: 'y + 3*x*y*y - 57', x0: 1.5, y0: 3.5, eps: 1e-6 },
+      nr2d_a: { m: 'newton2d',    f2: '0.1*x*x + 0.1*y*y - x + 0.8', g2: '0.1*x*y*y + 0.1*x - y + 0.8', x0: 0.5, y0: 0.5, eps: 1e-6 },
+      nr2d_b: { m: 'newton2d',    f2: 'x*x + y*y - 4', g2: 'x*y - 1', x0: 2, y0: 0.5, eps: 1e-6 },
+      lag_pdf1: { m: 'lagrange',  pts: '1, 1\n2, 6\n4, 46\n5, 93', x: 3 },
+      lag_pdf2: { m: 'lagrange',  pts: '-1, -3\n1, 0\n2, 4', x: 1.5 },
+      lag1:   { m: 'lagrange',    pts: '1, 0\n2, 0.693147\n4, 1.386294', x: 3 }
+    };
+
+    function syncCalcUI() {
+      const m = document.getElementById('calcMethod').value;
+      const isLag = m === 'lagrange';
+      const is2D = m === 'fixed2d' || m === 'newton2d';
+      const isNew = m === 'newton';
+      const isFP1 = m === 'fixed1d';
+
+      document.getElementById('box1D').style.display = (!isLag && !is2D) ? 'block' : 'none';
+      document.getElementById('box2D').style.display = is2D ? 'block' : 'none';
+      document.getElementById('boxLag').style.display = isLag ? 'block' : 'none';
+
+      document.getElementById('dfWrap').style.display = isNew ? 'flex' : 'none';
+      document.getElementById('bWrap').style.display = (isNew || isFP1) ? 'none' : 'flex';
+      document.getElementById('lblF').textContent = isFP1 ? 'F(x) İfadesi (x = F(x))' : 'f(x) İfadesi (f(x) = 0)';
+      document.getElementById('lblA').textContent = (isNew || isFP1) ? 'x₀ (Başlangıç)' : 'a (Alt Sınır)';
+      document.getElementById('lbl2F').textContent = m === 'fixed2d' ? 'x = F(x, y)' : 'f(x, y) = 0';
+      document.getElementById('lbl2G').textContent = m === 'fixed2d' ? 'y = G(x, y)' : 'g(x, y) = 0';
+    }
+
+    function runCalc() {
+      const m = document.getElementById('calcMethod').value;
+      const out = document.getElementById('calcOutput');
+      try {
+        if (m === 'lagrange') {
+          const lines = document.getElementById('lagPts').value.trim().split(/\n+/);
+          const pts = lines.map(l => l.split(/[,;\s]+/).map(Number)).filter(p => p.length >= 2 && !isNaN(p[0]) && !isNaN(p[1]));
+          const xv = parseFloat(document.getElementById('lagX').value);
+          if (pts.length < 2 || isNaN(xv)) throw new Error('En az 2 geçerli (x, y) noktası ve bir x değeri gir.');
+          let sum = 0, sumL = 0;
+          const rows = pts.map(([xi, yi], i) => {
+            let L = 1;
+            pts.forEach(([xj], j) => { if (i !== j) L *= (xv - xj) / (xi - xj); });
+            sumL += L;
+            const term = yi * L;
+            sum += term;
+            return `<tr><td>L${i}(${xv})</td><td class="num">${xi}</td><td class="num">${yi.toFixed(6)}</td><td class="num">${L.toFixed(6)}</td><td class="num">${term.toFixed(6)}</td></tr>`;
+          }).join('');
+          out.innerHTML = `
+            <div class="callout success"><strong>Sonuç:</strong> P(${xv}) = <strong>${sum.toFixed(6)}</strong> &nbsp;|&nbsp; Sağlama ΣLᵢ = <code>${sumL.toFixed(6)}</code></div>
+            <div class="table-wrap"><table><thead><tr><th>Terim</th><th class="num">xᵢ</th><th class="num">yᵢ</th><th class="num">Lᵢ(x)</th><th class="num">yᵢ·Lᵢ(x)</th></tr></thead><tbody>${rows}</tbody></table></div>
+          `;
+          return;
+        }
+
+        if (m === 'fixed2d' || m === 'newton2d') {
+          const F = new Function('x', 'y', 'return ' + document.getElementById('expr2F').value);
+          const G = new Function('x', 'y', 'return ' + document.getElementById('expr2G').value);
+          let x = parseFloat(document.getElementById('valX0').value);
+          let y = parseFloat(document.getElementById('valY0').value);
+          const eps = parseFloat(document.getElementById('valEps2').value) || 1e-6;
+          const h = 1e-6;
+          const dFx = (a, b) => (F(a + h, b) - F(a - h, b)) / (2 * h);
+          const dFy = (a, b) => (F(a, b + h) - F(a, b - h)) / (2 * h);
+          const dGx = (a, b) => (G(a + h, b) - G(a - h, b)) / (2 * h);
+          const dGy = (a, b) => (G(a, b + h) - G(a, b - h)) / (2 * h);
+
+          if (m === 'fixed2d') {
+            const c1 = Math.abs(dFx(x, y)) + Math.abs(dFy(x, y));
+            const c2 = Math.abs(dGx(x, y)) + Math.abs(dGy(x, y));
+            const ok = c1 < 1 && c2 < 1;
+            const rows = [];
+            for (let i = 0; i < 40; i++) {
+              const xn = F(x, y), yn = G(x, y);
+              const err = Math.max(Math.abs(xn - x), Math.abs(yn - y));
+              rows.push(`<tr><td>${i + 1}</td><td class="num">${xn.toFixed(6)}</td><td class="num">${yn.toFixed(6)}</td><td class="num">${err.toExponential(2)}</td></tr>`);
+              x = xn; y = yn;
+              if (!isFinite(x) || !isFinite(y) || Math.abs(x) > 1e8) break;
+              if (err <= eps) break;
+            }
+            out.innerHTML = `
+              <div class="callout ${ok ? 'success' : 'danger'}">
+                <strong>Yakınsama Kontrolü (x₀, y₀):</strong> |Fₓ|+|Fᵧ| = <code>${c1.toFixed(4)}</code>, |Gₓ|+|Gᵧ| = <code>${c2.toFixed(4)}</code> → ${ok ? 'İkisi de &lt; 1 ✓ (Yakınsar)' : 'Şart sağlanmıyor ✕ (Iraksayabilir!)'}
+                <br><strong>Sonuç:</strong> (x_kök, y_kök) ≈ <strong>(${x.toFixed(6)}, ${y.toFixed(6)})</strong> (${rows.length} adım)
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>n</th><th class="num">xₙ</th><th class="num">yₙ</th><th class="num">Maks. Hata</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+            `;
+            return;
+          } else {
+            const rows = [];
+            for (let i = 0; i < 25; i++) {
+              const f = F(x, y), g = G(x, y);
+              const fx = dFx(x, y), fy = dFy(x, y), gx = dGx(x, y), gy = dGy(x, y);
+              const J = fx * gy - fy * gx;
+              if (Math.abs(J) < 1e-14) throw new Error('Jacobian J = 0 oldu!');
+              const xn = x - (f * gy - g * fy) / J;
+              const yn = y + (f * gx - g * fx) / J;
+              const err = Math.max(Math.abs(xn - x), Math.abs(yn - y));
+              rows.push(`<tr><td>${i}</td><td class="num">${x.toFixed(6)}</td><td class="num">${y.toFixed(6)}</td><td class="num">${f.toFixed(6)}</td><td class="num">${g.toFixed(6)}</td><td class="num">${J.toFixed(6)}</td><td class="num">${xn.toFixed(6)}</td><td class="num">${yn.toFixed(6)}</td></tr>`);
+              x = xn; y = yn;
+              if (err <= eps) break;
+            }
+            out.innerHTML = `
+              <div class="callout success"><strong>2D Newton-Raphson Sonucu:</strong> (x_kök, y_kök) ≈ <strong>(${x.toFixed(6)}, ${y.toFixed(6)})</strong> (${rows.length} iterasyon)</div>
+              <div class="table-wrap"><table><thead><tr><th>i</th><th class="num">xᵢ</th><th class="num">yᵢ</th><th class="num">f</th><th class="num">g</th><th class="num">J</th><th class="num">xᵢ₊₁</th><th class="num">yᵢ₊₁</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+            `;
+            return;
+          }
+        }
+
+        const f = new Function('x', 'return ' + document.getElementById('exprF').value);
+        const eps = parseFloat(document.getElementById('valEps').value) || 1e-6;
+        let a = parseFloat(document.getElementById('valA').value);
+        let b = parseFloat(document.getElementById('valB').value);
+
+        if (m === 'fixed1d') {
+          const h = 1e-6;
+          const df0 = Math.abs((f(a + h) - f(a - h)) / (2 * h));
+          let x = a, rows = [];
+          for (let i = 0; i < 45; i++) {
+            const xn = f(x);
+            const err = Math.abs(xn - x);
+            rows.push(`<tr><td>${i + 1}</td><td class="num">${x.toFixed(6)}</td><td class="num">${xn.toFixed(6)}</td><td class="num">${err.toExponential(2)}</td></tr>`);
+            x = xn;
+            if (!isFinite(x) || Math.abs(x) > 1e8 || err <= eps) break;
+          }
+          out.innerHTML = `
+            <div class="callout ${df0 < 1 ? 'success' : 'danger'}"><strong>|F'(x₀)| = ${df0.toFixed(4)}</strong> ${df0 < 1 ? '&lt; 1 ✓' : '≥ 1 ✕'} &nbsp;|&nbsp; Yaklaşık kök: <strong>${x.toFixed(6)}</strong> (${rows.length} adım)</div>
+            <div class="table-wrap"><table><thead><tr><th>n</th><th class="num">xₙ₋₁</th><th class="num">xₙ = F(xₙ₋₁)</th><th class="num">|xₙ − xₙ₋₁|</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+          `;
+          return;
+        }
+
+        if (m === 'newton') {
+          const df = new Function('x', 'return ' + document.getElementById('exprDF').value);
+          const h = 1e-5;
+          const ddf0 = (df(a + h) - df(a - h)) / (2 * h);
+          const conv = Math.abs((f(a) * ddf0) / (df(a) * df(a)));
+          const signCheck = f(a) * ddf0;
+          let x = a, rows = [];
+          for (let i = 0; i < 40; i++) {
+            const fx = f(x), dfx = df(x);
+            if (Math.abs(dfx) < 1e-14) throw new Error('f\'(x) = 0 oldu!');
+            const xn = x - fx / dfx;
+            const err = Math.abs(xn - x);
+            rows.push(`<tr><td>${i}</td><td class="num">${x.toFixed(6)}</td><td class="num">${fx.toFixed(6)}</td><td class="num">${dfx.toFixed(6)}</td><td class="num">${xn.toFixed(6)}</td><td class="num">${err.toExponential(2)}</td></tr>`);
+            x = xn;
+            if (err <= eps) break;
+          }
+          out.innerHTML = `
+            <div class="callout ${conv < 1 ? 'success' : 'danger'}">
+              <strong>x₀ Kontrolü:</strong> |f·f''/(f')²| = <code>${conv.toFixed(4)}</code> ${conv < 1 ? '&lt; 1 ✓' : '≥ 1 ✕'} &nbsp;|&nbsp; f(x₀)·f''(x₀) = <code>${signCheck.toFixed(4)}</code> ${signCheck > 0 ? '&gt; 0 ✓' : '≤ 0 ⚠️'}
+              <br><strong>Yaklaşık Kök:</strong> x_kök = <strong>${x.toFixed(6)}</strong> (${rows.length} iterasyon)
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>n</th><th class="num">xₙ</th><th class="num">f(xₙ)</th><th class="num">f'(xₙ)</th><th class="num">xₙ₊₁</th><th class="num">|xₙ₊₁ − xₙ|</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+          `;
+          return;
+        }
+
+        if (f(a) * f(b) > 0) throw new Error(`f(a)=${f(a).toFixed(6)} ve f(b)=${f(b).toFixed(6)} aynı işaretli! Kök garantisi yok.`);
+        let prev = null, x = a, rows = [];
+        for (let i = 0; i < 60; i++) {
+          const fa = f(a), fb = f(b);
+          x = (m === 'bisection') ? (a + b) / 2 : (a * fb - b * fa) / (fb - fa);
+          const fx = f(x);
+          const err = prev === null ? null : Math.abs(x - prev);
+          rows.push(`<tr><td>x${i}</td><td class="num">[${a.toFixed(6)}, ${b.toFixed(6)}]</td><td class="num">${x.toFixed(6)}</td><td class="num">${fx.toFixed(6)}</td><td class="num">${err === null ? '—' : err.toExponential(2)}</td></tr>`);
+          if (Math.abs(fx) < 1e-12 || (err !== null && err <= eps)) break;
+          if (fa * fx < 0) b = x; else a = x;
+          prev = x;
+        }
+        out.innerHTML = `
+          <div class="callout success"><strong>Yaklaşık Kök:</strong> x_kök = <strong>${x.toFixed(6)}</strong> (${rows.length} adım)</div>
+          <div class="table-wrap"><table><thead><tr><th>Adım</th><th class="num">[a, b]</th><th class="num">xₙ</th><th class="num">f(xₙ)</th><th class="num">|xₙ − xₙ₋₁|</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+        `;
+      } catch (e) {
+        out.innerHTML = `<div class="callout danger"><strong>Hata:</strong> ${e.message}</div>`;
+      }
+    }
+
+    function init() {
+      load();
+      applyTheme();
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        save();
+      });
+
+      document.querySelectorAll('#topicChecklist input[type="checkbox"]').forEach(cb => {
+        const k = cb.dataset.k;
+        cb.checked = !!state.checked[k];
+        cb.closest('.topic-check').classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => {
+          state.checked[k] = cb.checked;
+          cb.closest('.topic-check').classList.toggle('done', cb.checked);
+          save();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      document.getElementById('calcMethod').addEventListener('change', syncCalcUI);
+      document.getElementById('calcPreset').addEventListener('change', (e) => {
+        const p = PRESETS[e.target.value];
+        if (!p) return;
+        document.getElementById('calcMethod').value = p.m;
+        syncCalcUI();
+        if (p.m === 'lagrange') {
+          document.getElementById('lagPts').value = p.pts;
+          document.getElementById('lagX').value = p.x;
+        } else if (p.m === 'fixed2d' || p.m === 'newton2d') {
+          document.getElementById('expr2F').value = p.f2;
+          document.getElementById('expr2G').value = p.g2;
+          document.getElementById('valX0').value = p.x0;
+          document.getElementById('valY0').value = p.y0;
+          document.getElementById('valEps2').value = p.eps;
+        } else {
+          document.getElementById('exprF').value = p.f;
+          if (p.df) document.getElementById('exprDF').value = p.df;
+          document.getElementById('valA').value = p.a;
+          if (p.b !== undefined) document.getElementById('valB').value = p.b;
+          document.getElementById('valEps').value = p.eps;
+        }
+        runCalc();
+      });
+      document.getElementById('runCalcBtn').addEventListener('click', runCalc);
+
+      renderQuiz();
+      document.getElementById('revealAllQuiz').addEventListener('click', () => {
+        document.querySelectorAll('.quiz-card').forEach(c => {
+          c.classList.add('revealed');
+          c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle';
+        });
+      });
+      document.getElementById('hideAllQuiz').addEventListener('click', () => {
+        document.querySelectorAll('.quiz-card').forEach(c => {
+          c.classList.remove('revealed');
+          c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster';
+        });
+      });
+
+      syncCalcUI();
+      runCalc();
+    }
+
+    init();
+  </script>
+</body>
+</html>
