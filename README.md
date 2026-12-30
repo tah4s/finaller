@@ -1,12 +1,9 @@
-# Finaller — BİL 2011 Çalışma Paneli
+# finaller
 
-Dokuz Eylül Üniversitesi 2026–2027 Güz Dönemi **BİL 2011 — Algoritmalar ve Veri Yapıları** final çalışma programı, müfredat takibi, Big-O özet kartları ve soru kartları.
+2. sınıf güz dönemi final notları.
 
-## Çalıştırma
+Canlı site: https://tah4s.github.io/finaller/
 
-```powershell
-cd C:\Users\Administrator\.gemini\antigravity\scratch\finaller
-npm start
-```
-
-Ardından tarayıcıda `http://localhost:4173` adresini açabilir (veya `index.html` dosyasını doğrudan çift tıklayarak görüntüleyebilirsin).
+- BİL 2011 — Algoritmalar ve Veri Yapıları (`index.html`)
+- BİL 2013 — Sayısal Çözümleme (`sayisal.html`)
+- BİL 2009 — Çizge Kuramı (`cizge.html`)
