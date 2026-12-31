@@ -226,6 +226,7 @@
       <button class="tab-btn" data-tab="k7">🛠️ 4. Detaylı Tasarım &amp; OCL (K7)</button>
       <button class="tab-btn" data-tab="k8">⚖️ 5. GRASP &amp; SOLID (K8)</button>
       <button class="tab-btn" data-tab="k911">🧩 6. 7 Örüntü UML &amp; Mimari (K9–K11)</button>
+      <button class="tab-btn" data-tab="exampat">🔍 7. Hata Avı &amp; Örüntü Dönüşümü</button>
       <button class="tab-btn" data-tab="trainer">🎯 Sınav Simülatörü (10+15)</button>
     </nav>
 
@@ -1724,7 +1725,195 @@ context Event
       </div>
     </section>
 
-    <!-- ==================== TAB 7: INTERACTIVE SCENARIO TRAINER & 15 CARDS ==================== -->
+    <!-- ==================== TAB 7B: EXAM PATTERN TRANSFORMATION & VISUAL BUG HUNT ==================== -->
+    <section id="tab-exampat" class="tab-content">
+      <div class="card">
+        <h2>🛠️ A) Hazır Sınıfa Örüntü Uygulama (Önce ❌ → Sonra ✓) <span class="tag kritik">Geçen Yıl + week8.pdf Kesin Kalıp!</span></h2>
+        <p>Hoca sıfırdan model çizdirmek yerine <strong>hazır bir sınıf / sınıf diyagramı verip "Buna Singleton / Composite / State uygula"</strong> diyebilir! İşte <code>week8.pdf</code>’teki 3 birebir dönüşüm ve puanlama kontrol listeleri:</p>
+
+        <!-- 1. SINGLETON BEFORE -> AFTER -->
+        <details class="example-acc" open>
+          <summary>🔥 Dönüşüm 1: Sıradan <code>Company</code> Sınıfı → SINGLETON (week8.pdf Sf. 4–6) <span class="tag kritik">1 Numaralı Aday!</span></summary>
+          <div class="acc-body">
+            <div class="diagram-box" data-title="Sıradan Company Sınıfını Singleton’a Dönüştürme (Önce → Sonra + Sequence)">
+              <div class="diagram-head">
+                <span class="diagram-title">📐 ÖNCE (Sıradan Sınıf) ⇒ SONRA (Singleton UML + Kontrol Kodu)</span>
+                <span class="zoom-pill">🔍 Tıkla Büyüt</span>
+              </div>
+              <svg viewBox="0 0 840 245" xmlns="http://www.w3.org/2000/svg">
+                <!-- BEFORE -->
+                <text x="115" y="20" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">❌ ÖNCE (Sınavda Verilen)</text>
+                <rect x="20" y="32" width="190" height="122" fill="var(--svg-box)" stroke="#f87171" stroke-width="1.8"/>
+                <text x="115" y="51" fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">Company</text>
+                <line x1="20" y1="59" x2="210" y2="59" stroke="#f87171"/>
+                <text x="28" y="77" fill="#a6a5a0" font-size="9.5" font-family="monospace">companyName</text>
+                <text x="28" y="93" fill="#a6a5a0" font-size="9.5" font-family="monospace">companyAddress</text>
+                <text x="28" y="109" fill="#a6a5a0" font-size="9.5" font-family="monospace">registrationNo</text>
+                <line x1="20" y1="120" x2="210" y2="120" stroke="#f87171"/>
+                <text x="28" y="140" fill="#f2f1ed" font-size="9.5" font-family="monospace">getCompanyDetails()</text>
+                <text x="115" y="178" fill="#a6a5a0" font-size="9" text-anchor="middle">Herkes new Company() yapabilir!</text>
+
+                <!-- ARROW -->
+                <text x="242" y="102" fill="#4ade80" font-size="26" font-weight="bold" text-anchor="middle">⇒</text>
+
+                <!-- AFTER -->
+                <text x="412" y="20" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">✓ SONRA (Singleton Uygulanmış Hâli)</text>
+                <rect x="276" y="32" width="272" height="156" fill="var(--svg-box)" stroke="#4ade80" stroke-width="2"/>
+                <text x="412" y="51" fill="#4ade80" font-size="11.5" font-weight="bold" text-anchor="middle">Company</text>
+                <line x1="276" y1="59" x2="548" y2="59" stroke="#4ade80"/>
+                <text x="284" y="77" fill="#e89b3c" font-size="9.6" font-weight="bold" font-family="monospace" text-decoration="underline">- companyInstance : Company</text>
+                <text x="284" y="93" fill="#a6a5a0" font-size="9.5" font-family="monospace">- companyName : String</text>
+                <text x="284" y="109" fill="#a6a5a0" font-size="9.5" font-family="monospace">- companyAddress : String</text>
+                <line x1="276" y1="120" x2="548" y2="120" stroke="#4ade80"/>
+                <text x="284" y="139" fill="#4ade80" font-size="9.6" font-weight="bold" font-family="monospace" text-decoration="underline">+ getCompanyInstance() : Company</text>
+                <text x="284" y="156" fill="#f2f1ed" font-size="9.5" font-family="monospace">+ getCompanyDetails()</text>
+                <text x="284" y="174" fill="#f87171" font-size="9.6" font-weight="bold" font-family="monospace">- Company()   ← PRIVATE KURUCU!</text>
+
+                <!-- CODE BOX ON RIGHT -->
+                <rect x="572" y="32" width="252" height="156" rx="8" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.6"/>
+                <text x="698" y="53" fill="#e89b3c" font-size="10.5" font-weight="bold" text-anchor="middle">getCompanyInstance() Kodu</text>
+                <line x1="572" y1="62" x2="824" y2="62" stroke="#e89b3c" stroke-opacity="0.4"/>
+                <text x="584" y="84" fill="#f2f1ed" font-size="9.5" font-family="monospace">if (companyInstance == null) {</text>
+                <text x="584" y="103" fill="#4ade80" font-size="9.5" font-family="monospace">  companyInstance = new Company();</text>
+                <text x="584" y="122" fill="#f2f1ed" font-size="9.5" font-family="monospace">}</text>
+                <text x="584" y="141" fill="#e89b3c" font-size="9.5" font-family="monospace">return companyInstance;</text>
+                <text x="584" y="172" fill="#a6a5a0" font-size="8.6">★ Sınavda bu 4 satır + 3 UML kuralı = TAM PUAN!</text>
+
+                <!-- 4-point bottom strip -->
+                <text x="420" y="218" fill="#4ade80" font-size="10" font-weight="bold" text-anchor="middle">4 Zorunlu Şart: (1) Altı çizili static private alan · (2) Altı çizili static public getInstance() · (3) Private (-) kurucu · (4) null kontrolü</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. COMPOSITE BEFORE -> AFTER -->
+        <details class="example-acc" open>
+          <summary>🔥 Dönüşüm 2: Ayrı <code>VideoClip / SoundClip / AdSequence</code> → COMPOSITE (week8.pdf Sf. 10–11) <span class="tag kritik">2 Numaralı Aday!</span></summary>
+          <div class="acc-body">
+            <div class="diagram-box" data-title="AdSequence / VideoClip / SoundClip → Composite Dönüşümü (week8.pdf Sf. 10–11)">
+              <div class="diagram-head">
+                <span class="diagram-title">📐 ÖNCE (Ayrı Bağlantılar) ⇒ SONRA (Ortak Component + Özyinelemeli 1◇——* Composite)</span>
+                <span class="zoom-pill">🔍 Tıkla Büyüt</span>
+              </div>
+              <svg viewBox="0 0 840 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="cp-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><polygon points="11,6 1,1 1,11" fill="var(--svg-bg)" stroke="#4ade80" stroke-width="1.7"/></marker>
+                  <marker id="cp-nav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#e89b3c" stroke-width="1.8"/></marker>
+                </defs>
+                <!-- BEFORE (LEFT) -->
+                <rect x="8" y="8" width="276" height="262" rx="8" fill="rgba(248,113,113,0.04)" stroke="#f87171"/>
+                <text x="146" y="28" fill="#f87171" font-size="10.5" font-weight="bold" text-anchor="middle">❌ ÖNCE (İç İçe Sequence Olamaz!)</text>
+                <rect x="78" y="44" width="136" height="62" fill="var(--svg-box)" stroke="#f87171"/>
+                <text x="146" y="61" fill="#f2f1ed" font-size="10.5" font-weight="bold" text-anchor="middle">AdSequence</text>
+                <line x1="78" y1="68" x2="214" y2="68" stroke="#f87171"/>
+                <text x="86" y="84" fill="#a6a5a0" font-size="9" font-family="monospace">+ play()</text>
+                <text x="86" y="98" fill="#a6a5a0" font-size="9" font-family="monospace">+ addClip()</text>
+                <!-- Diamond to separate leaves -->
+                <polygon points="146,106 154,116 146,126 138,116" fill="var(--svg-bg)" stroke="#f87171" stroke-width="1.6"/>
+                <line x1="76" y1="138" x2="216" y2="138" stroke="#f87171"/>
+                <line x1="146" y1="126" x2="146" y2="138" stroke="#f87171"/>
+                <line x1="76" y1="138" x2="76" y2="164" stroke="#f87171"/><line x1="216" y1="138" x2="216" y2="164" stroke="#f87171"/>
+                <rect x="24" y="164" width="104" height="44" fill="var(--svg-box)" stroke="#f87171"/><text x="76" y="183" fill="#f2f1ed" font-size="10" text-anchor="middle">VideoClip</text><text x="76" y="199" fill="#a6a5a0" font-size="8.8" font-family="monospace" text-anchor="middle">+ play()</text>
+                <rect x="164" y="164" width="104" height="44" fill="var(--svg-box)" stroke="#f87171"/><text x="216" y="183" fill="#f2f1ed" font-size="10" text-anchor="middle">SoundClip</text><text x="216" y="199" fill="#a6a5a0" font-size="8.8" font-family="monospace" text-anchor="middle">+ play()</text>
+                <text x="146" y="236" fill="#f87171" font-size="8.8" text-anchor="middle">Sorun: Yeni klip türü gelince &amp; iç içe</text>
+                <text x="146" y="252" fill="#f87171" font-size="8.8" text-anchor="middle">AdSequence koymak isteyince BOZULUR!</text>
+
+                <!-- ARROW -->
+                <text x="308" y="142" fill="#4ade80" font-size="24" font-weight="bold" text-anchor="middle">⇒</text>
+
+                <!-- AFTER (RIGHT) -->
+                <rect x="332" y="8" width="500" height="262" rx="8" fill="rgba(74,222,128,0.04)" stroke="#4ade80"/>
+                <text x="582" y="28" fill="#4ade80" font-size="10.5" font-weight="bold" text-anchor="middle">✓ SONRA (Composite — Tek Tip Ağaç Yapısı!)</text>
+                <!-- Client -->
+                <rect x="346" y="50" width="84" height="42" fill="var(--svg-box)" stroke="#d4a373"/>
+                <text x="388" y="75" fill="#f2f1ed" font-size="10" font-weight="bold" text-anchor="middle">Advert</text>
+                <line x1="430" y1="71" x2="486" y2="71" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#cp-nav)"/>
+
+                <!-- Component: MediaClip -->
+                <rect x="488" y="40" width="166" height="68" fill="var(--svg-box)" stroke="#4ade80" stroke-width="2"/>
+                <text x="571" y="56" fill="#4ade80" font-size="10.5" font-weight="bold" font-style="italic" text-anchor="middle">MediaClip (Component)</text>
+                <line x1="488" y1="63" x2="654" y2="63" stroke="#4ade80"/>
+                <text x="496" y="78" fill="#f2f1ed" font-size="9" font-family="monospace">+ play()</text>
+                <text x="496" y="92" fill="#a6a5a0" font-size="8.8" font-family="monospace">+ addClip(), removeClip()</text>
+
+                <!-- Generalization tree -->
+                <line x1="571" y1="136" x2="571" y2="110" stroke="#4ade80" stroke-width="1.8" marker-end="url(#cp-tri)"/>
+                <line x1="408" y1="136" x2="704" y2="136" stroke="#4ade80" stroke-width="1.8"/>
+                <line x1="408" y1="136" x2="408" y2="162" stroke="#4ade80"/><line x1="538" y1="136" x2="538" y2="162" stroke="#4ade80"/><line x1="704" y1="136" x2="704" y2="162" stroke="#4ade80"/>
+
+                <rect x="352" y="162" width="112" height="50" fill="var(--svg-box)" stroke="#d4a373"/>
+                <text x="408" y="180" fill="#f2f1ed" font-size="9.5" font-weight="bold" text-anchor="middle">VideoClip (Leaf)</text>
+                <text x="408" y="200" fill="#4ade80" font-size="9" font-family="monospace" text-anchor="middle">+ play()</text>
+
+                <rect x="482" y="162" width="112" height="50" fill="var(--svg-box)" stroke="#d4a373"/>
+                <text x="538" y="180" fill="#f2f1ed" font-size="9.5" font-weight="bold" text-anchor="middle">SoundClip (Leaf)</text>
+                <text x="538" y="200" fill="#4ade80" font-size="9" font-family="monospace" text-anchor="middle">+ play()</text>
+
+                <rect x="614" y="162" width="174" height="68" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.8"/>
+                <text x="701" y="178" fill="#e89b3c" font-size="9.8" font-weight="bold" text-anchor="middle">AdSequence (Composite)</text>
+                <line x1="614" y1="184" x2="788" y2="184" stroke="#e89b3c"/>
+                <text x="620" y="198" fill="#a6a5a0" font-size="8.5" font-family="monospace">- clips : MediaClip[*]</text>
+                <text x="620" y="212" fill="#4ade80" font-size="8.5" font-family="monospace">+ play() {for m: m.play()}</text>
+                <text x="620" y="224" fill="#a6a5a0" font-size="8.5" font-family="monospace">+ addClip(), removeClip()</text>
+
+                <!-- Recursive aggregation 1 ◇—— * {ordered} back to MediaClip! -->
+                <polygon points="788,186 798,179 808,186 798,193" fill="var(--svg-bg)" stroke="#e89b3c" stroke-width="1.8"/>
+                <path d="M808,186 L820,186 L820,74 L656,74" fill="none" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#cp-nav)"/>
+                <text x="738" y="66" fill="#e89b3c" font-size="9" font-family="monospace">* {ordered}</text>
+                <text x="786" y="174" fill="#e89b3c" font-size="9" font-family="monospace">1</text>
+
+                <text x="582" y="254" fill="#4ade80" font-size="9.2" font-weight="bold" text-anchor="middle">Altın Kural: AdSequence hem MediaClip’ten TÜRER (──▷) hem de MediaClip’leri İÇERİR (1◇——*)!</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. STATE BEFORE -> AFTER -->
+        <details class="example-acc">
+          <summary>🔥 Dönüşüm 3: Dev <code>if (state==...)</code> Dolu <code>Campaign</code> → STATE (week8.pdf Sf. 15–16) <span class="tag yuksek">3 Numaralı Aday!</span></summary>
+          <div class="acc-body">
+            <p><strong>Önce (❌):</strong> <code>Campaign.calcCosts()</code> metodunun içinde <code>if (commissioned) ... else if (active) ... else if (completed) ... else if (paid) ...</code> dev blokları vardır (SRP &amp; OCP ihlali!).<br>
+            <strong>Sonra (✓):</strong> (1) <code>CampaignState</code> soyut üst sınıfını/arayüzünü aç, (2) Her durum için ayrı alt sınıf yaz (<code>Commissioned, Active, Completed, Paid</code>), (3) <code>Campaign</code> içine <code>- currentState : CampaignState</code> alanı + <code>+ changeState(s)</code> metodu koy ve çağrıları <code>currentState.calcCosts()</code>’e delege et! <em>(Detaylı UML diyagramı Sekme 6 Çizim 13’te!)</em></p>
+          </div>
+        </details>
+      </div>
+
+      <!-- PART B: INTERACTIVE 6-QUESTION VISUAL BUG HUNT -->
+      <div class="card">
+        <h2>🔎 B) İnteraktif "Hatalı Diyagram Avı" — 6 Görsel Sınav Sorusu! <span class="tag kritik" id="bugScoreBadge">Bulunan Hata: 0 / 6</span></h2>
+        <p>Aşağıdaki 6 mini UML diyagramının her birinde <strong>sınavda hocanın bilerek koyacağı klasik bir hata</strong> gizli! Diyagrama bak, hatayı bul ve doğru düzeltmeyi seç:</p>
+        <div id="bugHuntList" class="grid-2"></div>
+      </div>
+
+      <!-- PART C: SEQUENCE <-> COMMUNICATION <-> CLASS CONVERSION -->
+      <div class="card">
+        <h2>🔁 C) Hazır Modeli Başka Modele Çevirme Reçetesi (Sıralama ↔ İletişim ↔ Sınıf) <span class="src-badge">week6–7.pdf</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sınavda Verilen</th><th>Senden İstenen</th><th>3 Adımda Kesin Çevirme Kuralı</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Sıralama (Sequence)</strong></td>
+                <td><strong>İletişim (Communication)</strong></td>
+                <td>1) Aynı nesne kutularını çizip aralarına düz bağlantı çizgisi çek.<br>2) Yukarıdan aşağı her mesaja <code>1:</code>, iç içe çağrılara <code>1.1:</code>, <code>1.1.1:</code> numara ver.<br>3) <code>loop</code> bloğunu <code>*[koşul]:</code>, <code>opt/alt</code> bloğunu <code>[koşul]:</code> olarak mesajın önüne yaz!</td>
+              </tr>
+              <tr>
+                <td><strong>Sıralama / İletişim</strong></td>
+                <td><strong>Tasarım Sınıf Diyagramı</strong></td>
+                <td>1) Bir nesneye gelen <strong>her mesaj</strong>, o nesnenin sınıfında <strong><code>+ metot()</code></strong> olur!<br>2) Mesajı gönderenden alıcıya doğru <strong>yönlülük oku (<code>──&gt;</code>)</strong> çizilir.<br>3) Mesaj parametre/dönüş tipleri sınıf metot imzasına yazılır!</td>
+              </tr>
+              <tr>
+                <td><strong>Durum Makinesi</strong></td>
+                <td><strong>Olay İzleme / Test</strong></td>
+                <td>1) Başlangıç <code>●</code>’dan başla, gelen her olayı sırayla takip et.<br>2) <strong>İç geçiş</strong> (kutu içinde) ⇒ <code>exit/entry</code> ÇALIŞMAZ; <strong>Kendine geçiş</strong> (dış ok) ⇒ <code>exit → eylem → entry</code> ÇALIŞIR!<br>3) <code>H</code> (Geçmiş) düğümüne dönülünce en son çıkılan alt durumdan devam edilir!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: INTERACTIVE SCENARIO TRAINER & 15 CARDS ==================== -->
     <section id="tab-trainer" class="tab-content">
       <div class="card">
         <h2>🎯 İnteraktif "Hangi Diyagram / İlke / Örüntü?" Sınav Simülatörü <span class="tag yuksek" id="scoreBadge">Puan: 0 / 10</span></h2>
@@ -1866,6 +2055,7 @@ context Event
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
       renderScenarios();
+      renderBugHunt();
       initStudio();
       const g = document.getElementById('quizGrid');
       g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
@@ -1873,6 +2063,151 @@ context Event
       document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
       document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
     }
+    // ==================== INTERACTIVE 6-QUESTION VISUAL BUG HUNT ====================
+    const BUG_HUNT = [
+      {
+        title: 'Hata Avı 1 · Use Case Diyagramı',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="bh1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#f87171" stroke-width="1.8"/></marker></defs>
+          <rect x="14" y="10" width="332" height="120" rx="6" fill="none" stroke="#e89b3c" stroke-width="1.6"/>
+          <circle cx="44" cy="48" r="8" fill="none" stroke="#f2f1ed" stroke-width="1.5"/><line x1="44" y1="56" x2="44" y2="76" stroke="#f2f1ed"/><line x1="34" y1="64" x2="54" y2="64" stroke="#f2f1ed"/><line x1="44" y1="76" x2="36" y2="90" stroke="#f2f1ed"/><line x1="44" y1="76" x2="52" y2="90" stroke="#f2f1ed"/>
+          <text x="44" y="105" fill="#f87171" font-size="9" text-anchor="middle">Student</text>
+          <ellipse cx="144" cy="68" rx="54" ry="20" fill="var(--svg-box)" stroke="#e89b3c"/><text x="144" y="72" fill="#f2f1ed" font-size="9.5" text-anchor="middle">Register</text>
+          <ellipse cx="292" cy="68" rx="44" ry="20" fill="var(--svg-box)" stroke="#4ade80"/><text x="292" y="72" fill="#f2f1ed" font-size="9.5" text-anchor="middle">Pay fee</text>
+          <line x1="58" y1="68" x2="90" y2="68" stroke="#f2f1ed"/>
+          <line x1="198" y1="68" x2="246" y2="68" stroke="#f87171" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#bh1)"/>
+          <text x="222" y="60" fill="#f87171" font-size="9" font-family="monospace" text-anchor="middle">«extend»</text>
+        </svg>`,
+        q: 'Bu Use Case diyagramında hangi ÇİFTE hata yapılmıştır?',
+        opts: ['Student kutunun içinde VE «extend» oku ters (Register → Pay fee)!', 'Register ile Pay fee oval değil dikdörtgen olmalıydı', 'Aktör ile Register arasına dolu üçgen ok konmalıydı', 'Hiç hata yok, diyagram doğrudur'],
+        ans: 0,
+        exp: 'İki klasik sınav tuzağı birden! (1) Aktör DAİMA sistem sınırının DIŞINDA olur. (2) «extend» oku Ek Davranıştan Ana’ya (Pay fee ──> Register) doğru çizilmelidir!'
+      },
+      {
+        title: 'Hata Avı 2 · Aktivite Diyagramı',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="180,10 202,26 180,42 158,26" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.8"/>
+          <line x1="158" y1="26" x2="88" y2="26" stroke="#d4a373"/><line x1="88" y1="26" x2="88" y2="52" stroke="#d4a373"/>
+          <line x1="202" y1="26" x2="272" y2="26" stroke="#d4a373"/><line x1="272" y1="26" x2="272" y2="52" stroke="#d4a373"/>
+          <text x="115" y="21" fill="#4ade80" font-size="8.5" font-family="monospace">[ceza == 0]</text>
+          <text x="244" y="21" fill="#f59e0b" font-size="8.5" font-family="monospace">[ceza &gt; 0]</text>
+          <rect x="42" y="52" width="92" height="26" rx="10" fill="var(--svg-box)" stroke="#4ade80"/><text x="88" y="69" fill="#f2f1ed" font-size="9" text-anchor="middle">Hemen Onayla</text>
+          <rect x="226" y="52" width="92" height="26" rx="10" fill="var(--svg-box)" stroke="#f59e0b"/><text x="272" y="69" fill="#f2f1ed" font-size="9" text-anchor="middle">Ceza Öde</text>
+          <line x1="88" y1="78" x2="88" y2="104" stroke="#f87171"/><line x1="272" y1="78" x2="272" y2="104" stroke="#f87171"/>
+          <rect x="66" y="104" width="228" height="8" rx="2" fill="#f87171"/>
+          <text x="180" y="128" fill="#f87171" font-size="9" font-family="monospace" text-anchor="middle">Kalın JOIN Çubuğu (!)</text>
+        </svg>`,
+        q: 'Bu Aktivite diyagramı çalıştırılırsa ne olur? Hata nedir?',
+        opts: ['Akış kilitlenir! Alternatif yollar Join çubuğuyla değil Merge (◇) ile birleştirilmeli!', 'Karar kutusu yerine Fork çubuğu kullanılmalıydı', 'Eylemler keskin köşeli dikdörtgen olmalıydı', 'Hiç hata yok, sorunsuz çalışır'],
+        ans: 0,
+        exp: 'Join (kalın çubuk) HER İKİ dalın da aynı anda gelmesini bekler! [ceza==0] ve [ceza>0] alternatif dallar olduğu için aynı anda asla gelmez → Merge (◇) kullanılmalıdır!'
+      },
+      {
+        title: 'Hata Avı 3 · BCE Analiz Diyagramı',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="44" cy="48" r="9" fill="none" stroke="#f2f1ed" stroke-width="1.6"/><line x1="44" y1="57" x2="44" y2="80" stroke="#f2f1ed"/><line x1="32" y1="66" x2="56" y2="66" stroke="#f2f1ed"/><line x1="44" y1="80" x2="34" y2="96" stroke="#f2f1ed"/><line x1="44" y1="80" x2="54" y2="96" stroke="#f2f1ed"/>
+          <text x="44" y="114" fill="#f2f1ed" font-size="9.5" text-anchor="middle">:Student</text>
+          <line x1="60" y1="68" x2="262" y2="68" stroke="#f87171" stroke-width="2.2"/>
+          <text x="162" y="60" fill="#f87171" font-size="9.5" font-family="monospace" text-anchor="middle">register(s) ──▶</text>
+          <circle cx="290" cy="68" r="22" fill="var(--svg-box)" stroke="#d4a373" stroke-width="2"/>
+          <line x1="264" y1="92" x2="316" y2="92" stroke="#d4a373" stroke-width="2.2"/>
+          <text x="290" y="112" fill="#d4a373" font-size="9.5" text-anchor="middle">«entity» :Event</text>
+        </svg>`,
+        q: 'Bu BCE çiziminde hangi temel analiz kuralı ihlal ediliyor?',
+        opts: ['Entity ikonunun çizgisi üstte olmalıydı', 'Aktör doğrudan Entity ile konuşamaz; araya Boundary ve Control konmalıdır!', 'Student’ın adı altı çizili olmamalıydı', 'Hiç hata yok, kısa yol olarak uygundur'],
+        ans: 1,
+        exp: 'BCE Altın Kuralı: Aktör YALNIZCA Boundary (├○) ile, Boundary Control (↺) ile, Control Entity (○_) ile konuşur!'
+      },
+      {
+        title: 'Hata Avı 4 · Kompozisyon & LSP (week5 & week7.pdf)',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="90" height="36" fill="var(--svg-box)" stroke="#e89b3c"/><text x="65" y="42" fill="#f2f1ed" font-size="10" text-anchor="middle">Car</text>
+          <line x1="110" y1="38" x2="220" y2="38" stroke="#f87171" stroke-width="2"/>
+          <polygon points="220,38 232,31 244,38 232,45" fill="#f87171" stroke="#f87171"/>
+          <rect x="244" y="20" width="90" height="36" fill="var(--svg-box)" stroke="#e89b3c"/><text x="289" y="42" fill="#f2f1ed" font-size="10" text-anchor="middle">Door</text>
+          <text x="180" y="76" fill="#a6a5a0" font-size="8.8" text-anchor="middle">Ve ayrıca: MortgageAccount ──▷ ChequeAccount (- debit())</text>
+          <text x="180" y="102" fill="#f87171" font-size="9.5" text-anchor="middle">İki ayrı yapısal hata!</text>
+        </svg>`,
+        q: 'Yukarıdaki iki yapısal çizimdeki hatalar nelerdir?',
+        opts: ['Kompozisyon ◆ baklavası PARÇA (Door) tarafına konmuş (Bütün=Car olmalı) VE MortgageAccount üst sınıf metodunu gizleyerek LSP’yi ihlal ediyor!', 'Door ve Car arasında kalıtım (──▷) olmalıydı', 'Kompozisyon yerine boş baklava ◇ konmalıydı', 'debit() metodunun private olması LSP’ye uygundur'],
+        ans: 0,
+        exp: '1) Baklava (◆/◇) DAİMA BÜTÜN tarafında (Car) durur! 2) Alt sınıf üst sınıfın debit() metodunu gizleyemez (LSP ihlali → ortak Account üst sınıfı çıkarılır)!'
+      },
+      {
+        title: 'Hata Avı 5 · Durumlar vs. Altsınıflar (week6.pdf)',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="bh5" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto"><polygon points="11,6 1,1 1,11" fill="var(--svg-bg)" stroke="#f87171" stroke-width="1.6"/></marker></defs>
+          <rect x="125" y="12" width="110" height="28" fill="var(--svg-box)" stroke="#e89b3c"/><text x="180" y="30" fill="#f2f1ed" font-size="10" text-anchor="middle">Student</text>
+          <line x1="180" y1="66" x2="180" y2="42" stroke="#f87171" stroke-width="1.8" marker-end="url(#bh5)"/>
+          <line x1="65" y1="66" x2="295" y2="66" stroke="#f87171"/>
+          <line x1="65" y1="66" x2="65" y2="86" stroke="#f87171"/><line x1="180" y1="66" x2="180" y2="86" stroke="#f87171"/><line x1="295" y1="66" x2="295" y2="86" stroke="#f87171"/>
+          <rect x="20" y="86" width="90" height="28" fill="var(--svg-box)" stroke="#f87171"/><text x="65" y="104" fill="#f2f1ed" font-size="9.5" text-anchor="middle">Freshman</text>
+          <rect x="135" y="86" width="90" height="28" fill="var(--svg-box)" stroke="#f87171"/><text x="180" y="104" fill="#f2f1ed" font-size="9.5" text-anchor="middle">Sophomore</text>
+          <rect x="250" y="86" width="90" height="28" fill="var(--svg-box)" stroke="#f87171"/><text x="295" y="104" fill="#f2f1ed" font-size="9.5" text-anchor="middle">Senior</text>
+        </svg>`,
+        q: 'week6.pdf’e göre bu kalıtım modeli neden YANLIŞTIR?',
+        opts: ['Student sınıfı soyut ({abstract}) yazılmadığı için', 'Bir öğrenci zamanla Freshman → Sophomore → Senior olur; nesne çalışma zamanında sınıf değiştiremeyeceği için bunlar alt sınıf değil DURUM olmalıdır!', 'Kalıtım oku kesikli çizgi olmalıydı', '3’ten fazla alt sınıf çizilemez'],
+        ans: 1,
+        exp: 'Sınavın en sevilen kavramsal sorusu! Zamanla değişen aşamalar (Freshman/Sophomore/Junior/Senior veya Draft/Pending/Published) alt sınıf DEĞİL, Durum Makinesi (veya State örüntüsü) olarak modellenir!'
+      },
+      {
+        title: 'Hata Avı 6 · Singleton UML (week8.pdf)',
+        svg: `<svg viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="70" y="12" width="220" height="114" fill="var(--svg-box)" stroke="#f87171" stroke-width="1.8"/>
+          <text x="180" y="32" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Configuration (Singleton?)</text>
+          <line x1="70" y1="40" x2="290" y2="40" stroke="#f87171"/>
+          <text x="80" y="58" fill="#f87171" font-size="9.5" font-family="monospace">+ instance : Configuration</text>
+          <line x1="70" y1="68" x2="290" y2="68" stroke="#f87171"/>
+          <text x="80" y="88" fill="#f87171" font-size="9.5" font-family="monospace">+ getInstance() : Configuration</text>
+          <text x="80" y="108" fill="#f87171" font-size="9.5" font-family="monospace">+ Configuration()</text>
+        </svg>`,
+        q: 'Bu "Singleton" sınıf kutusunda kaç kritik UML hatası vardır?',
+        opts: ['Sadece 1 hata: sınıf adı italik olmalıydı', '3 kritik hata: (1) instance public değil private (-) + altı çizili (static) olmalı, (2) getInstance() altı çizili (static) olmalı, (3) Configuration() kurucusu + değil private (-) olmalı!', 'Hiç hata yok, Singleton doğrudur', 'Sadece getInstance() private yapılmalıydı'],
+        ans: 1,
+        exp: '3’ü de sınavda puan kırar! Singleton = (1) - uniqueInstance (private + altı çizili static), (2) + getInstance() (public + altı çizili static), (3) - Constructor() (PRIVATE kurucu!).'
+      }
+    ];
+
+    let bugScore = 0;
+    const bugAnswered = new Set();
+    function renderBugHunt() {
+      const box = document.getElementById('bugHuntList');
+      if (!box) return;
+      box.innerHTML = BUG_HUNT.map((b, idx) => `
+        <div class="scenario-box" id="bh-${idx}" style="margin-bottom:0">
+          <div style="font-size:0.78rem;color:var(--primary);font-weight:800;margin-bottom:6px">${b.title}</div>
+          <div style="background:var(--svg-bg);border:1px solid var(--border);border-radius:9px;padding:8px;margin-bottom:10px">${b.svg}</div>
+          <div style="font-weight:700;font-size:0.88rem">${b.q}</div>
+          <div class="scenario-opts" style="grid-template-columns:1fr">
+            ${b.opts.map((o, oi) => `<button type="button" class="opt-btn" data-bh="${idx}" data-oi="${oi}" style="font-size:0.81rem">${String.fromCharCode(65 + oi)}) ${o}</button>`).join('')}
+          </div>
+          <div class="bh-fb" style="margin-top:9px;font-size:0.83rem;display:none"></div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bi = parseInt(btn.dataset.bh, 10), oi = parseInt(btn.dataset.oi, 10);
+          if (bugAnswered.has(bi)) return;
+          bugAnswered.add(bi);
+          const item = BUG_HUNT[bi];
+          const wrap = document.getElementById('bh-' + bi);
+          const buttons = wrap.querySelectorAll('.opt-btn');
+          buttons[item.ans].classList.add('correct');
+          const fb = wrap.querySelector('.bh-fb');
+          fb.style.display = 'block';
+          if (oi === item.ans) {
+            bugScore++;
+            fb.innerHTML = `<span class="ok">✓ Tam İsabet!</span> ${item.exp}`;
+          } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = `<span class="no">✕ Dikkat!</span> ${item.exp}`;
+          }
+          document.getElementById('bugScoreBadge').textContent = `Bulunan Hata: ${bugScore} / ${BUG_HUNT.length}`;
+        });
+      });
+    }
+
     // ==================== INTERACTIVE STEP-BY-STEP UML DRAWING STUDIO ====================
     const STUDIO_DATA = {
       usecase: {
