@@ -107,6 +107,30 @@
     .draw-steps-title { font-size: 0.77rem; font-weight: 800; color: var(--success); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
     .draw-steps ol { margin-bottom: 0; font-size: 0.85rem; }
 
+    /* Interactive Step-by-Step UML Drawing Studio */
+    .studio-scenario { background: var(--bg-elev); border: 1px solid var(--primary-border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px 17px; margin-bottom: 14px; font-size: 0.9rem; line-height: 1.75; color: var(--text-muted); }
+    .studio-scenario .s-lbl { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+    .sen-chunk { padding: 2px 5px; border-radius: 6px; transition: all 0.2s; }
+    .sen-chunk.active { background: var(--primary-soft); color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--primary); }
+    .studio-picker { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .studio-d-btn { background: var(--bg-elev); border: 1px solid var(--border-strong); color: var(--text-muted); padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; }
+    .studio-d-btn.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+    .studio-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; margin-bottom: 12px; }
+    .step-pills { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .step-pill { min-width: 30px; height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-soft); color: var(--text-muted); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; justify-content: center; }
+    .step-pill.done { border-color: rgba(74,222,128,0.45); color: var(--success); background: var(--success-soft); }
+    .step-pill.cur { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+    .studio-canvas { background: var(--svg-bg); border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px; margin-bottom: 12px; cursor: zoom-in; }
+    .studio-canvas svg { width: 100%; height: auto; max-height: 440px; display: block; margin: 0 auto; }
+    .ctx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+    .ctx-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; color: var(--text-muted); }
+    .ctx-card h4 { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-weight: 800; }
+    .ctx-card.c-what h4 { color: var(--primary); }
+    .ctx-card.c-why h4 { color: var(--success); }
+    .ctx-card.c-ctx h4 { color: var(--accent); }
+    .ctx-card.c-trap { border-left: 3px solid var(--danger); background: var(--danger-soft); color: var(--text); }
+    .ctx-card.c-trap h4 { color: var(--danger); }
+
     /* Lightbox Modal */
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
     .lightbox.open { display: flex; }
@@ -205,8 +229,48 @@
       <button class="tab-btn" data-tab="trainer">🎯 Sınav Simülatörü (10+15)</button>
     </nav>
 
-    <!-- ==================== TAB 0: MASTER UML ARROW & DRAWING ATLAS ==================== -->
+    <!-- ==================== TAB 0: INTERACTIVE STEP-BY-STEP STUDIO + MASTER UML ATLAS ==================== -->
     <section id="tab-atlas" class="tab-content active">
+      <div class="card">
+        <h2>🎬 Adım Adım UML Çizim Atölyesi — Tek Senaryodan 5 Diyagramı Sıfırdan Çiz! <span class="tag kritik">Boş Kâğıttan Sınav Çözümüne</span></h2>
+        <p>Aşağıdaki gerçek sınav tarzı <strong>tek senaryoyu</strong> oku. İstediğin diyagramı seç ve <strong><code>Sonraki Adım ▶</code></strong> butonuna bas: Her adımda <strong>senaryoda hangi cümlenin o çizimi tetiklediği</strong> vurgulanır, yeni eklenen sembol/ok parlak çizilir ve <strong>her bağlamın ne anlama geldiği</strong> altta tek tek açıklanır!</p>
+
+        <div class="studio-scenario" id="studioScenario">
+          <span class="s-lbl">📄 Örnek Sınav Senaryosu — DEÜ Akıllı Kütüphane &amp; Kitap Ödünç Alma Sistemi</span>
+          <span class="sen-chunk" data-s="s1"><strong>[C1]</strong> DEÜ Akıllı Kütüphane Sisteminde öğrenciler ve akademisyenler katalogda kitap arayabilir ve kitap ödünç alabilir.</span>
+          <span class="sen-chunk" data-s="s2"><strong>[C2]</strong> Akademisyenler öğrencilerin tüm yetkilerine sahip olup ek olarak ders rezervi koyabilir; kütüphaneci ise iade işlemlerini onaylar.</span>
+          <span class="sen-chunk" data-s="s3"><strong>[C3]</strong> Kitap ödünç alma işlemi her zaman önce üyenin uygunluğunu ve kopya müsaitliğini doğrulamayı gerektirir.</span>
+          <span class="sen-chunk" data-s="s4"><strong>[C4]</strong> Eğer üyenin gecikmiş kitabı/cezası varsa, ödünç alma sırasında isteğe bağlı olarak harici Üniversite Ödeme Sistemi üzerinden gecikme cezası ödenir.</span>
+          <span class="sen-chunk" data-s="s5"><strong>[C5]</strong> Her kitabın birden fazla fiziksel kopyası vardır (kitap silinirse kopyaları da silinir); her ödünç işlemi bir üye ile bir kopyayı bağlar ve onaylanınca eşzamanlı olarak kopya durumu güncellenir ve e-posta fişi gönderilir.</span>
+          <span class="sen-chunk" data-s="s6"><strong>[C6]</strong> Bir kitap kopyası rafta Müsait iken ödünç alınınca Ödünçte olur; 15 gün geçerse Gecikmiş durumuna düşer; iade edilince sağlamsa Müsait, hasarlıysa Bakımda olur (hurdaysa kayıttan düşülür).</span>
+        </div>
+
+        <div class="studio-picker" id="studioPicker">
+          <button type="button" class="studio-d-btn active" data-diag="usecase">🎭 1. Use Case (6 Adım)</button>
+          <button type="button" class="studio-d-btn" data-diag="classbce">📦 2. Analiz Sınıf &amp; BCE (6 Adım)</button>
+          <button type="button" class="studio-d-btn" data-diag="sequence">🎞️ 3. Sıralama / Sequence (6 Adım)</button>
+          <button type="button" class="studio-d-btn" data-diag="state">🔄 4. Durum Makinesi (5 Adım)</button>
+          <button type="button" class="studio-d-btn" data-diag="activity">🔀 5. Aktivite Diyagramı (5 Adım)</button>
+        </div>
+
+        <div class="studio-bar">
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+            <button type="button" id="stPrev" class="sm">◀ Önceki Adım</button>
+            <div class="step-pills" id="stPills"></div>
+            <button type="button" id="stNext" class="primary sm">Sonraki Adım ▶</button>
+          </div>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+            <span id="stCounter" class="src-badge">Adım 1 / 6</span>
+            <button type="button" id="stReset" class="sm">🔁 Baştan</button>
+            <button type="button" id="stZoom" class="sm">🔍 Büyüt</button>
+          </div>
+        </div>
+
+        <div class="studio-canvas" id="studioCanvas"></div>
+
+        <div class="ctx-grid" id="studioContext"></div>
+      </div>
+
       <div class="card">
         <h2>✏️ UML Ok, Çizgi &amp; Sembol Sözlüğü — Sınavda Puan Kaybettirmeyen Tablo <span class="tag kritik">Çizim Sınavının Temeli!</span></h2>
         <p>NYAT sınavlarında puanın büyük kısmı <strong>doğru ok ucunu ve düz/kesikli çizgiyi seçmekten</strong> gider. Boş üçgen ile dolu üçgeni, düz çizgi ile kesikli çizgiyi, dolu baklava ile boş baklavayı asla karıştırma!</p>
@@ -1802,12 +1866,633 @@ context Event
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
       renderScenarios();
+      initStudio();
       const g = document.getElementById('quizGrid');
       g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
       g.querySelectorAll('.toggle-q').forEach(b => b.addEventListener('click', () => { const c = b.closest('.quiz-card'); const r = c.classList.toggle('revealed'); b.textContent = r ? '🙈 Cevabı Gizle' : '👁️ Cevabı Göster'; }));
       document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
       document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
     }
+    // ==================== INTERACTIVE STEP-BY-STEP UML DRAWING STUDIO ====================
+    const STUDIO_DATA = {
+      usecase: {
+        title: '🎭 Use Case Diyagramı — DEÜ Akıllı Kütüphane Sistemi',
+        viewBox: '0 0 840 390',
+        defs: `<defs>
+          <marker id="su-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#e89b3c" stroke-width="1.8"/></marker>
+          <marker id="su-open-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#4ade80" stroke-width="1.8"/></marker>
+          <marker id="su-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><polygon points="11,6 1,1 1,11" fill="var(--svg-bg)" stroke="#4ade80" stroke-width="1.7"/></marker>
+        </defs>`,
+        steps: [
+          {
+            label: '1. Sistem Sınırı',
+            sentences: ['s1'],
+            what: 'Önce kâğıdın ortasına büyük bir dikdörtgen çizip üstüne sistemin adını (<strong>DEÜ Akıllı Kütüphane Sistemi</strong>) yazdık.',
+            source: '<strong>[C1]</strong>: <em>"DEÜ Akıllı Kütüphane Sisteminde..."</em> — Sistemin kapsamını (neyin içeride, neyin dışarıda olduğunu) bu kutu belirler.',
+            context: '<strong>Sistem Sınırı (System Boundary):</strong> İçine <em>yalnızca</em> sistemin sunduğu Use Case ovalleri girer. İnsanlar ve harici sistemler (Aktörler) <strong>DAİMA kutunun dışında</strong> kalır!',
+            trap: '❌ Aktörleri kutunun içine çizmek veya sistem sınırı kutusunu hiç çizmemek en sık puan kırılan ilk hatadır!',
+            svg: `<rect x="175" y="18" width="470" height="352" rx="8" fill="rgba(232,155,60,0.04)" stroke="#e89b3c" stroke-width="2.4"/>
+                  <text x="410" y="42" fill="#e89b3c" font-size="13.5" font-weight="bold" text-anchor="middle">DEÜ Akıllı Kütüphane Sistemi (Sistem Sınırı)</text>`
+          },
+          {
+            label: '2. Aktörler & Genelleme',
+            sentences: ['s1', 's2', 's4'],
+            what: 'Birincil aktörleri sola (<strong>Öğrenci</strong>, <strong>Akademisyen</strong>, <strong>Kütüphaneci</strong>), harici sistemi sağa (<strong>«actor» Ödeme Sistemi</strong>) yerleştirdik ve <code>Akademisyen ──▷ Öğrenci</code> genelleme okunu çizdik.',
+            source: '<strong>[C1, C2, C4]</strong>: <em>"öğrenciler ve akademisyenler..."</em>, <em>"Akademisyenler öğrencilerin tüm yetkilerine sahip..."</em>, <em>"kütüphaneci..."</em>, <em>"harici Üniversite Ödeme Sistemi"</em>.',
+            context: '<strong>Birincil Aktör (Sol):</strong> Sistemi başlatıp hedef elde eden roller. <strong>İkincil Aktör (Sağ):</strong> Sistemin yardım aldığı harici sistemler (kutu + <code>«actor»</code>). <strong>Aktör Genelleme (Düz + Boş Üçgen ──▷):</strong> Alt aktör üst aktörün tüm Use Case’lerini miras alır!',
+            trap: '❌ Akademisyen’den tekrar "Kitap Ara" ve "Ödünç Al"a ayrı çizgi çekme — <code>Akademisyen ──▷ Öğrenci</code> oku zaten miras aldığını gösterir!',
+            svg: `<!-- Ogrenci -->
+                  <g stroke="#f2f1ed" stroke-width="1.8" fill="none">
+                    <circle cx="62" cy="72" r="11"/><line x1="62" y1="83" x2="62" y2="112"/>
+                    <line x1="46" y1="94" x2="78" y2="94"/><line x1="62" y1="112" x2="48" y2="132"/><line x1="62" y1="112" x2="76" y2="132"/>
+                  </g>
+                  <text x="62" y="148" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Öğrenci</text>
+                  <!-- Akademisyen -->
+                  <g stroke="#4ade80" stroke-width="1.8" fill="none">
+                    <circle cx="62" cy="206" r="11"/><line x1="62" y1="217" x2="62" y2="244"/>
+                    <line x1="46" y1="227" x2="78" y2="227"/><line x1="62" y1="244" x2="48" y2="264"/><line x1="62" y1="244" x2="76" y2="264"/>
+                  </g>
+                  <text x="62" y="280" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">Akademisyen</text>
+                  <line x1="62" y1="192" x2="62" y2="155" stroke="#4ade80" stroke-width="2" marker-end="url(#su-tri)"/>
+                  <text x="112" y="176" fill="#4ade80" font-size="9" font-family="monospace">Genelleme</text>
+                  <!-- Kutuphaneci -->
+                  <g stroke="#d4a373" stroke-width="1.8" fill="none">
+                    <circle cx="62" cy="308" r="10"/><line x1="62" y1="318" x2="62" y2="342"/>
+                    <line x1="48" y1="327" x2="76" y2="327"/><line x1="62" y1="342" x2="50" y2="358"/><line x1="62" y1="342" x2="74" y2="358"/>
+                  </g>
+                  <text x="62" y="374" fill="#d4a373" font-size="10.5" font-weight="bold" text-anchor="middle">Kütüphaneci</text>
+                  <!-- Dis Sistem: Odeme Sistemi -->
+                  <rect x="684" y="176" width="136" height="50" rx="4" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="752" y="195" fill="#e89b3c" font-size="9.5" text-anchor="middle" font-family="monospace">«actor»</text>
+                  <text x="752" y="213" fill="#f2f1ed" font-size="10.5" font-weight="bold" text-anchor="middle">Ödeme Sistemi</text>`
+          },
+          {
+            label: '3. Ana Use Case’ler',
+            sentences: ['s1', 's2'],
+            what: 'Metindeki temel kullanıcı hedeflerini <strong>fiil + nesne</strong> olarak ovallerin içine yazdık (<code>Kitap Ara</code>, <code>Kitap Ödünç Al</code>, <code>Ders Rezervi Koy</code>, <code>İade Onayla</code>) ve aktörlere <strong>oksuz düz çizgilerle</strong> bağladık.',
+            source: '<strong>[C1, C2]</strong>: <em>"kitap arayabilir"</em>, <em>"kitap ödünç alabilir"</em>, <em>"ders rezervi koyabilir"</em>, <em>"iade işlemlerini onaylar"</em>.',
+            context: '<strong>Use Case Ovali:</strong> Kullanıcının sistemden tek başına elde ettiği anlamlı değeri temsil eder. <strong>İletişim Çizgisi (Association):</strong> Aktör ile Use Case arasındaki düz çizgide <strong>ok ucu YOKTUR</strong>!',
+            trap: '❌ "Giriş butonuna bas" veya "ISBN yaz" gibi minik ekran adımlarını Use Case yapma — onlar akışın iç adımlarıdır (Aktivite/Sekans’a gider!).',
+            svg: `<ellipse cx="305" cy="84" rx="78" ry="22" fill="var(--svg-box)" stroke="#d4a373" stroke-width="1.8"/>
+                  <text x="305" y="88" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Kitap Ara</text>
+
+                  <ellipse cx="305" cy="156" rx="92" ry="36" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="305" y="145" fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">Kitap Ödünç Al</text>
+                  <line x1="220" y1="153" x2="390" y2="153" stroke="#e89b3c" stroke-opacity="0.45"/>
+                  <text x="305" y="166" fill="#d4a373" font-size="9" font-weight="bold" text-anchor="middle">extension points</text>
+                  <text x="305" y="179" fill="#a6a5a0" font-size="9" font-family="monospace" text-anchor="middle">cezaOdeme</text>
+
+                  <ellipse cx="305" cy="242" rx="84" ry="22" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.8"/>
+                  <text x="305" y="246" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Ders Rezervi Koy</text>
+
+                  <ellipse cx="305" cy="330" rx="82" ry="22" fill="var(--svg-box)" stroke="#d4a373" stroke-width="1.8"/>
+                  <text x="305" y="334" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">İade Onayla</text>
+
+                  <line x1="82" y1="94" x2="227" y2="84" stroke="#f2f1ed" stroke-width="1.6"/>
+                  <line x1="82" y1="102" x2="213" y2="152" stroke="#f2f1ed" stroke-width="1.6"/>
+                  <line x1="82" y1="232" x2="221" y2="242" stroke="#4ade80" stroke-width="1.6"/>
+                  <line x1="82" y1="330" x2="223" y2="330" stroke="#d4a373" stroke-width="1.6"/>`
+          },
+          {
+            label: '4. «include» (Zorunlu)',
+            sentences: ['s3'],
+            what: '<code>Uygunluk Doğrula</code> alt Use Case’ini ekledik ve <strong>Ana Use Case’ten (Kitap Ödünç Al) → Alt Use Case’e (Uygunluk Doğrula)</strong> kesikli açık okla <code>«include»</code> bağladık.',
+            source: '<strong>[C3]</strong>: <em>"...<strong>her zaman önce</strong> üyenin uygunluğunu ve kopya müsaitliğini doğrulamayı <strong>gerektirir</strong>."</em> → "Her zaman / zorunlu / mutlaka" anahtar kelimeleri = <code>«include»</code>!',
+            context: '<strong>«include» İlişkisi:</strong> Ana işlem, dahil edilen işlem olmadan <em>tamamlanamaz</em>. Kesikli açık ok (<code>- - &gt;</code>) daima <strong>Ana → Dahil Edilen</strong> yönünde çizilir!',
+            trap: '❌ «include» okunu ters çizme! Okun ucunda her zaman "çağrılan zorunlu alt görev" bulunur.',
+            svg: `<ellipse cx="545" cy="100" rx="84" ry="24" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2.2"/>
+                  <text x="545" y="104" fill="#e89b3c" font-size="11" font-weight="bold" text-anchor="middle">Uygunluk Doğrula</text>
+                  <line x1="393" y1="142" x2="465" y2="108" stroke="#e89b3c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#su-open)"/>
+                  <text x="424" y="116" fill="#e89b3c" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">«include»</text>`
+          },
+          {
+            label: '5. «extend» (Koşullu)',
+            sentences: ['s4'],
+            what: '<code>Ceza Öde</code> Use Case’ini çizdik; <strong>Ek Davranıştan (Ceza Öde) → Ana Use Case’e (Kitap Ödünç Al)</strong> kesikli okla <code>«extend»</code> bağladık, koşul notu ekledik ve dış <code>Ödeme Sistemi</code>’ne bağladık!',
+            source: '<strong>[C4]</strong>: <em>"<strong>Eğer</strong> üyenin gecikmiş kitabı/cezası varsa, <strong>isteğe bağlı</strong> olarak harici Ödeme Sistemi üzerinden ceza ödenir."</em> → "Eğer / isteğe bağlı / bazen" = <code>«extend»</code>!',
+            context: '<strong>«extend» İlişkisi:</strong> Ana Use Case tek başına tam çalışır; sadece belli koşulda (<code>Condition {gecikme &gt; 0}</code>) belirlenen <code>extension point</code> noktasında ek akış devreye girer. <strong>Ok yönü «include»’un TAM TERSİDİR (Ek → Ana)!</strong>',
+            trap: '❌ En çok puan kırdıran hata: <code>Kitap Ödünç Al --«extend»--> Ceza Öde</code> YANLIŞTIR! Doğrusu: <code>Ceza Öde --«extend»--> Kitap Ödünç Al</code>!',
+            svg: `<ellipse cx="545" cy="202" rx="76" ry="24" fill="var(--svg-box)" stroke="#4ade80" stroke-width="2.2"/>
+                  <text x="545" y="206" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">Ceza Öde</text>
+                  <line x1="471" y1="196" x2="395" y2="170" stroke="#4ade80" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#su-open-g)"/>
+                  <text x="442" y="176" fill="#4ade80" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">«extend»</text>
+                  <line x1="621" y1="202" x2="684" y2="202" stroke="#e89b3c" stroke-width="1.8"/>
+                  <path d="M442,256 L618,256 L628,266 L628,302 L442,302 Z" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.4"/>
+                  <text x="450" y="274" fill="#4ade80" font-size="9.5" font-family="monospace">Condition {gecikme &gt; 0}</text>
+                  <text x="450" y="292" fill="#a6a5a0" font-size="9.5" font-family="monospace">ext. point: cezaOdeme</text>
+                  <line x1="468" y1="256" x2="438" y2="188" stroke="#4ade80" stroke-dasharray="4 3"/>`
+          },
+          {
+            label: '6. Final Kontrolü ✓',
+            sentences: ['s1', 's2', 's3', 's4'],
+            what: 'Diyagram tamamlandı! Sınav kâğıdını teslim etmeden önce 5 maddelik son kontrolü yapıyoruz.',
+            source: 'Tüm <strong>[C1–C4]</strong> cümleleri eksiksiz kapsandı; dış ödeme sistemi yalnızca ilgili Use Case’e (<code>Ceza Öde</code>) bağlandı.',
+            context: '<strong>5’li Sınav Puan Kontrol Listesi:</strong> ✓ Sistem sınırı var · ✓ Birincil aktörler solda, dış sistem sağda · ✓ Aktör–UC arası oksuz · ✓ <code>«include»</code> Ana→Alt · ✓ <code>«extend»</code> Ek→Ana + koşul notu + <code>extension points</code>!',
+            trap: '✓ Şimdi diğer 4 diyagram sekmesinden (Sınıf/BCE, Sıralama, Durum Makinesi, Aktivite) aynı senaryonun devamını adım adım izle!',
+            svg: `<rect x="442" y="320" width="186" height="36" rx="8" fill="rgba(74,222,128,0.14)" stroke="#4ade80" stroke-width="1.6"/>
+                  <text x="535" y="342" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">✓ Tam Puanlık Use Case!</text>`
+          }
+        ]
+      },
+
+      classbce: {
+        title: '📦 Analiz Sınıf &amp; BCE Diyagramı — Adım Adım Çıkarım',
+        viewBox: '0 0 840 390',
+        defs: `<defs>
+          <marker id="sc-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><polygon points="11,6 1,1 1,11" fill="var(--svg-bg)" stroke="#4ade80" stroke-width="1.7"/></marker>
+          <marker id="sc-nav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#e89b3c" stroke-width="1.8"/></marker>
+        </defs>`,
+        steps: [
+          {
+            label: '1. İsim Analizi (Varlıklar)',
+            sentences: ['s1', 's5'],
+            what: 'Metindeki isimleri tarayıp <strong>kendi kimliği ve verisi olan kalıcı varlıkları (<code>«entity»</code>)</strong> ayırdık: <code>Üye</code>, <code>Kitap</code>, <code>Kopya</code>, <code>Ödünç</code>.',
+            source: '<strong>[C1, C5]</strong>: <em>"öğrenciler/akademisyenler (Üye)"</em>, <em>"kitap"</em>, <em>"fiziksel kopya"</em>, <em>"ödünç işlemi"</em>.',
+            context: '<strong>Sınıf mı, Nitelik mi?</strong> Tekil bir değer (<code>isbn</code>, <code>ad</code>, <code>tarih</code>) niteliktir; kendi başına yaşam döngüsü veya ilişkisi olan kavram (<code>Kopya</code>, <code>Ödünç</code>) <strong>Sınıf</strong>tır!',
+            trap: '❌ "Kütüphane Sistemi"ni sınıf olarak çizme (o sistemin kendisidir!). "Ödünç Tarihi"ni ayrı sınıf yapma (o <code>Ödünç</code> sınıfının niteliğidir!).',
+            svg: `<rect x="44" y="130" width="146" height="92" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="117" y="148" fill="#e89b3c" font-size="9" text-anchor="middle" font-family="monospace">«entity»</text>
+                  <text x="117" y="164" fill="#f2f1ed" font-size="11.5" font-weight="bold" font-style="italic" text-anchor="middle">Üye {abstract}</text>
+                  <line x1="44" y1="171" x2="190" y2="171" stroke="#e89b3c"/>
+                  <text x="52" y="187" fill="#a6a5a0" font-size="9.2" font-family="monospace">- uyeNo: String</text>
+                  <text x="52" y="201" fill="#a6a5a0" font-size="9.2" font-family="monospace">- adSoyad: String</text>
+
+                  <rect x="272" y="130" width="154" height="92" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="349" y="148" fill="#e89b3c" font-size="9" text-anchor="middle" font-family="monospace">«entity»</text>
+                  <text x="349" y="164" fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">Ödünç</text>
+                  <line x1="272" y1="171" x2="426" y2="171" stroke="#e89b3c"/>
+                  <text x="280" y="187" fill="#a6a5a0" font-size="9.2" font-family="monospace">- alisTarihi: Date</text>
+                  <text x="280" y="201" fill="#a6a5a0" font-size="9.2" font-family="monospace">- iadeTarihi: Date</text>
+
+                  <rect x="504" y="130" width="136" height="92" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="572" y="148" fill="#e89b3c" font-size="9" text-anchor="middle" font-family="monospace">«entity»</text>
+                  <text x="572" y="164" fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">Kopya</text>
+                  <line x1="504" y1="171" x2="640" y2="171" stroke="#e89b3c"/>
+                  <text x="512" y="187" fill="#a6a5a0" font-size="9.2" font-family="monospace">- barkod: String</text>
+                  <text x="512" y="201" fill="#a6a5a0" font-size="9.2" font-family="monospace">- durum: Durum</text>
+
+                  <rect x="698" y="130" width="126" height="92" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="761" y="148" fill="#e89b3c" font-size="9" text-anchor="middle" font-family="monospace">«entity»</text>
+                  <text x="761" y="164" fill="#f2f1ed" font-size="11.5" font-weight="bold" text-anchor="middle">Kitap</text>
+                  <line x1="698" y1="171" x2="824" y2="171" stroke="#e89b3c"/>
+                  <text x="706" y="187" fill="#a6a5a0" font-size="9.2" font-family="monospace">- isbn: String</text>
+                  <text x="706" y="201" fill="#a6a5a0" font-size="9.2" font-family="monospace">- baslik: String</text>`
+          },
+          {
+            label: '2. BCE Katmanları',
+            sentences: ['s3'],
+            what: '<code>Kitap Ödünç Al</code> Use Case’ini gerçekleştirmek için üst katmana <code>«boundary» ÖdünçUI</code> ve <code>«control» ÖdünçKontrol</code> sınıflarını ekledik.',
+            source: '<strong>[C3]</strong>: Ekran etkileşimi için 1 Sınır (<code>ÖdünçUI</code>), iş akışını koordine etmek için 1 Kontrol (<code>ÖdünçKontrol</code>) eklenir.',
+            context: '<strong>BCE Kuralı:</strong> <code>ÖdünçUI</code> doğrudan <code>Ödünç</code> veya <code>Kopya</code>’ya bağlanmaz! Sınır → Kontrol → Varlık zincirini koruruz.',
+            trap: '❌ Sınır sınıfını doğrudan Varlık sınıfına bağlamak veya bütün iş mantığını UI sınıfının içine yazmak (SRP + BCE ihlali!).',
+            svg: `<rect x="44" y="16" width="150" height="62" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.8"/>
+                  <text x="119" y="34" fill="#4ade80" font-size="9" text-anchor="middle" font-family="monospace">«boundary»</text>
+                  <text x="119" y="50" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">ÖdünçUI</text>
+                  <line x1="44" y1="57" x2="194" y2="57" stroke="#4ade80"/>
+                  <text x="52" y="71" fill="#4ade80" font-size="8.8" font-family="monospace">+ oduncFormGoster()</text>
+
+                  <rect x="272" y="16" width="154" height="62" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.8"/>
+                  <text x="349" y="34" fill="#4ade80" font-size="9" text-anchor="middle" font-family="monospace">«control»</text>
+                  <text x="349" y="50" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">ÖdünçKontrol</text>
+                  <line x1="272" y1="57" x2="426" y2="57" stroke="#4ade80"/>
+                  <text x="280" y="71" fill="#4ade80" font-size="8.8" font-family="monospace">+ oduncAl(u, k)</text>
+
+                  <line x1="194" y1="47" x2="270" y2="47" stroke="#4ade80" stroke-width="1.8" marker-end="url(#sc-nav)"/>
+                  <line x1="349" y1="78" x2="349" y2="128" stroke="#4ade80" stroke-width="1.8" marker-end="url(#sc-nav)"/>
+                  <line x1="426" y1="62" x2="540" y2="128" stroke="#4ade80" stroke-width="1.6" marker-end="url(#sc-nav)"/>`
+          },
+          {
+            label: '3. İlişki, Çokluk & ◆',
+            sentences: ['s5'],
+            what: 'Varlıklar arasına ilişkileri, çoklukları ve <strong>Kompozisyon (◆)</strong> baklavasını koyduk: <code>Kitap (1) ◆—— (1..*) Kopya</code>, <code>Üye (1) —— (0..*) Ödünç</code>, <code>Kopya (1) —— (0..*) Ödünç</code>.',
+            source: '<strong>[C5]</strong>: <em>"Her kitabın birden fazla fiziksel kopyası vardır (kitap silinirse kopyaları da silinir); her ödünç işlemi bir üye ile bir kopyayı bağlar."</em>',
+            context: '<strong>Dolu Baklava ◆ (Kompozisyon):</strong> Bütün tarafına (<code>Kitap</code>) konur! "Kitap silinirse kopyası yaşayabilir mi? Hayır!" → Kompozisyon! <strong>Çokluk okuma:</strong> 1 Üyenin 0 veya daha çok (<code>0..*</code>) ödüncü vardır; 1 Ödünç tam 1 (<code>1</code>) Üyeye aittir.',
+            trap: '❌ Baklavayı parça tarafına (<code>Kopya</code>’ya) çizmek çok sık yapılan hatadır — baklava <strong>DAİMA BÜTÜN</strong> tarafında durur!',
+            svg: `<line x1="190" y1="176" x2="272" y2="176" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="198" y="168" fill="#4ade80" font-size="10" font-family="monospace">1</text>
+                  <text x="242" y="168" fill="#4ade80" font-size="10" font-family="monospace">0..*</text>
+                  <text x="231" y="191" fill="#a6a5a0" font-size="8.5" text-anchor="middle">yapar ▸</text>
+
+                  <line x1="426" y1="176" x2="504" y2="176" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="434" y="168" fill="#4ade80" font-size="10" font-family="monospace">0..*</text>
+                  <text x="490" y="168" fill="#4ade80" font-size="10" font-family="monospace">1</text>
+
+                  <polygon points="698,176 686,169 674,176 686,183" fill="#f87171" stroke="#f87171" stroke-width="1.8"/>
+                  <line x1="674" y1="176" x2="640" y2="176" stroke="#f87171" stroke-width="2.2"/>
+                  <text x="684" y="164" fill="#f87171" font-size="10" font-family="monospace">1</text>
+                  <text x="644" y="164" fill="#f87171" font-size="10" font-family="monospace">1..*</text>
+                  <text x="668" y="198" fill="#f87171" font-size="8.5" font-weight="bold" text-anchor="middle">Kompozisyon ◆</text>`
+          },
+          {
+            label: '4. Kalıtım / Genelleme',
+            sentences: ['s2'],
+            what: '<code>Öğrenci</code> ve <code>Akademisyen</code> alt sınıflarını <strong>düz çizgi + boş üçgen (──▷)</strong> ile soyut <code>Üye {abstract}</code> üst sınıfına bağladık.',
+            source: '<strong>[C2]</strong>: <em>"Akademisyenler öğrencilerin tüm yetkilerine sahip olup ek olarak ders rezervi koyabilir."</em> → Ortak özellikler (<code>uyeNo, adSoyad</code>) üst sınıfta toplanır!',
+            context: '<strong>Genelleme (is-a):</strong> "Öğrenci bir Üye midir? Evet!" "Akademisyen bir Üye midir? Evet!" İkisi de <code>Üye — Ödünç</code> ilişkisini otomatik miras alır.',
+            trap: '❌ Boş üçgeni ters (üstten alta) çizme — ok ucu <strong>DAİMA ÜST SINIFA</strong> (<code>Üye</code>) bakar!',
+            svg: `<line x1="117" y1="254" x2="117" y2="224" stroke="#4ade80" stroke-width="2" marker-end="url(#sc-tri)"/>
+                  <line x1="64" y1="254" x2="188" y2="254" stroke="#4ade80" stroke-width="1.8"/>
+                  <line x1="64" y1="254" x2="64" y2="282" stroke="#4ade80" stroke-width="1.8"/>
+                  <line x1="188" y1="254" x2="188" y2="282" stroke="#4ade80" stroke-width="1.8"/>
+                  <rect x="14" y="282" width="102" height="62" fill="var(--svg-box)" stroke="#4ade80"/>
+                  <text x="65" y="300" fill="#f2f1ed" font-size="10.5" font-weight="bold" text-anchor="middle">Öğrenci</text>
+                  <line x1="14" y1="307" x2="116" y2="307" stroke="#4ade80"/>
+                  <text x="20" y="323" fill="#a6a5a0" font-size="8.8" font-family="monospace">- limit: int=3</text>
+                  <rect x="130" y="282" width="124" height="62" fill="var(--svg-box)" stroke="#4ade80"/>
+                  <text x="192" y="300" fill="#f2f1ed" font-size="10.5" font-weight="bold" text-anchor="middle">Akademisyen</text>
+                  <line x1="130" y1="307" x2="254" y2="307" stroke="#4ade80"/>
+                  <text x="136" y="323" fill="#a6a5a0" font-size="8.8" font-family="monospace">- limit: int=10</text>
+                  <text x="136" y="337" fill="#4ade80" font-size="8.8" font-family="monospace">+ rezervKoy()</text>`
+          },
+          {
+            label: '5. Metotlar (GRASP!)',
+            sentences: ['s3', 's5'],
+            what: '<strong>Information Expert (GRASP)</strong> kuralıyla her sınıfın alt bölmesine kendi verisi üzerindeki işlemleri yazdık: <code>Üye.cezaVarMi()</code>, <code>Kopya.musaitMi()</code>, <code>Kopya.durumYap()</code>.',
+            source: '<strong>[C3, C5]</strong>: Müsaitliği <code>Kopya</code> bilir (<code>durum</code> onda!), cezayı <code>Üye</code> bilir — işi bilgiye sahip olana verdik!',
+            context: '<strong>Sınıf Diyagramı ↔ Sıralama Diyagramı Tutarlılığı:</strong> Birazdan Sıralama diyagramında <code>k:Kopya</code>’ya gönderdiğimiz <code>musaitMi()</code> mesajı burada metot olarak <em>mutlaka</em> yer almalıdır!',
+            trap: '❌ Kopyanın müsait olup olmadığını <code>ÖdünçUI</code>’da hesaplamak (Low Cohesion + Information Expert ihlali!).',
+            svg: `<line x1="44" y1="208" x2="190" y2="208" stroke="#e89b3c" stroke-opacity="0.6"/>
+                  <text x="52" y="220" fill="#4ade80" font-size="8.8" font-family="monospace">+ cezaVarMi(): bool</text>
+                  <line x1="504" y1="208" x2="640" y2="208" stroke="#e89b3c" stroke-opacity="0.6"/>
+                  <text x="512" y="220" fill="#4ade80" font-size="8.8" font-family="monospace">+ musaitMi(): bool</text>`
+          },
+          {
+            label: '6. Dış Arayüz (DIP!)',
+            sentences: ['s4'],
+            what: 'Harici ödeme sistemine doğrudan bağlanmak yerine <strong><code>«interface» ÖdemeServisi</code></strong> + <strong><code>ÜniÖdemeAdaptörü</code></strong> (Adapter + DIP) ekledik!',
+            source: '<strong>[C4]</strong>: <em>"harici Üniversite Ödeme Sistemi üzerinden gecikme cezası ödenir."</em>',
+            context: '<strong>Gerçekleştirme (Kesikli + Boş Üçgen ···▷):</strong> <code>ÜniÖdemeAdaptörü</code> sınıfı <code>ÖdemeServisi</code> arayüzünü uygular. Yarın banka değişirse <code>ÖdünçKontrol</code>’e tek satır dokunulmaz!',
+            trap: '✓ Analiz → Tasarım → SOLID/Adapter köprüsü tek çizimde tam puanla tamamlandı!',
+            svg: `<rect x="520" y="16" width="166" height="58" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.8"/>
+                  <text x="603" y="32" fill="#4ade80" font-size="8.8" text-anchor="middle" font-family="monospace">«interface»</text>
+                  <text x="603" y="47" fill="#f2f1ed" font-size="10.5" font-weight="bold" text-anchor="middle">ÖdemeServisi</text>
+                  <line x1="520" y1="53" x2="686" y2="53" stroke="#4ade80"/>
+                  <text x="528" y="67" fill="#4ade80" font-size="8.8" font-family="monospace">+ cezaOde(tutar)</text>
+                  <line x1="426" y1="45" x2="518" y2="45" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sc-nav)"/>
+
+                  <rect x="698" y="282" width="130" height="56" fill="var(--svg-box)" stroke="#d4a373"/>
+                  <text x="763" y="302" fill="#f2f1ed" font-size="9.5" font-weight="bold" text-anchor="middle">ÜniÖdemeAdaptörü</text>
+                  <line x1="698" y1="310" x2="828" y2="310" stroke="#d4a373"/>
+                  <text x="704" y="327" fill="#4ade80" font-size="8.5" font-family="monospace">+ cezaOde(tutar)</text>
+                  <path d="M763,282 L763,92 L603,92 L603,76" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#sc-tri)"/>`
+          }
+        ]
+      },
+
+      sequence: {
+        title: '🎞️ Sıralama (Sequence) Diyagramı — Kitap Ödünç Al',
+        viewBox: '0 0 840 420',
+        defs: `<defs>
+          <marker id="sq-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="9,5 1,1 1,9" fill="#e89b3c"/></marker>
+          <marker id="sq-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#a6a5a0" stroke-width="1.8"/></marker>
+          <marker id="sq-cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#4ade80" stroke-width="1.8"/></marker>
+        </defs>`,
+        steps: [
+          {
+            label: '1. Çerçeve & Yaşam Çizgisi',
+            sentences: ['s1', 's3'],
+            what: '<code>sd Kitap Ödünç Al</code> çerçevesini çizdik ve katılımcıları soldan sağa yerleştirdik: <code>:Öğrenci</code> → <code>:ÖdünçUI</code> → <code>:ÖdünçKontrol</code> → <code>k:Kopya</code> → <code>:ÖdemeServisi</code>.',
+            source: '<strong>[C1, C3, C4]</strong>: Sıra daima <strong>Aktör → Boundary → Control → Entity → Dış Sistem</strong> düzenindedir!',
+            context: '<strong>Yaşam Çizgisi (Lifeline):</strong> Nesne kutusunun adı <u>altı çizili</u> yazılır (<code>k : Kopya</code>) ve aşağı inen kesikli dikey çizgi <strong>zamanın aşağı doğru aktığını</strong> gösterir.',
+            trap: '❌ Nesne adının başına <code>:</code> koymayı veya altını çizmeyi unutma (sınıf değil, çalışan <em>nesne</em> gösteriyoruz!).',
+            svg: `<rect x="8" y="8" width="824" height="402" rx="6" fill="none" stroke="#3d3d44" stroke-width="1.8"/>
+                  <path d="M8,8 L225,8 L225,28 L210,36 L8,36 Z" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.6"/>
+                  <text x="16" y="26" fill="#e89b3c" font-size="11" font-weight="bold" font-family="monospace">sd Kitap Ödünç Al</text>
+                  <g font-family="monospace" font-size="10" text-anchor="middle">
+                    <circle cx="58" cy="54" r="7" fill="none" stroke="#f2f1ed" stroke-width="1.6"/>
+                    <line x1="58" y1="61" x2="58" y2="78" stroke="#f2f1ed" stroke-width="1.6"/>
+                    <line x1="48" y1="68" x2="68" y2="68" stroke="#f2f1ed" stroke-width="1.6"/>
+                    <line x1="58" y1="78" x2="49" y2="90" stroke="#f2f1ed" stroke-width="1.6"/>
+                    <line x1="58" y1="78" x2="67" y2="90" stroke="#f2f1ed" stroke-width="1.6"/>
+                    <text x="58" y="103" fill="#f2f1ed">:Öğrenci</text>
+
+                    <rect x="132" y="50" width="96" height="28" rx="4" fill="var(--svg-box)" stroke="#e89b3c"/><text x="180" y="68" fill="#f2f1ed" text-decoration="underline">:ÖdünçUI</text>
+                    <rect x="278" y="50" width="116" height="28" rx="4" fill="var(--svg-box)" stroke="#4ade80"/><text x="336" y="68" fill="#4ade80" text-decoration="underline">:ÖdünçKontrol</text>
+                    <rect x="454" y="50" width="92" height="28" rx="4" fill="var(--svg-box)" stroke="#d4a373"/><text x="500" y="68" fill="#f2f1ed" text-decoration="underline">k : Kopya</text>
+                    <rect x="706" y="50" width="112" height="28" rx="4" fill="var(--svg-box)" stroke="#f59e0b"/><text x="762" y="68" fill="#f59e0b" text-decoration="underline">:ÖdemeServisi</text>
+                  </g>
+                  <g stroke="#555" stroke-width="1.3" stroke-dasharray="5 5">
+                    <line x1="58" y1="108" x2="58" y2="398"/><line x1="180" y1="78" x2="180" y2="398"/>
+                    <line x1="336" y1="78" x2="336" y2="398"/><line x1="500" y1="78" x2="500" y2="398"/><line x1="762" y1="78" x2="762" y2="398"/>
+                  </g>`
+          },
+          {
+            label: '2. Başlatan Mesajlar',
+            sentences: ['s1'],
+            what: 'Öğrenci ekrana <code>oduncIste(k)</code> gönderir, ekran da kontrole <code>oduncAl(u, k)</code> eşzamanlı çağrısı yapar (dolu üçgen ok + yürütme çubuğu!).',
+            source: '<strong>[C1]</strong>: İşlemi başlatan aktör önce <strong>Boundary</strong>’ye, Boundary de <strong>Control</strong>’e mesaj iletir.',
+            context: '<strong>Yürütme Çubuğu (Activation Bar):</strong> Nesnenin o an aktif olarak bir metodu çalıştırdığı süreyi gösterir. <strong>Dolu Üçgen (──▶):</strong> Eşzamanlı çağrı (cevap bekler).',
+            trap: '❌ Aktörden direkt <code>k:Kopya</code>’ya ok çekme (BCE kuralı burada da geçerlidir!).',
+            svg: `<rect x="175" y="116" width="10" height="266" fill="#e89b3c" opacity="0.35" stroke="#e89b3c"/>
+                  <rect x="331" y="132" width="10" height="236" fill="#4ade80" opacity="0.35" stroke="#4ade80"/>
+                  <line x1="58" y1="120" x2="173" y2="120" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sq-sync)"/>
+                  <text x="116" y="114" fill="#e89b3c" font-size="9.5" font-family="monospace" text-anchor="middle">oduncIste(k)</text>
+                  <line x1="185" y1="138" x2="329" y2="138" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sq-sync)"/>
+                  <text x="257" y="132" fill="#e89b3c" font-size="9.5" font-family="monospace" text-anchor="middle">oduncAl(u, k)</text>`
+          },
+          {
+            label: '3. Müsaitlik & Dönüş',
+            sentences: ['s3'],
+            what: '<code>:ÖdünçKontrol</code>, <code>k:Kopya</code>’ya <code>musaitMi()</code> sorar ve <strong>kesikli açık okla (<code>- - &gt;</code>)</strong> <code>true</code> cevabını alır.',
+            source: '<strong>[C3]</strong>: <em>"her zaman önce üyenin uygunluğunu ve kopya müsaitliğini doğrulamayı gerektirir."</em>',
+            context: '<strong>Dönüş Mesajı (Return):</strong> Kesikli çizgi + açık ok ile çağırana döner. Üstüne dönen değerin adı (<code>true</code>) yazılır.',
+            trap: '❌ Dönüş okunu düz çizgi ve dolu üçgenle çizme — düz dolu üçgen yeni metot çağrısı demektir!',
+            svg: `<rect x="495" y="154" width="10" height="32" fill="#d4a373" opacity="0.45" stroke="#d4a373"/>
+                  <line x1="341" y1="158" x2="493" y2="158" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sq-sync)"/>
+                  <text x="417" y="152" fill="#d4a373" font-size="9.5" font-family="monospace" text-anchor="middle">musaitMi()</text>
+                  <line x1="493" y1="182" x2="341" y2="182" stroke="#a6a5a0" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#sq-ret)"/>
+                  <text x="417" y="177" fill="#a6a5a0" font-size="9.2" font-family="monospace" text-anchor="middle">true</text>`
+          },
+          {
+            label: '4. opt [ceza > 0]',
+            sentences: ['s4'],
+            what: 'Koşullu ceza ödemesi için <strong><code>opt</code> birleşik parçası</strong> çizdik ve içine <code>[u.ceza &gt; 0]</code> koşuluyla <code>cezaOde(tutar)</code> mesajını koyduk!',
+            source: '<strong>[C4]</strong>: <em>"Eğer üyenin gecikmiş kitabı/cezası varsa, isteğe bağlı olarak Ödeme Sistemi üzerinden ceza ödenir."</em>',
+            context: '<strong><code>opt</code> vs. <code>alt</code>:</strong> Tek dallı "eğer varsa yap" → <strong><code>opt</code></strong>! İki/çok dallı "if / else" → <strong><code>alt</code></strong> (kesikli yatay çizgiyle bölünür).',
+            trap: '❌ Koşulu köşeli parantez <code>[ ... ]</code> olmadan yazma — UML’de koruma koşulu (guard) daima köşeli parantez içindedir!',
+            svg: `<rect x="312" y="198" width="496" height="58" rx="4" fill="rgba(245,158,11,0.07)" stroke="#f59e0b" stroke-width="1.5"/>
+                  <path d="M312,198 L350,198 L350,213 L342,218 L312,218 Z" fill="#f59e0b"/>
+                  <text x="329" y="211" fill="#121110" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">opt</text>
+                  <text x="406" y="212" fill="#f59e0b" font-size="9.5" font-weight="bold" font-family="monospace">[u.ceza &gt; 0]</text>
+                  <rect x="757" y="224" width="10" height="24" fill="#f59e0b" opacity="0.45" stroke="#f59e0b"/>
+                  <line x1="341" y1="230" x2="755" y2="230" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sq-sync)"/>
+                  <text x="548" y="225" fill="#f59e0b" font-size="9.5" font-family="monospace" text-anchor="middle">cezaOde(u.ceza)</text>
+                  <line x1="755" y1="246" x2="341" y2="246" stroke="#a6a5a0" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#sq-ret)"/>`
+          },
+          {
+            label: '5. «create» Yeni Nesne',
+            sentences: ['s5'],
+            what: '<code>:ÖdünçKontrol</code> yeni bir <code>o : Ödünç</code> nesnesi oluşturur — kesikli ok doğrudan kutunun <strong>sol kenarına</strong> girer ve yaşam çizgisi oradan aşağı başlar!',
+            source: '<strong>[C5]</strong>: <em>"her ödünç işlemi bir üye ile bir kopyayı bağlar."</em> → Yeni <code>Ödünç</code> kaydı çalışma anında yaratılır!',
+            context: '<strong>Nesne Oluşturma («create»):</strong> Yeni yaratılan nesne diyagramın en üst satırına KONMAZ; tam oluşturulduğu zaman seviyesine çizilir!',
+            trap: '❌ Yeni oluşturulan <code>o:Ödünç</code> kutusunu en tepeye (tüm nesnelerle aynı hizaya) çizmek!',
+            svg: `<line x1="341" y1="286" x2="578" y2="286" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#sq-cr)"/>
+                  <text x="458" y="280" fill="#4ade80" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">«create» new Ödünç(u, k)</text>
+                  <rect x="580" y="272" width="104" height="28" rx="4" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.8"/>
+                  <text x="632" y="290" fill="#4ade80" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle" text-decoration="underline">o : Ödünç</text>
+                  <line x1="632" y1="300" x2="632" y2="392" stroke="#4ade80" stroke-dasharray="4 4"/>`
+          },
+          {
+            label: '6. Güncelle & Bitir ✓',
+            sentences: ['s5'],
+            what: '<code>k:Kopya</code>’ya <code>durumYap(Ödünçte)</code> gönderilir ve <code>:ÖdünçUI</code>’ya <code>onayFisi</code> dönüş okuyla işlem kapanır!',
+            source: '<strong>[C5]</strong>: <em>"onaylanınca kopya durumu güncellenir ve onay fişi döner."</em>',
+            context: '<strong>Son Kontrol:</strong> Bu diyagramdaki her mesaj (<code>musaitMi</code>, <code>durumYap</code>, <code>cezaOde</code>) Sınıf Diyagramındaki ilgili sınıflarda metot olarak tanımlı mı? Evet! <strong>%100 Tutarlı!</strong>',
+            trap: '✓ Eğer bir nesne senaryoda siliniyorsa, yaşam çizgisinin en altına büyük bir <strong>✕</strong> (Object Destruction) koymayı unutma!',
+            svg: `<line x1="341" y1="330" x2="495" y2="330" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sq-sync)"/>
+                  <text x="418" y="324" fill="#d4a373" font-size="9.5" font-family="monospace" text-anchor="middle">durumYap(Ödünçte)</text>
+                  <line x1="329" y1="364" x2="185" y2="364" stroke="#a6a5a0" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#sq-ret)"/>
+                  <text x="257" y="358" fill="#4ade80" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">onayFisi ✓</text>`
+          }
+        ]
+      },
+
+      state: {
+        title: '🔄 Durum Makinesi Diyagramı — Kopya Sınıfının Yaşam Döngüsü',
+        viewBox: '0 0 840 310',
+        defs: `<defs>
+          <marker id="sm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#e89b3c" stroke-width="1.8"/></marker>
+          <marker id="sm-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#4ade80" stroke-width="1.8"/></marker>
+          <marker id="sm-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#f87171" stroke-width="1.8"/></marker>
+        </defs>`,
+        steps: [
+          {
+            label: '1. Başlangıç & İlk Durum',
+            sentences: ['s6'],
+            what: 'Yaşam döngüsü karmaşık olan <strong>tek sınıfı (<code>Kopya</code>)</strong> seçtik; içi dolu daire (<code>●</code>) ile ilk durum <strong><code>Müsait</code></strong> kutusuna (yuvarlak köşeli!) ok çektik.',
+            source: '<strong>[C6]</strong>: <em>"Bir kitap kopyası rafta <strong>Müsait</strong> iken..."</em>',
+            context: '<strong>Durum Kutusu:</strong> Yuvarlak köşeli dikdörtgendir ve adı bir <em>hâl/sıfat</em> olur (<code>Müsait</code>, <code>Ödünçte</code> — fiil değil!). Başlangıç noktası <code>●</code>’dan sadece tek ok çıkar.',
+            trap: '❌ Durum makinesinde birden fazla sınıfı aynı diyagrama çizme — Durum Makinesi <strong>YALNIZCA 1 SINIF</strong> (<code>stm Kopya</code>) içindir!',
+            svg: `<rect x="8" y="8" width="824" height="294" rx="6" fill="none" stroke="#3d3d44" stroke-width="1.6"/>
+                  <path d="M8,8 L156,8 L156,26 L144,34 L8,34 Z" fill="var(--svg-box)" stroke="#e89b3c"/>
+                  <text x="16" y="25" fill="#e89b3c" font-size="10.5" font-weight="bold" font-family="monospace">stm Kopya</text>
+                  <circle cx="38" cy="108" r="9" fill="#e89b3c"/>
+                  <line x1="47" y1="108" x2="88" y2="108" stroke="#e89b3c" stroke-width="2" marker-end="url(#sm-arr)"/>
+                  <rect x="90" y="82" width="114" height="52" rx="14" fill="var(--svg-box)" stroke="#4ade80" stroke-width="2"/>
+                  <text x="147" y="112" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="middle">Müsait</text>`
+          },
+          {
+            label: '2. Olay [Koşul] / Eylem',
+            sentences: ['s6'],
+            what: '<code>Müsait → Ödünçte</code> geçişini standart UML sözdizimiyle yazdık: <strong><code>oduncAl() [uyeUygun] / tarihAta()</code></strong>.',
+            source: '<strong>[C6]</strong>: <em>"...ödünç alınınca <strong>Ödünçte</strong> olur"</em>.',
+            context: '<strong>3 Parçalı Geçiş Etiketi:</strong> <code>olay</code> (ne tetikledi?) · <code>[koşul]</code> (hangi şartta?) · <code>/ eylem</code> (geçerken ne yapılır?). Üçü de isteğe bağlıdır ama sırası ASLA değişmez!',
+            trap: '❌ Eylem ile koşulu karıştırma: Koşul <code>[köşeli parantez]</code>, eylem <code>/ eğik çizgi</code> ile başlar!',
+            svg: `<line x1="204" y1="108" x2="368" y2="108" stroke="#e89b3c" stroke-width="2" marker-end="url(#sm-arr)"/>
+                  <text x="286" y="96" fill="#e89b3c" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">oduncAl() [uyeUygun]</text>
+                  <text x="286" y="122" fill="#a6a5a0" font-size="9" font-family="monospace" text-anchor="middle">/ tarihAta()</text>
+                  <rect x="370" y="82" width="122" height="52" rx="14" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="431" y="112" fill="#f2f1ed" font-size="12" font-weight="bold" text-anchor="middle">Ödünçte</text>`
+          },
+          {
+            label: '3. Zaman Olayı (after)',
+            sentences: ['s6'],
+            what: '15 gün dolunca otomatik tetiklenen <strong>Zaman Olayı (Time Event)</strong> ile <code>Ödünçte → Gecikmiş</code> geçişini ekledik: <code>after(15 gün) / cezaBaslat()</code>.',
+            source: '<strong>[C6]</strong>: <em>"...15 gün geçerse <strong>Gecikmiş</strong> durumuna düşer"</em>.',
+            context: '<strong>Zaman Olayı (<code>after(...)</code>):</strong> Dışarıdan metot çağrısı olmadan geçen süreye bağlı durum değişimini gösterir (süre dolunca <code>entry / uyariGonder()</code> tetiklenebilir!).',
+            trap: '❌ Zaman geçişlerini normal metot gibi yazma — UML’de göreli süre daima <code>after(süre)</code> ile gösterilir!',
+            svg: `<line x1="492" y1="108" x2="656" y2="108" stroke="#f87171" stroke-width="2" marker-end="url(#sm-arr-r)"/>
+                  <text x="574" y="96" fill="#f87171" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">after(15 gün)</text>
+                  <text x="574" y="122" fill="#a6a5a0" font-size="9" font-family="monospace" text-anchor="middle">/ cezaBaslat()</text>
+                  <rect x="658" y="82" width="136" height="52" rx="14" fill="var(--svg-box)" stroke="#f87171" stroke-width="2"/>
+                  <text x="726" y="112" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">Gecikmiş</text>`
+          },
+          {
+            label: '4. Seçim Düğümü (◇)',
+            sentences: ['s6'],
+            what: 'Hem <code>Ödünçte</code> hem <code>Gecikmiş</code> durumundan <code>iadeEt()</code> olayıyla <strong>Seçim Düğümüne (◇)</strong> geldik: <code>[sağlam] → Müsait</code>, <code>[hasarlı] → Bakımda</code>!',
+            source: '<strong>[C6]</strong>: <em>"...iade edilince sağlamsa <strong>Müsait</strong>, hasarlıysa <strong>Bakımda</strong> olur."</em>',
+            context: '<strong>Seçim Düğümü (Choice ◇):</strong> Tek bir olay (<code>iadeEt()</code>) geldiğinde o anki koşula göre farklı hedef durumlara dallanmayı tertemiz gösterir.',
+            trap: '❌ Dallanan okların üstündeki koşulların çakışmamasına ve tüm ihtimalleri kapsamasına dikkat et (<code>[sağlam]</code> / <code>[hasarlı]</code>)!',
+            svg: `<path d="M431,134 L431,196 L486,196" fill="none" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sm-arr)"/>
+                  <path d="M726,134 L726,196 L536,196" fill="none" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sm-arr)"/>
+                  <text x="598" y="188" fill="#d4a373" font-size="9.5" font-family="monospace">iadeEt()</text>
+                  <polygon points="511,176 535,196 511,216 487,196" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="2"/>
+                  <text x="511" y="200" fill="#e89b3c" font-size="10" font-weight="bold" text-anchor="middle">◇</text>
+                  <!-- [saglam] -> Musait -->
+                  <path d="M487,196 L147,196 L147,136" fill="none" stroke="#4ade80" stroke-width="1.8" marker-end="url(#sm-arr-g)"/>
+                  <text x="290" y="189" fill="#4ade80" font-size="9.5" font-weight="bold" font-family="monospace">[sağlam]</text>
+                  <!-- [hasarli] -> Bakimda -->
+                  <line x1="511" y1="216" x2="511" y2="238" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#sm-arr)"/>
+                  <text x="556" y="232" fill="#f59e0b" font-size="9.5" font-weight="bold" font-family="monospace">[hasarlı]</text>
+                  <rect x="448" y="240" width="126" height="44" rx="12" fill="var(--svg-box)" stroke="#f59e0b" stroke-width="2"/>
+                  <text x="511" y="266" fill="#f59e0b" font-size="11.5" font-weight="bold" text-anchor="middle">Bakımda</text>`
+          },
+          {
+            label: '5. Tamir & Son Durum (◉)',
+            sentences: ['s6'],
+            what: '<code>Bakımda</code> durumundan <code>tamirEdildi() → Müsait</code> dönüşünü ve <code>[hurda] / kayittanDus() → ◉</code> <strong>Son Durum (Final State)</strong> düğümünü ekleyerek yaşam döngüsünü kapattık!',
+            source: '<strong>[C6]</strong>: <em>"...(hurdaysa kayıttan düşülür)."</em>',
+            context: '<strong>Son Durum (◉ — İç İçe Daire):</strong> Nesnenin sistemdeki yaşamının tamamen sona erdiğini gösterir. Her durumun en az bir giriş ve (son durum hariç) mantıklı bir çıkışı olmalıdır!',
+            trap: '✓ Başlangıç <code>●</code>, Bitiş <code>◉</code>, olay/koşul/eylem, <code>after()</code> ve <code>◇</code> tam — sınavda tam puanlık Durum Makinesi!',
+            svg: `<path d="M448,262 L116,262 L116,136" fill="none" stroke="#4ade80" stroke-width="1.7" marker-end="url(#sm-arr-g)"/>
+                  <text x="270" y="255" fill="#4ade80" font-size="9.2" font-family="monospace">tamirEdildi()</text>
+                  <line x1="574" y1="262" x2="710" y2="262" stroke="#f87171" stroke-width="1.8" marker-end="url(#sm-arr-r)"/>
+                  <text x="642" y="254" fill="#f87171" font-size="9" font-family="monospace" text-anchor="middle">[hurda] / kayittanDus()</text>
+                  <circle cx="726" cy="262" r="11" fill="none" stroke="#f87171" stroke-width="2"/>
+                  <circle cx="726" cy="262" r="6" fill="#f87171"/>`
+          }
+        ]
+      },
+
+      activity: {
+        title: '🔀 Aktivite Diyagramı — Kulvarlar, Karar &amp; Paralellik',
+        viewBox: '0 0 840 375',
+        defs: `<defs>
+          <marker id="sa-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#e89b3c" stroke-width="1.8"/></marker>
+          <marker id="sa-arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1,1 9,5 1,9" fill="none" stroke="#4ade80" stroke-width="1.8"/></marker>
+        </defs>`,
+        steps: [
+          {
+            label: '1. Kulvarlar (Swimlanes)',
+            sentences: ['s1', 's4'],
+            what: 'Sürece katılan 3 aktör/sistem için 3 dikey <strong>Kulvar (Swimlane)</strong> çizdik: <code>Öğrenci</code> | <code>Kütüphane Sistemi</code> | <code>Ödeme Sistemi</code> ve başlangıç noktası <code>●</code> koyduk.',
+            source: '<strong>[C1, C4]</strong>: Hangi eylemi kimin yaptığını netleştirmek için roller dikey sütunlara ayrılır.',
+            context: '<strong>Kulvar (Partition / Swimlane):</strong> Her aktivite kutusu, o işi yapan rolün sütununa çizilir; ok başka sütuna geçince sorumluluk el değiştirir!',
+            trap: '❌ Bir eylem kutusunu iki kulvarın çizgisi üstüne ortalamak — her kutu net bir kulvarın içinde olmalıdır!',
+            svg: `<rect x="14" y="12" width="210" height="350" fill="none" stroke="#3d3d44" stroke-width="1.5"/>
+                  <rect x="224" y="12" width="376" height="350" fill="none" stroke="#3d3d44" stroke-width="1.5"/>
+                  <rect x="600" y="12" width="226" height="350" fill="none" stroke="#3d3d44" stroke-width="1.5"/>
+                  <line x1="14" y1="42" x2="826" y2="42" stroke="#e89b3c" stroke-width="1.7"/>
+                  <text x="119" y="31" fill="#e89b3c" font-size="11.5" font-weight="bold" text-anchor="middle">Öğrenci</text>
+                  <text x="412" y="31" fill="#e89b3c" font-size="11.5" font-weight="bold" text-anchor="middle">Kütüphane Sistemi</text>
+                  <text x="713" y="31" fill="#e89b3c" font-size="11.5" font-weight="bold" text-anchor="middle">Ödeme Sistemi</text>
+                  <circle cx="119" cy="68" r="9" fill="#e89b3c"/>`
+          },
+          {
+            label: '2. Eylem & Nesne Akışı',
+            sentences: ['s1', 's3'],
+            what: '<code>Kitap Seç</code> (yuvarlak köşeli eylem) → <strong><code>:Talep [Yeni]</code> (keskin köşeli Nesne Akışı!)</strong> → Sistem kulvarında <code>Uygunluk Doğrula</code> adımını bağladık.',
+            source: '<strong>[C1, C3]</strong>: Öğrenci kitabı seçer, talep nesnesi sisteme aktarılır ve sistem uygunluğu doğrular.',
+            context: '<strong>Yuvarlak Kutu vs. Keskin Kutu (week2.pdf):</strong> Yuvarlak köşeli kutu = <strong>Eylem (Action)</strong>; Keskin köşeli kutu = <strong>Nesne (Object Node)</strong> ve altındaki <code>[Yeni]</code> onun durumudur!',
+            trap: '❌ Nesne akışını yuvarlak köşeli eylem kutusu gibi çizme — ikisinin şekli özellikle farklıdır!',
+            svg: `<line x1="119" y1="77" x2="119" y2="100" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sa-arr)"/>
+                  <rect x="48" y="102" width="142" height="34" rx="14" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.8"/>
+                  <text x="119" y="123" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Kitap Seç</text>
+                  <line x1="119" y1="136" x2="119" y2="164" stroke="#4ade80" stroke-width="1.7" marker-end="url(#sa-arr-g)"/>
+                  <rect x="48" y="166" width="142" height="36" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.7"/>
+                  <text x="119" y="182" fill="#4ade80" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">:ÖdünçTalebi</text>
+                  <text x="119" y="196" fill="#a6a5a0" font-size="9" font-family="monospace" text-anchor="middle">[Yeni]</text>
+                  <path d="M190,184 L268,184 L268,84 L322,84" fill="none" stroke="#4ade80" stroke-width="1.7" marker-end="url(#sa-arr-g)"/>
+                  <rect x="324" y="66" width="176" height="36" rx="14" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.8"/>
+                  <text x="412" y="88" fill="#f2f1ed" font-size="11" font-weight="bold" text-anchor="middle">Uygunluk Doğrula</text>`
+          },
+          {
+            label: '3. Karar ◇ & Merge ◇',
+            sentences: ['s4'],
+            what: '<code>Uygunluk Doğrula</code>’dan sonra <strong>Karar (◇)</strong> koyduk: <code>[ceza &gt; 0]</code> ise Ödeme Sistemi kulvarında <code>Ceza Öde</code> çalışır; <code>[ceza == 0]</code> ise direkt <strong>Merge (◇)</strong> noktasına birleşir!',
+            source: '<strong>[C4]</strong>: <em>"Eğer üyenin cezası varsa harici Ödeme Sistemi üzerinden ceza ödenir."</em>',
+            context: '<strong>Karar (Decision ◇) &amp; Birleşme (Merge ◇):</strong> İkisi de baklava şeklindedir. Karar 1 giriş → 2+ çıkış; Merge 2+ alternatif giriş → 1 çıkış (hangisi gelirse devam eder!).',
+            trap: '❌ Alternatif <code>[ceza &gt; 0]</code> ve <code>[ceza == 0]</code> yollarını <strong>Join (kalın çubuk)</strong> ile birleştirme! İkisinin aynı anda gelmesi imkânsız olduğu için akış kilitlenir!',
+            svg: `<line x1="412" y1="102" x2="412" y2="122" stroke="#e89b3c" stroke-width="1.8" marker-end="url(#sa-arr)"/>
+                  <polygon points="412,124 440,144 412,164 384,144" fill="var(--svg-box)" stroke="#d4a373" stroke-width="2"/>
+                  <line x1="440" y1="144" x2="646" y2="144" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#sa-arr)"/>
+                  <text x="526" y="137" fill="#f59e0b" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">[ceza &gt; 0]</text>
+                  <rect x="648" y="126" width="132" height="36" rx="14" fill="var(--svg-box)" stroke="#f59e0b" stroke-width="1.8"/>
+                  <text x="714" y="148" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">Ceza Öde</text>
+                  <!-- Merge diamond -->
+                  <line x1="412" y1="164" x2="412" y2="188" stroke="#4ade80" stroke-width="1.8" marker-end="url(#sa-arr-g)"/>
+                  <text x="360" y="180" fill="#4ade80" font-size="9.2" font-family="monospace">[ceza == 0]</text>
+                  <path d="M714,162 L714,208 L442,208" fill="none" stroke="#f59e0b" stroke-width="1.7" marker-end="url(#sa-arr)"/>
+                  <polygon points="412,190 440,208 412,226 384,208" fill="var(--svg-box)" stroke="#d4a373" stroke-width="2"/>
+                  <text x="358" y="212" fill="#a6a5a0" font-size="8.5" font-family="monospace">Merge</text>`
+          },
+          {
+            label: '4. Fork & Join (Paralel!)',
+            sentences: ['s5'],
+            what: 'Onaydan sonra iki iş <strong>eşzamanlı</strong> yapılacağı için kalın <strong>FORK</strong> çubuğu → paralel iki eylem (<code>Kopyayı Güncelle</code> || <code>E-posta Fişi Gönder</code>) → kalın <strong>JOIN</strong> çubuğu çizdik!',
+            source: '<strong>[C5]</strong>: <em>"...onaylanınca <strong>eşzamanlı olarak</strong> kopya durumu güncellenir ve e-posta fişi gönderilir."</em>',
+            context: '<strong>Fork / Join Çubuğu:</strong> 1 akışı birden çok paralel dala böler (<strong>Fork</strong>) ve tüm paralel dallar bitmeden sonraki adıma geçirmez (<strong>Join</strong>)!',
+            trap: '❌ Paralel adımları sırayla alt alta çizmek yerine kalın Fork/Join çubuklarını kullan — sınavda "eşzamanlı / aynı anda" kelimesini görünce hemen Fork/Join çiz!',
+            svg: `<line x1="412" y1="226" x2="412" y2="244" stroke="#e89b3c" stroke-width="1.8"/>
+                  <rect x="274" y="244" width="276" height="7" rx="2" fill="#e89b3c"/>
+                  <line x1="336" y1="251" x2="336" y2="268" stroke="#e89b3c" stroke-width="1.7" marker-end="url(#sa-arr)"/>
+                  <line x1="488" y1="251" x2="488" y2="268" stroke="#e89b3c" stroke-width="1.7" marker-end="url(#sa-arr)"/>
+                  <rect x="260" y="270" width="144" height="34" rx="14" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.7"/>
+                  <text x="332" y="291" fill="#f2f1ed" font-size="10" font-weight="bold" text-anchor="middle">Kopyayı Güncelle</text>
+                  <rect x="420" y="270" width="148" height="34" rx="14" fill="var(--svg-box)" stroke="#4ade80" stroke-width="1.7"/>
+                  <text x="494" y="291" fill="#f2f1ed" font-size="10" font-weight="bold" text-anchor="middle">E-posta Fişi Gönder</text>
+                  <line x1="336" y1="304" x2="336" y2="320" stroke="#e89b3c" stroke-width="1.7"/>
+                  <line x1="488" y1="304" x2="488" y2="320" stroke="#e89b3c" stroke-width="1.7"/>
+                  <rect x="274" y="320" width="276" height="7" rx="2" fill="#e89b3c"/>`
+          },
+          {
+            label: '5. Bitiş Düğümü (◉) ✓',
+            sentences: ['s5'],
+            what: 'Join çubuğundan çıkan tek oku <strong>Bitiş Düğümüne (◉)</strong> bağlayarak aktivite akışını tamamladık!',
+            source: 'Tüm paralel görevler bitince <code>Kitap Ödünç Al</code> süreci resmen sonlanır.',
+            context: '<strong>Aktivite Sonu (◉):</strong> İç içe iki daire — tüm iş akışının bittiğini gösterir. Başlangıç <code>●</code> ile bitiş <code>◉</code> arasında kopuk ok kalmamalıdır!',
+            trap: '✓ 3 kulvar, Nesne Akışı, Karar/Merge (◇) ve Fork/Join (paralel çubuk) bir arada — eksiksiz Aktivite Diyagramı!',
+            svg: `<line x1="412" y1="327" x2="412" y2="337" stroke="#e89b3c" stroke-width="1.8"/>
+                  <circle cx="412" cy="348" r="10" fill="none" stroke="#4ade80" stroke-width="2"/>
+                  <circle cx="412" cy="348" r="5.5" fill="#4ade80"/>`
+          }
+        ]
+      }
+    };
+
+    let studioDiag = 'usecase';
+    let studioStep = 0;
+
+    function renderStudio() {
+      const D = STUDIO_DATA[studioDiag];
+      const st = D.steps[studioStep];
+      // Highlight matching scenario sentences
+      document.querySelectorAll('#studioScenario .sen-chunk').forEach(el => {
+        el.classList.toggle('active', st.sentences.includes(el.dataset.s));
+      });
+      // Update picker active state
+      document.querySelectorAll('#studioPicker .studio-d-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.diag === studioDiag);
+      });
+      // Step pills
+      const pills = document.getElementById('stPills');
+      pills.innerHTML = D.steps.map((s, i) => `<button type="button" class="step-pill ${i === studioStep ? 'cur' : (i < studioStep ? 'done' : '')}" data-i="${i}" title="${s.label}">${i + 1}</button>`).join('');
+      pills.querySelectorAll('.step-pill').forEach(b => b.addEventListener('click', () => { studioStep = parseInt(b.dataset.i, 10); renderStudio(); }));
+      document.getElementById('stCounter').textContent = `Adım ${studioStep + 1} / ${D.steps.length} · ${st.label}`;
+      document.getElementById('stPrev').disabled = studioStep === 0;
+      document.getElementById('stNext').disabled = studioStep === D.steps.length - 1;
+
+      // Build progressive SVG (previous layers slightly calm, current layer full bright!)
+      const layers = D.steps.slice(0, studioStep + 1).map((layer, idx) => {
+        const isCurrent = idx === studioStep;
+        return `<g opacity="${isCurrent ? '1' : '0.82'}">${layer.svg}</g>`;
+      }).join('');
+      const canvas = document.getElementById('studioCanvas');
+      canvas.innerHTML = `<svg viewBox="${D.viewBox}" xmlns="http://www.w3.org/2000/svg">${D.defs}${layers}</svg>`;
+
+      // Context cards
+      document.getElementById('studioContext').innerHTML = `
+        <div class="ctx-card c-what"><h4>🎯 Adım ${studioStep + 1}: Bu Adımda Ne Çizdik?</h4><p style="margin:0">${st.what}</p></div>
+        <div class="ctx-card c-why"><h4>📖 Senaryodaki Kaynağı</h4><p style="margin:0">${st.source}</p></div>
+        <div class="ctx-card c-ctx"><h4>🧩 Bağlam &amp; Sembol Anlamı</h4><p style="margin:0">${st.context}</p></div>
+        <div class="ctx-card c-trap"><h4>⚠️ Sınavda Puan Kırdıran Hata</h4><p style="margin:0">${st.trap}</p></div>
+      `;
+    }
+
+    function initStudio() {
+      document.querySelectorAll('#studioPicker .studio-d-btn').forEach(b => b.addEventListener('click', () => {
+        studioDiag = b.dataset.diag; studioStep = 0; renderStudio();
+      }));
+      document.getElementById('stPrev').addEventListener('click', () => { if (studioStep > 0) { studioStep--; renderStudio(); } });
+      document.getElementById('stNext').addEventListener('click', () => { const D = STUDIO_DATA[studioDiag]; if (studioStep < D.steps.length - 1) { studioStep++; renderStudio(); } });
+      document.getElementById('stReset').addEventListener('click', () => { studioStep = 0; renderStudio(); });
+      const openStudioLb = () => {
+        const svg = document.querySelector('#studioCanvas svg');
+        if (!svg) return;
+        const D = STUDIO_DATA[studioDiag];
+        document.getElementById('lbTitle').textContent = `${D.title} — Adım ${studioStep + 1}/${D.steps.length}: ${D.steps[studioStep].label}`;
+        const lbBody = document.getElementById('lbBody');
+        lbBody.innerHTML = '';
+        lbBody.appendChild(svg.cloneNode(true));
+        document.getElementById('lbCap').innerHTML = D.steps[studioStep].context;
+        document.getElementById('lightbox').classList.add('open');
+      };
+      document.getElementById('stZoom').addEventListener('click', openStudioLb);
+      document.getElementById('studioCanvas').addEventListener('click', openStudioLb);
+      renderStudio();
+    }
+
     init();
   </script>
 </body>
