@@ -346,6 +346,21 @@
       </div>
 
       <div class="card">
+        <h2>📖 UML Kısaltmalar &amp; Terimler Sözlüğü — "Bu Ne İşe Yarar?" <span class="tag tamam">30 Terim · Anlık Arama</span></h2>
+        <p>Diyagramların üstünde gördüğün <code>ref</code>, <code>opt</code>, <code>alt</code>, <code>loop</code>, <code>sd</code>, <code>stm</code>, <code>H</code>, <code>Join</code> gibi bütün İngilizce kısaltmaların <strong>kodsuz, sade Türkçe karşılığı ve günlük örneği</strong>:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+          <input id="glossarySearch" type="text" placeholder="Terim ara... (ör. ref, opt, loop, alt, par, H, join, include)" style="flex:1;min-width:240px;padding:9px 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text);font-family:var(--font);font-size:0.86rem;outline:none" />
+          <span id="glossaryCount" class="src-badge">30 terim</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:150px">Terim / Kısaltma</th><th style="width:125px">Diyagram</th><th>Sade Türkçe Anlamı (Ne İşe Yarar?)</th><th>Somut Örnek</th></tr></thead>
+            <tbody id="glossaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>🗺️ BİL 2015’te Bilmen Gereken TÜM 12 UML Diyagramı — Hangisi Ne Zaman Çizilir? <span class="src-badge">week2–8.pdf + K1–K10</span></h2>
         <div class="table-wrap">
           <table>
@@ -924,7 +939,23 @@
             <line x1="349" y1="418" x2="195" y2="418" stroke="#a6a5a0" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#seq-ret)"/>
             <text x="272" y="413" fill="#a6a5a0" font-size="9.5" font-family="monospace" text-anchor="middle">result / confirmation</text>
           </svg>
-          <div class="diagram-caption"><strong>5 Birleşik Parça (Combined Fragments):</strong> <code>alt</code> (if/else — kesikli çizgiyle bölünür), <code>opt</code> (tek dallı if), <code>loop [koşul]</code> (döngü — <code>loop (1,*)</code>), <code>par</code> (paralel), <code>ref</code> (başka <code>sd</code> diyagramına referans). Soldan sağa sıra: <strong>Aktör → Sınır → Kontrol → Varlık → Dış Sistem</strong>.</div>
+          <div class="diagram-caption"><strong>Okuma Sırası:</strong> Zaman yukarıdan aşağı akar. Soldan sağa sıra: <strong>Aktör → Sınır → Kontrol → Varlık → Dış Sistem</strong>.</div>
+        </div>
+
+        <h3>🔤 Sıralama Diyagramındaki Kısaltmalar Ne İşe Yarar? (<code>sd · opt · alt · loop · par · ref · «create» · ✕</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:115px">Kısaltma</th><th>Açılımı</th><th>Sade Türkçe: Ne İşe Yarar?</th><th>Örnek (Nasıl Okunur?)</th></tr></thead>
+            <tbody>
+              <tr><td><code>sd</code></td><td>Sequence Diagram</td><td>Diyagram çerçevesinin sol üst başlığıdır; "Bu bir sıralama diyagramıdır ve adı şudur" der.</td><td><code>sd Kitap Ödünç Al</code></td></tr>
+              <tr><td><strong class="hi"><code>opt</code></strong></td><td><strong>Optional</strong> (İsteğe Bağlı)</td><td><strong>Tek şartlı kutu:</strong> Köşeli parantezdeki şart <strong>doğruysa</strong> içindeki mesajlar çalışır; <strong>yanlışsa o kutu komple atlanır!</strong> (Alternatif ikinci dalı yoktur.)</td><td><code>opt [etkinlik ücretliyse]</code> → Ödeme al; ücretsizse hiç girmeden devam et!</td></tr>
+              <tr><td><strong class="hi"><code>alt</code></strong></td><td><strong>Alternative</strong> (Seçenekli)</td><td><strong>İki veya daha fazla yoldan YALNIZCA BİRİ seçilir!</strong> Kutu ortadan kesikli yatay çizgiyle bölünür ("ya üstteki çalışır, ya alttaki").</td><td><code>alt [yer varsa]</code> kayıt yap <code>--- [else]</code> bekleme listesine ekle!</td></tr>
+              <tr><td><strong class="hi"><code>loop</code></strong></td><td><strong>Loop</strong> (Döngü)</td><td><strong>Tekrar kutusu:</strong> Koşul sağlandığı sürece (veya listedeki her eleman için) içindeki mesajları <strong>tekrar tekrar</strong> gönderir!</td><td><code>loop [tüm kayıtlı öğrenciler için]</code> → bildirim gönder!</td></tr>
+              <tr><td><strong class="hi"><code>par</code></strong></td><td><strong>Parallel</strong> (Eşzamanlı)</td><td><strong>Aynı anda çalışma kutusu:</strong> Kesikli yatay çizgiyle ayrılan bölmeler birbirini beklemeden <strong>eşzamanlı</strong> yürütülür.</td><td><code>par</code> Kulübe bildirim at <code>---</code> Duyuru panosunda yayınla!</td></tr>
+              <tr><td><strong class="hi"><code>ref</code></strong></td><td><strong>Reference</strong> (Başvuru / Atıf)</td><td><strong>"Burası başka bir diyagramda detaylı çizildi!" kutusu:</strong> Diyagram çok büyüyüp karışmasın diye ortak bir alt akışı (ör. Ödeme) ayrı <code>sd</code> sayfasında çizer, buraya sadece <code>ref</code> kutusu koyarsın!</td><td><code>ref Ödeme Yap</code> = "Ödeme adımları için <code>sd Ödeme Yap</code> diyagramına bak!"</td></tr>
+              <tr><td><code>«create»</code> &amp; <code>✕</code></td><td>Oluşturma &amp; Yok Etme</td><td><code>«create»</code> kesikli oku çalışma anında <strong>yeni bir nesne doğurur</strong> (kutu o hizada başlar). Yaşam çizgisinin sonundaki büyük <strong><code>✕</code></strong> o nesnenin <strong>silindiğini</strong> gösterir!</td><td><code>«create» r : Registration</code> (kayıt oluştu), silinince altına <code>✕</code>!</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="grid-2">
@@ -1136,7 +1167,25 @@
             <circle cx="702" cy="348" r="10" fill="none" stroke="#f87171" stroke-width="2"/>
             <circle cx="702" cy="348" r="5.5" fill="#f87171"/>
           </svg>
-          <div class="diagram-caption"><strong>Geçiş Sözdizimi:</strong> <code>olay [koşul] / eylem</code> (4 olay: <em>çağrı, sinyal, zaman <code>after(...)</code>, değişim <code>when(...)</code></em>). <strong>İç Geçiş</strong> kutunun içine yazılır (<code>exit/entry</code> çalışmaz!); <strong>Kendine Geçiş</strong> dışarı çıkıp aynı kutuya döner (<code>exit → eylem → entry</code> çalışır!). Bileşik durumun sınırından çıkan <code>cancel()</code> oku içindeki tüm alt durumlar için tek seferde geçerlidir!</div>
+          <div class="diagram-caption">Bileşik durumun sınırından çıkan <code>cancel()</code> oku içindeki tüm alt durumlar için tek seferde geçerlidir!</div>
+        </div>
+
+        <h3>🔤 Durum Makinesindeki Terimler &amp; Semboller Ne İşe Yarar?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:140px">Terim / Sembol</th><th>Sade Türkçe: Ne İşe Yarar?</th><th>Örnek</th></tr></thead>
+            <tbody>
+              <tr><td><code>stm</code></td><td>Çerçeve başlığı ("State Machine — Bu tek bir sınıfın yaşam döngüsüdür").</td><td><code>stm Event</code>, <code>stm Kopya</code></td></tr>
+              <tr><td><code>●</code> ve <code>◉</code></td><td><strong>Dolu nokta (<code>●</code>):</strong> Nesnenin doğduğu ilk başlangıç. <strong>İç içe daire (<code>◉</code>):</strong> Yaşamının tamamen bittiği son durum.</td><td><code>● → Draft</code> · <code>Cancelled → ◉</code></td></tr>
+              <tr><td><code>olay [koşul] / eylem</code></td><td>Okun üstündeki 3 parça: <strong>olay</strong> (ne oldu?), <strong>[koşul]</strong> (hangi şartta geçer?), <strong>/ eylem</strong> (geçerken ne yapar?).</td><td><code>submit() [eksiksiz] / notifySKS()</code></td></tr>
+              <tr><td><code>entry</code> · <code>do</code> · <code>exit</code></td><td>Durum kutusunun içine yazılır: <strong>entry</strong> = duruma <em>girerken</em> 1 kez; <strong>do</strong> = durumda <em>kaldığı sürece</em>; <strong>exit</strong> = durumdan <em>çıkarken</em> 1 kez çalışır!</td><td><code>Published</code>’a girerken <code>entry / duyur()</code>, çıkarken <code>exit / kaydiKapat()</code></td></tr>
+              <tr><td><strong>İç Geçiş</strong> vs. <strong>Kendine Geçiş</strong></td><td><strong>İç Geçiş</strong> kutunun içine yazılır (nesne çıkmaz ⇒ <strong><code>exit/entry</code> ÇALIŞMAZ!</strong>). <strong>Kendine Geçiş</strong> dışarı çıkıp aynı kutuya dönen oktur (⇒ <strong><code>exit → eylem → entry</code> ÇALIŞIR!</strong>).</td><td><code>updateInfo() / refresh()</code> içerideyse tekrar duyuru yapılmaz!</td></tr>
+              <tr><td><code>after(...)</code> &amp; <code>when(...)</code></td><td><strong><code>after</code> (Zaman olayı):</strong> Belli süre geçince kendiliğinden tetiklenir. <strong><code>when</code> (Değişim olayı):</strong> Bir değer belli şarta ulaşınca tetiklenir.</td><td><code>after(15 gün)</code> → Gecikmiş · <code>when(seats == 0)</code> → Full</td></tr>
+              <tr><td><strong><code>H</code> (Geçmiş)</strong></td><td>Bileşik durumdan (ör. <code>Published</code>) geçici çıkıp (<code>Suspended</code>) geri dönünce, <strong>en son hangi alt durumda kaldıysa (Open mı Full mü) hatırlayıp oradan devam eder!</strong></td><td><code>Suspended --resume()--&gt; H</code></td></tr>
+              <tr><td><strong><code>◇</code> (Seçim / Choice)</strong></td><td>Tek olay gelince o anki şarta göre 2 veya daha fazla hedef duruma dallanmayı gösterir.</td><td><code>iadeEt() → ◇ → [sağlam] Müsait / [hasarlı] Bakımda</code></td></tr>
+              <tr><td><strong>Eşzamanlı Bölge</strong></td><td>Bir durum kutusu <strong>kesikli çizgiyle</strong> ikiye bölünür; nesne aynı anda iki bağımsız durumu birden taşır.</td><td>Üstte <code>Ödendi/Ödenmedi</code> || Altta <code>Geldi/Gelmedi</code></td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="diagram-box" data-title="Durumlar vs. Altsınıflar (week6.pdf Sf. 17 — Sınavın En Klasik Kavramsal Çizimi!)">
@@ -2188,6 +2237,7 @@
 
       renderScenarios();
       renderBugHunt();
+      initGlossary();
       initStudio();
       const g = document.getElementById('quizGrid');
       g.innerHTML = QUIZ.map((q, i) => `<div class="quiz-card"><div><div style="margin-bottom:8px"><span class="src-badge">${q.tag}</span></div><div class="quiz-q">${i + 1}. ${q.q}</div></div><div class="quiz-a">${q.a}</div><div><button class="sm toggle-q">👁️ Cevabı Göster</button></div></div>`).join('');
@@ -2195,6 +2245,59 @@
       document.getElementById('revealAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.add('revealed'); c.querySelector('.toggle-q').textContent = '🙈 Cevabı Gizle'; }));
       document.getElementById('hideAllQuiz').addEventListener('click', () => document.querySelectorAll('.quiz-card').forEach(c => { c.classList.remove('revealed'); c.querySelector('.toggle-q').textContent = '👁️ Cevabı Göster'; }));
     }
+    // ==================== SEARCHABLE 30-TERM UML GLOSSARY ====================
+    const GLOSSARY = [
+      { term: 'sd', diag: 'Sıralama / İletişim', desc: 'Sequence Diagram (Sıralama Diyagramı) kısaltmasıdır. Çerçevenin sol üst köşesine yazılır ve diyagramın adını verir.', ex: 'sd Kitap Ödünç Al' },
+      { term: 'opt', diag: 'Sıralama (Sequence)', desc: 'Optional (İsteğe bağlı). Tek bir şart vardır: şart doğruysa kutunun içi çalışır, yanlışsa kutu tamamen atlanır.', ex: 'opt [etkinlik ücretliyse] → Ödeme al' },
+      { term: 'alt', diag: 'Sıralama (Sequence)', desc: 'Alternative (Seçenekli). Kesikli yatay çizgiyle bölünmüş 2 veya daha fazla daldan YALNIZCA BİRİ çalışır.', ex: 'alt [yer varsa] kayıt yap --- [else] bekleme listesine al' },
+      { term: 'loop', diag: 'Sıralama (Sequence)', desc: 'Döngü kutusu. Şart sürdükçe veya bir listedeki her eleman için içindeki mesajları tekrar tekrar çalıştırır.', ex: 'loop [tüm kayıtlı öğrenciler için] → bildirim gönder' },
+      { term: 'par', diag: 'Sıralama (Sequence)', desc: 'Parallel (Eşzamanlı). Kesikli çizgiyle ayrılan bölmeler birbirini beklemeden aynı anda çalışır.', ex: 'par Kulübe bildir --- Panoda yayınla' },
+      { term: 'ref', diag: 'Sıralama / Genelbakış', desc: 'Reference (Başvuru / Atıf). Diyagram çok uzamasın diye ayrı bir sayfada çizilmiş başka bir sıralama diyagramına "burada o çalışır" diye atıf yapan kutu!', ex: 'ref Ödeme Yap (ayrıntısı sd Ödeme Yap diyagramında!)' },
+      { term: '«create»', diag: 'Sıralama (Sequence)', desc: 'Çalışma anında yeni bir nesne oluşturma mesajıdır. Kesikli açık ok doğrudan yeni nesne kutusunun sol kenarına girer.', ex: '«create» r : Registration' },
+      { term: '✕ (Yok Etme)', diag: 'Sıralama (Sequence)', desc: 'Yaşam çizgisinin sonuna konan büyük çarpı işareti; o nesnenin bellekten silindiğini (yaşamının bittiğini) gösterir.', ex: 'deleteAdvert() sonrasında :Advert yaşam çizgisi sonunda ✕' },
+      { term: 'Yaşam Çizgisi', diag: 'Sıralama (Sequence)', desc: 'Nesne kutusundan aşağı inen dikey kesikli çizgi (Lifeline). Zaman yukarıdan aşağı doğru akar.', ex: 'k : Kopya altında dikey kesikli çizgi' },
+      { term: 'Yürütme Çubuğu', diag: 'Sıralama (Sequence)', desc: 'Yaşam çizgisinin üstündeki ince dikey dikdörtgen (Activation Bar). Nesnenin o an aktif olarak bir işlemi yürüttüğü süreyi gösterir.', ex: 'register() mesajı gelince :RegisterControl üstünde çubuk açılır' },
+      { term: '«include»', diag: 'Use Case', desc: 'Zorunlu ortak alt işlev! Ana Use Case bu alt işlev olmadan tamamlanamaz. Ok DAİMA Ana → Alt yönünde çizilir.', ex: 'Kitap Ödünç Al - -«include»- -> Uygunluk Doğrula' },
+      { term: '«extend»', diag: 'Use Case', desc: 'Koşullu / isteğe bağlı ek davranış! Sadece belli bir şartta ana akışa eklenir. Ok DAİMA TERS yönde: Ek → Ana!', ex: 'Ceza Öde - -«extend»- -> Kitap Ödünç Al' },
+      { term: 'extension points', diag: 'Use Case', desc: 'Ana Use Case ovalinin alt bölmesine yazılan isim; «extend» ile gelen ek davranışın ana akışın TAM NERESİNDE devreye gireceğini işaretler.', ex: 'Register for event içinde "extension points: payment"' },
+      { term: '«actor»', diag: 'Use Case', desc: 'Sistemle etkileşen harici yazılım/donanım sistemlerini (insan olmayan ikincil aktörleri) göstermek için sağ tarafa çizilen dikdörtgen kutu.', ex: '«actor» Ödeme Sistemi' },
+      { term: 'Fork / Join', diag: 'Aktivite', desc: 'Kalın siyah/amber yatay çubuk! Fork: 1 akışı paralel kollara böler. Join: paralel kolların HEPSİ bitmeden ilerletmez!', ex: 'Fork → (Kopyayı Güncelle || E-posta Gönder) → Join' },
+      { term: 'Decision / Merge (◇)', diag: 'Aktivite', desc: 'Baklava şekli! Decision (Karar): şarta göre kollardan birini seçer. Merge (Birleştirme): alternatif kollardan hangisi gelirse devam ettirir (Join ile karıştırma!).', ex: '◇ [ceza>0] Ceza Öde / [ceza==0] atla → ◇ Merge' },
+      { term: 'Kulvar (Swimlane)', diag: 'Aktivite', desc: 'Aktivite diyagramını dikey sütunlara bölen çizgiler; her eylemi hangi aktörün veya sistemin yaptığını net gösterir.', ex: 'Öğrenci | Kütüphane Sistemi | Ödeme Sistemi' },
+      { term: 'Nesne Akışı', diag: 'Aktivite', desc: 'Eylemler (yuvarlak köşeli) arasında taşınan veriyi/nesneyi gösteren KESKİN köşeli dikdörtgen; altında köşeli parantezle durumu yazar.', ex: ':Event [Pending] veya :ÖdünçTalebi [Yeni]' },
+      { term: '«boundary» (├○)', diag: 'Analiz / BCE', desc: 'Sınır sınıfı: Aktör ile sistem arasındaki ekran, form veya dış kapı. Aktör YALNIZCA bununla konuşabilir!', ex: 'RegistrationUI, PaymentGatewayInterface' },
+      { term: '«control» (↺)', diag: 'Analiz / BCE', desc: 'Kontrol sınıfı: Bir Use Case’in akışını yöneten koordinatör/şef. Sınırdan emri alır, varlıkları çalıştırır.', ex: 'RegisterControl, ÖdünçKontrol' },
+      { term: '«entity» (○_)', diag: 'Analiz / BCE', desc: 'Varlık sınıfı: Sistemde kalıcı olarak saklanan gerçek iş verisi ve kuralları.', ex: 'Event, Student, Kitap, Kopya, Ödünç' },
+      { term: '◆ Kompozisyon', diag: 'Sınıf Diyagramı', desc: 'Dolu baklava (bütün tarafında!). Güçlü parça-bütün: Bütün silinince parça da YOK OLUR.', ex: 'Event 1 ◆—— 1..* Session · Kitap 1 ◆—— 1..* Kopya' },
+      { term: '◇ Agregasyon', diag: 'Sınıf Diyagramı', desc: 'Boş baklava (bütün tarafında!). Zayıf parça-bütün: Bütün silinse bile parça tek başına yaşamaya devam eder.', ex: 'Club ◇—— Student · Vehicle ◇—— Wheel' },
+      { term: '{abstract} / İtalik', diag: 'Sınıf Diyagramı', desc: 'Soyut sınıf veya işlem! Doğrudan nesnesi yaratılamaz, yalnızca alt sınıflara ortak çatı olmak için vardır.', ex: 'StaffMember {abstract}, Üye {abstract}' },
+      { term: 'Altı Çizili (static)', diag: 'Sınıf / Nesne', desc: 'Sınıf kutusunda altı çizili üye = sınıf düzeyinde (static) ortak üye (Singleton!). Nesne kutusunda başlığın altı çizili olması onun bir nesne örneği olduğunu gösterir.', ex: '- uniqueInstance, + getInstance() (Singleton) · foodCo : Client (Nesne)' },
+      { term: 'stm', diag: 'Durum Makinesi', desc: 'State Machine kısaltması. Çerçeve başlığında tek bir sınıfın tüm yaşam hâllerini modellediğini belirtir.', ex: 'stm Event, stm Kopya' },
+      { term: 'entry / do / exit', diag: 'Durum Makinesi', desc: 'Durum kutusu içi eylemler: entry (girerken 1 kez), do (durumda kaldıkça), exit (çıkarken 1 kez). İç geçişte exit/entry ÇALIŞMAZ!', ex: 'entry / announce(), exit / closeRegs()' },
+      { term: 'H (Geçmiş / History)', diag: 'Durum Makinesi', desc: 'Bileşik bir durumdan çıkılıp tekrar dönülünce, nesnenin en son hangi alt durumda kaldığını hatırlayıp oradan devam etmesini sağlayan daire düğüm.', ex: 'Suspended → H (Published içinde Open mı Full mü hatırlar!)' },
+      { term: 'pre / post / inv / @pre', diag: 'OCL Sözleşmesi', desc: 'pre: işlemden önce sağlanması gereken ön şart; post: bitince garanti edilen son sonuç; inv: her an doğru olan değişmez; @pre: işlemden önceki değer.', ex: 'post: size = size@pre + 1' },
+      { term: '—○ ve —(', diag: 'Bileşen (Component)', desc: '—○ (Lolipop): Bileşenin dışarıya SAĞLADIĞI (Provided) arayüz. —( (Soket): Bileşenin çalışmak için GEREKSİNDİĞİ (Required) arayüz.', ex: 'EventService —( PayAPI —○ PayAdapter' }
+    ];
+
+    function initGlossary() {
+      const body = document.getElementById('glossaryBody');
+      const input = document.getElementById('glossarySearch');
+      const count = document.getElementById('glossaryCount');
+      if (!body || !input) return;
+      const draw = q => {
+        const needle = (q || '').trim().toLowerCase();
+        const list = GLOSSARY.filter(item => !needle ||
+          item.term.toLowerCase().includes(needle) ||
+          item.diag.toLowerCase().includes(needle) ||
+          item.desc.toLowerCase().includes(needle) ||
+          item.ex.toLowerCase().includes(needle));
+        count.textContent = `${list.length} / ${GLOSSARY.length} terim`;
+        body.innerHTML = list.map(i => `<tr><td><strong class="hi"><code>${i.term}</code></strong></td><td><span class="src-badge">${i.diag}</span></td><td>${i.desc}</td><td style="font-size:0.8rem;color:var(--text-muted)">${i.ex}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-dim)">Eşleşen terim bulunamadı.</td></tr>';
+      };
+      input.addEventListener('input', e => draw(e.target.value));
+      draw('');
+    }
+
     // ==================== INTERACTIVE 6-QUESTION VISUAL BUG HUNT ====================
     const BUG_HUNT = [
       {
