@@ -608,29 +608,19 @@
           </div>
         </div>
 
-        <h3>🧬 K2 · OOP’nin 4 İlkesi — Kötü Kod (❌) vs. İyi Kod (✓)</h3>
+        <h3>🧬 K2 · OOP’nin 4 Temel İlkesi — Kötü Tasarım (❌) vs. İyi Tasarım (✓)</h3>
         <div class="grid-2">
           <div class="story-box" style="margin:0">
-            <div class="story-title">1. Kapsülleme (Encapsulation) — Neden Tüm Alanlar Private (-)?</div>
-            <pre class="code-block">// ❌ KÖTÜ: capacity public! Dışarıdan herkes -500 yazabilir!
-event.capacity = -500; // Sistem bozuldu!
-
-// ✓ İYİ: private alan + kontrollü metot
-private int capacity;
-public void setCapacity(int c) {
-  if (c &lt;= 0) throw new IllegalArgumentException();
-  this.capacity = c;
-}</pre>
+            <div class="story-title">1. Soyutlama &amp; 2. Kapsülleme (Encapsulation)</div>
+            <p style="font-size:0.85rem;margin-bottom:6px"><strong>Soyutlama:</strong> Amaca uygun ayrıntıyı al, gereksizi at (<code>Student</code> sınıfında boy/kilo değil, <code>studentNo</code> ve <code>email</code> tutulur).</p>
+            <p style="font-size:0.85rem;margin:0"><strong>Kapsülleme (UML’de <code>-</code>):</strong><br>
+            ❌ <strong>Kötü:</strong> <code>+ capacity</code> dışarıya açık bırakılırsa herkes doğrudan <code>-500</code> yazıp sistemi bozabilir!<br>
+            ✓ <strong>İyi:</strong> Nitelik daima gizlenir (<code>- capacity</code>), dışarıdan yalnızca kontrollü <code>+ setCapacity()</code> işlemiyle erişilir!</p>
           </div>
           <div class="story-box" style="margin:0">
-            <div class="story-title">2. Çok Biçimlilik (Polymorphism) — if/else’i Nasıl Yok Eder?</div>
-            <pre class="code-block">// ❌ KÖTÜ: Her yeni etkinlik türünde burayı açıp değiştir!
-if (e.type == "FREE") fee = 0;
-else if (e.type == "PAID") fee = e.price;
-
-// ✓ İYİ: Çağıran alt türü bilmez, aynı mesajı yollar!
-Money fee = event.calculateFee();
-// FreeEvent → 0 döner, PaidEvent → price döner!</pre>
+            <div class="story-title">3. Kalıtım (is-a) &amp; 4. Çok Biçimlilik (Polymorphism)</div>
+            <p style="font-size:0.85rem;margin-bottom:6px"><strong>Kalıtım:</strong> Ortak özellikleri üst sınıfta (<code>Event</code>) toplayıp alt sınıfları (<code>PaidEvent</code>, <code>FreeEvent</code>) özelleştirmektir. <em>"Bir … dır"</em> testi geçmiyorsa (<code>Registration extends Event</code>) veya hâl zamanla değişiyorsa (<code>Freshman → Senior</code>) <strong>YANLIŞTIR!</strong></p>
+            <p style="font-size:0.85rem;margin:0"><strong>Çok Biçimlilik:</strong> Çağıran sınıf nesnenin alt türünü sormak zorunda kalmaz — hepsine aynı <code>calculateFee()</code> mesajını yollar; <code>FreeEvent</code> 0, <code>PaidEvent</code> ücreti döner!</p>
           </div>
         </div>
 
@@ -1282,51 +1272,39 @@ Money fee = event.calculateFee();
           <div class="diagram-caption"><strong>Analiz → Tasarım Geçişi (week7.pdf &amp; K7):</strong> Tüm niteliklere <code>-</code> (private) + veri tipi + varsayılan/kısıt (<code>{not null}</code>) eklenir; <code>1..*</code> ilişkiler gerekirse <strong>Koleksiyon Sınıfı</strong> (<code>RegistrationList</code> / <code>AdvertCollection</code>) üzerinden tasarlanır; ok yönü K5 Sıralama Diyagramındaki mesaj yönüne göre belirlenir!</div>
         </div>
 
-        <h3>📖 Analizden Koda 4 Adımda Geçiş (Hiç Bilmeyene Açıklama)</h3>
+        <h3>📖 Analizden Detaylı Tasarıma 4 Adımda Geçiş (Kodsuz, Saf UML Mantığı)</h3>
         <div class="grid-2">
           <div class="story-box" style="margin:0">
-            <div class="story-title">1. İlişki Okları Java/C# Kodunda Neye Dönüşür?</div>
-            <p style="font-size:0.85rem">Sınavda sınıf diyagramını görünce kafanda şu 3 eşleşmeyi anında kur:</p>
-            <pre class="code-block">// 1) Tek yönlü 1..1 (Owner ──▶ Car):
-class Owner { private Car ownedCar; }
-
-// 2) Tek yönlü 1..* (Event ──▶ Registration):
-class Event { private List&lt;Registration&gt; regs; }
-
-// 3) Kesikli Bağımlılık (FeeCalc ···▶ Event):
-class FeeCalc {
-  // Alan (field) YOK! Sadece parametre olarak alır:
-  Money calc(Event e) { return e.getBasePrice(); }
-}</pre>
-            <p style="font-size:0.82rem;margin:0"><strong>Ne zaman Koleksiyon Sınıfı (<code>RegistrationList</code>) açılır?</strong> Listeye ekleme/silme yanında özel kurallar varsa (sıralı arama, kapasite denetimi, <code>findFirst/getNext</code> — <code>week7.pdf</code> Sf. 18!).</p>
+            <div class="story-title">1. İlişki Okları Tasarımda Ne Anlama Gelir?</div>
+            <ul style="margin-bottom:8px;font-size:0.85rem">
+              <li><strong>Tek yönlü <code>1..1</code> (<code>Owner ──▶ Car</code>):</strong> <code>Owner</code> sınıfı içinde <code>- ownedCar : Car</code> referansı tutulur; <code>Car</code> ise <code>Owner</code>’ı tanımaz (bağlaşım azalır!).</li>
+              <li><strong>Tek yönlü <code>1..*</code> (<code>Event ──▶ Registration</code>):</strong> <code>Event</code> birden fazla kayıt nesnesinin referansını koleksiyon olarak tutar.</li>
+              <li><strong>Kesikli Bağımlılık (<code>FeeCalc ···▶ Event</code>):</strong> <code>FeeCalc</code> sınıfının içinde <code>Event</code> alanı <strong>YOKTUR</strong>; yalnızca bir işlem sırasında geçici parametre olarak kullanır!</li>
+            </ul>
+            <p style="font-size:0.82rem;margin:0"><strong>Ne zaman Koleksiyon Sınıfı (<code>RegistrationList</code> / <code>AdvertCollection</code>) açılır?</strong> Listeye ekleme/silme yanında özel arama, sıralama veya gezme (<code>findFirst / getNext</code> — <code>week7.pdf</code> Sf. 18) sorumlulukları varsa ayrı koleksiyon sınıfı çizilir.</p>
           </div>
 
           <div class="story-box" style="margin:0">
-            <div class="story-title">2. OCL Sözleşmesi Nedir? (Kelime Kelime Türkçe Çeviri!)</div>
-            <p style="font-size:0.85rem"><strong>Sözleşmeli Tasarım (Design by Contract)</strong> bir kira sözleşmesi gibidir: <strong><code>pre</code></strong> kiracının (çağıranın) yerine getirmesi gereken şart, <strong><code>post</code></strong> ev sahibinin (metodun) söz verdiği sonuç, <strong><code>inv</code></strong> ise bina ayakta durdukça <em>asla</em> bozulmaması gereken kuraldır!</p>
-            <pre class="code-block">context Event::register(s: Student): Registration
-  pre:  status = EventStatus::PUBLISHED     // Çağırmadan ÖNCE yayınlanmış olmalı
-  pre:  remainingSeats() &gt; 0                // Boş yer olmalı
-  post: registrations-&gt;size() =             // Bittikten SONRA liste boyutu
-        registrations@pre-&gt;size() + 1       // ÖNCEKİ (@pre) halinden 1 fazla!
-  post: registrations-&gt;includes(result)     // Dönen kayıt listeye eklenmiş olmalı!
-
-context Event
-  inv:  capacity &gt; 0                        // HER AN (önce ve sonra) doğru olmalı!</pre>
-            <p style="font-size:0.82rem;margin:0"><strong>4 OCL İşareti:</strong> <code>-&gt;size()</code> = eleman sayısı · <code>-&gt;includes(x)</code> = içinde x var mı? · <code>@pre</code> = metot çalışmadan <em>önceki</em> değer · <code>result</code> = metodun döndürdüğü nesne!</p>
+            <div class="story-title">2. OCL Sözleşmesi Nedir? (Kelime Kelime Türkçe Okuma!)</div>
+            <p style="font-size:0.85rem"><strong>Sözleşmeli Tasarım (Design by Contract)</strong> bir kira sözleşmesi gibidir: <strong><code>pre</code></strong> kiracının (çağıranın) uyması gereken ön şart, <strong><code>post</code></strong> ev sahibinin (işlemin) garanti ettiği sonuç, <strong><code>inv</code></strong> ise sistem ayakta durdukça <em>asla</em> bozulmaması gereken değişmez kuraldır!</p>
+            <div class="formula-box" style="margin:8px 0"><span class="f-label">Örnek OCL Sözleşmesi — Event::register(s: Student)</span>• pre  (Ön Koşul):   Etkinlik durumu PUBLISHED ve remainingSeats() &gt; 0 olmalı.
+• post (Son Koşul):  registrations-&gt;size() = registrations@pre-&gt;size() + 1
+                     (İşlem bitince kayıt sayısı önceki [@pre] hâlinden 1 artmış olmalı!)
+• inv  (Değişmez):   capacity &gt; 0  (Her zaman, her işlem öncesi ve sonrası doğru!)</div>
+            <p style="font-size:0.82rem;margin:0"><strong>4 OCL İşareti:</strong> <code>-&gt;size()</code> = eleman sayısı · <code>-&gt;includes(x)</code> = içinde x var mı? · <code>@pre</code> = işlemden <em>önceki</em> değer · <code>result</code> = işlemin döndürdüğü sonuç!</p>
           </div>
         </div>
 
         <h3 style="margin-top:16px">🔐 UML Görünürlük &amp; Statik Sembolleri</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Simge</th><th>Kodda Karşılığı</th><th>Neden ve Nerede Kullanılır?</th></tr></thead>
+            <thead><tr><th>Simge</th><th>Adı</th><th>UML Diyagramında Neden ve Nerede Kullanılır?</th></tr></thead>
             <tbody>
-              <tr><td><code>+</code></td><td><code>public</code></td><td>Dışarıdan çağrılacak işlemler (<code>+ register()</code>).</td></tr>
-              <tr><td><code>-</code></td><td><code>private</code></td><td><strong>Bütün nitelikler</strong> (kapsülleme!) ve <strong>Singleton kurucusu</strong> (<code>- Config()</code>).</td></tr>
-              <tr><td><code>#</code></td><td><code>protected</code></td><td>Sadece alt sınıfların ezmesi gereken kanca metotlar (Factory Method: <code># createExporter()</code>).</td></tr>
-              <tr><td><code>~</code></td><td><code>package</code></td><td>Yalnızca aynı paket/modül içindeki kardeş sınıflara açık yardımcılar.</td></tr>
-              <tr><td><u><code>altı çizili</code></u></td><td><code>static</code></td><td>Nesneye değil sınıfın kendisine ait üye (<code>- <u>uniqueInstance</u></code>, <code>+ <u>getInstance()</u></code>).</td></tr>
+              <tr><td><code>+</code></td><td><code>public</code></td><td>Dış sınıfların çağıracağı işlemler (<code>+ register()</code>).</td></tr>
+              <tr><td><code>-</code></td><td><code>private</code></td><td><strong>Bütün nitelikler</strong> (kapsülleme!) ve <strong>Singleton kurucusu</strong> (<code>- Company()</code>).</td></tr>
+              <tr><td><code>#</code></td><td><code>protected</code></td><td>Yalnızca alt sınıfların özelleştireceği işlemler (Factory Method: <code># createExporter()</code>).</td></tr>
+              <tr><td><code>~</code></td><td><code>package</code></td><td>Yalnızca aynı paket içindeki sınıflara açık yardımcılar.</td></tr>
+              <tr><td><u><code>altı çizili</code></u></td><td><code>static</code> (Sınıf düzeyi)</td><td>Tekil nesneye değil sınıfın kendisine ait üye (<code>- <u>companyInstance</u></code>, <code>+ <u>getCompanyInstance()</u></code>).</td></tr>
             </tbody>
           </table>
         </div>
@@ -1433,37 +1411,26 @@ context Event
           <div class="story-box" style="margin:0">
             <div class="story-title">Demeter Yasası ("Yalnız Yakınınla Konuş")</div>
             <p style="font-size:0.84rem;margin-bottom:6px">Markette kasiyer senin cebine elini sokup cüzdanından para almaz; senden ister, sen verirsin!</p>
-            <pre class="code-block" style="margin:0;padding:8px">// ❌ YANLIŞ (Tren kazası / içe uzanma!):
-reg.getEvent().getVenue().getCap();
-// ✓ DOĞRU (Sadece doğrudan bildiğine sor!):
-reg.venueCapacity();</pre>
+            <p style="font-size:0.82rem;margin:0">❌ <strong>Yanlış (Zincirleme erişim):</strong> Kayıt nesnesi üzerinden <code>Etkinlik → Salon → Kapasite</code> diye üç nesne içeri dalmak.<br>✓ <strong>Doğru:</strong> Doğrudan komşun olan <code>Registration</code>’a <em>"salon kapasitesi kaç?"</em> diye sor, gerisini o halletsin!</p>
           </div>
         </div>
 
         <div class="callout danger" style="margin-top:12px">
           <strong>Kötü Tasarımın 4 Belirtisi (Sınavda Senaryodan Sorulur!):</strong>
-          <strong>1) Katılık (Rigidity):</strong> Küçük bir kural değişince 15 dosyayı değiştirmen gerekiyor. ·
-          <strong>2) Kırılganlık (Fragility):</strong> Ödeme koduna dokununca alakasız rapor ekranı patlıyor. ·
-          <strong>3) Hareketsizlik (Immobility):</strong> Güzel yazdığın tarih sınıfını başka projeye kopyalayamıyorsun çünkü her yere yapışmış. ·
-          <strong>4) Yapışkanlık (Viscosity):</strong> Temiz çözüm yazmak 2 gün, çirkin hack atmak 5 dakika sürüyorsa ekip sürekli hack atar!
+          <strong>1) Katılık (Rigidity):</strong> Küçük bir kural değişince 15 sınıfı değiştirmen gerekiyor. ·
+          <strong>2) Kırılganlık (Fragility):</strong> Ödeme kısmına dokununca alakasız rapor modülü bozuluyor. ·
+          <strong>3) Hareketsizlik (Immobility):</strong> Güzel tasarladığın bir sınıfı başka projede kullanamıyorsun çünkü her şeye yapışmış. ·
+          <strong>4) Yapışkanlık (Viscosity):</strong> Tasarıma uygun temiz değişiklik yapmak çok zor, geçici yama atmak kolaysa sistem hızla çürür!
         </div>
 
-        <h3>💎 SOLID’in 5 İlkesi — Kötü Kod (❌) vs. İyi Kod (✓) ile Sıfırdan Öğren!</h3>
+        <h3>💎 SOLID’in 5 İlkesi — Kötü Tasarım (❌) vs. Doğru Tasarım (✓)</h3>
         <details class="example-acc" open>
           <summary><strong>S — Single Responsibility Principle (Tek Sorumluluk İlkesi)</strong> <span class="src-badge">↔ GRASP: High Cohesion</span></summary>
           <div class="acc-body">
-            <p><strong>Tek Cümlede:</strong> <em>"Bir sınıfın değişmek için yalnızca <strong>bir tek nedeni</strong> olmalıdır."</em> Eğer hem iş kuralı değişince, hem veritabanı değişince, hem e-posta formatı değişince aynı <code>Event</code> dosyasını açıyorsan SRP’yi ihlal ediyorsun!</p>
+            <p><strong>Tek Cümlede:</strong> <em>"Bir sınıfın değişmek için yalnızca <strong>bir tek nedeni</strong> olmalıdır."</em></p>
             <div class="grid-2">
-              <pre class="code-block">// ❌ KÖTÜ: 3 farklı sorumluluk tek sınıfta!
-class Event {
-  void register(Student s) { ... }       // İş kuralı
-  void saveToSqlDatabase() { ... }       // DB katmanı!
-  void sendSmtpEmail(String m) { ... }   // Bildirim!
-}</pre>
-              <pre class="code-block">// ✓ İYİ: Her sınıf tek bir iş yapar!
-class Event { void register(Student s) { ... } }
-class EventRepository { void save(Event e) { ... } }
-class NotificationService { void send(String m) { ... } }</pre>
+              <div class="callout danger" style="margin:0"><strong>❌ İhlal (Kötü Tasarım):</strong> Tek bir <code>Event</code> sınıfı hem kayıt kurallarını yürütüyor, hem veritabanına kaydediyor, hem de e-posta gönderiyor! Veritabanı değişse de, e-posta şablonu değişse de, kayıt kuralı değişse de <code>Event</code> değişmek zorunda kalır (3 farklı değişim nedeni!).</div>
+              <div class="callout success" style="margin:0"><strong>✓ Doğru Çözüm:</strong> Sorumlulukları 3 ayrı sınıfa böl → <code>Event</code> (sadece etkinlik kuralları), <code>EventRepository</code> (sadece depolama), <code>NotificationService</code> (sadece bildirim). Her birinin değişmek için tek nedeni vardır!</div>
             </div>
           </div>
         </details>
@@ -1471,19 +1438,10 @@ class NotificationService { void send(String m) { ... } }</pre>
         <details class="example-acc" open>
           <summary><strong>O — Open / Closed Principle (Açık / Kapalı İlkesi)</strong> <span class="src-badge">↔ GRASP: Polymorphism &amp; Protected Var.</span></summary>
           <div class="acc-body">
-            <p><strong>Tek Cümlede:</strong> <em>"Kod <strong>yeni özellik eklemeye AÇIK</strong>, ama <strong>çalışan eski kodu değiştirmeye KAPALI</strong> olmalıdır."</em> Yeni bir ücret/indirim türü geldiğinde eski <code>if/switch</code> bloğunu açıp kurcalıyorsan çalışan yerleri bozma riskin doğar!</p>
+            <p><strong>Tek Cümlede:</strong> <em>"Sistem <strong>yeni özellik eklemeye AÇIK</strong>, ama <strong>mevcut çalışan sınıfı değiştirmeye KAPALI</strong> olmalıdır."</em></p>
             <div class="grid-2">
-              <pre class="code-block">// ❌ KÖTÜ: Her yeni kuralda mevcut kodu DEĞİŞTİR!
-double calcFee(String type, double base) {
-  if (type.equals("FREE")) return 0;
-  else if (type.equals("EARLY")) return base * 0.8;
-  // "VIP" gelince bu metodu yine açıp bozacaksın!
-}</pre>
-              <pre class="code-block">// ✓ İYİ: Yeni sınıf ekle, eski koda DOKUNMA!
-interface FeePolicy { double calc(double base); }
-class FreeFee implements FeePolicy { ... return 0; }
-class EarlyFee implements FeePolicy { ... return base*0.8; }
-// Yarın VIPFee ekle → mevcut hiçbir sınıf değişmez!</pre>
+              <div class="callout danger" style="margin:0"><strong>❌ İhlal:</strong> Ücret hesaplama işleminin içinde <em>"Ücretsizse 0, Erken kayıtsa %20 indirim..."</em> diye uzun bir karar zinciri var. Yarın "VIP Ücret" eklenince çalışan eski sınıfı açıp değiştirmen gerekir!</div>
+              <div class="callout success" style="margin:0"><strong>✓ Doğru Çözüm:</strong> Ortak bir <code>«interface» FeePolicy</code> soyutlaması tanımla. Yarın "VIP Ücret" gelince eski sınıflara hiç dokunmadan sadece yeni bir <code>VipFee</code> sınıfı eklersin!</div>
             </div>
           </div>
         </details>
@@ -1491,32 +1449,24 @@ class EarlyFee implements FeePolicy { ... return base*0.8; }
         <details class="example-acc">
           <summary><strong>L — Liskov Substitution Principle (Yerine Geçme İlkesi)</strong> <span class="src-badge">week7.pdf Sf. 15</span></summary>
           <div class="acc-body">
-            <p><strong>Tek Cümlede:</strong> <em>"Üst sınıf (<code>Account</code>) bekleyen her yere alt sınıfı (<code>MortgageAccount</code>) verdiğinde program şaşırmadan çalışmalıdır!"</em> Alt sınıf, üst sınıfın söz verdiği bir metodu silemez, gizleyemez (<code>- debit()</code>) veya daha katı ön koşul koyup sürpriz hata fırlatamaz! (Yukarıdaki Çizim 11’e bak: <code>ChequeAccount</code> ve <code>MortgageAccount</code> ortak <code>Account</code> üst sınıfına ayrılır!)</p>
+            <p><strong>Tek Cümlede:</strong> <em>"Üst sınıf (<code>Account</code>) bekleyen her yerde alt sınıf (<code>MortgageAccount</code>) hiçbir sürpriz/hata üretmeden onun yerine geçebilmelidir!"</em> Alt sınıf, üst sınıfın söz verdiği bir işlemi silemez, gizleyemez (<code>- debit()</code>) veya daha katı ön koşul koyamaz! (Yukarıdaki Çizim 11’e bak: ortak davranış <code>Account</code>’a çıkarılır!)</p>
           </div>
         </details>
 
         <details class="example-acc">
           <summary><strong>I — Interface Segregation Principle (Arayüz Ayırma İlkesi)</strong></summary>
           <div class="acc-body">
-            <p><strong>Tek Cümlede:</strong> <em>"Hiçbir sınıfı kullanmadığı metotları uygulamaya zorlama!"</em> Tek bir şişman <code>EventOperations</code> arayüzüne <code>register(), approve(), exportPdf()</code> doldurursan, sadece kayıt yapacak sınıf bile boş <code>approve()</code> yazmak zorunda kalır → küçük rol arayüzlerine böl: <code>Registrable</code>, <code>Approvable</code>, <code>Exportable</code>!</p>
+            <p><strong>Tek Cümlede:</strong> <em>"Hiçbir sınıfı kullanmadığı işlemleri uygulamaya zorlama!"</em> Tek bir dev <code>EventOperations</code> arayüzüne <code>register(), approve(), exportPdf()</code> doldurursan, sadece kayıt yapacak ekran bile onay ve rapor işlemlerine bağımlı kalır → küçük, rol odaklı arayüzlere böl: <code>Registrable</code>, <code>Approvable</code>, <code>Exportable</code>!</p>
           </div>
         </details>
 
         <details class="example-acc">
           <summary><strong>D — Dependency Inversion Principle (Bağımlılığı Tersine Çevirme)</strong> <span class="src-badge">↔ GRASP: Indirection</span></summary>
           <div class="acc-body">
-            <p><strong>Tek Cümlede:</strong> <em>"Üst seviye iş mantığı (<code>Event</code>), alt seviye teknik detaya (<code>EmailNotifier</code>) doğrudan bağlanmamalı; ikisi de ortadaki <strong>soyutlamaya (<code>NotificationService</code>)</strong> bağlanmalıdır!"</em></p>
+            <p><strong>Tek Cümlede:</strong> <em>"Üst seviye iş sınıfı (<code>Event</code>), alt seviye somut detaya (<code>EmailNotifier</code>) doğrudan bağlanmamalı; ikisi de ortadaki <strong>soyutlamaya (<code>«interface» NotificationService</code>)</strong> bağlanmalıdır!"</em></p>
             <div class="grid-2">
-              <pre class="code-block">// ❌ KÖTÜ: Event içinde somut sınıf gömülü!
-class Event {
-  private EmailNotifier n = new EmailNotifier();
-  // SMS'e geçmek için Event'i değiştirmen gerek!
-}</pre>
-              <pre class="code-block">// ✓ İYİ: Soyutlamayı dışarıdan al (Dependency Injection)!
-class Event {
-  private final NotificationService notifier;
-  Event(NotificationService n) { this.notifier = n; }
-}</pre>
+              <div class="callout danger" style="margin:0"><strong>❌ İhlal:</strong> <code>Event ──▶ EmailNotifier</code> (doğrudan somut sınıfa bağlı). Yarın SMS bildirimi eklemek istediğinde <code>Event</code> sınıfı da değişmek zorunda kalır!</div>
+              <div class="callout success" style="margin:0"><strong>✓ Doğru Çözüm:</strong> <code>Event ──▶ «interface» NotificationService ◁··· EmailNotifier / SmsNotifier</code>. İkisi de arayüze bağlı olduğundan bildirim kanalı kolayca değiştirilir!</div>
             </div>
           </div>
         </details>
@@ -1740,92 +1690,60 @@ class Event {
           <div class="diagram-caption"><strong>🔥 Sınav Favorisi — Strategy vs. State Farkı:</strong> UML şekli neredeyse aynıdır; farkı <strong>niyet ve geçiş kontrolüdür</strong>! Strategy’de istemci algoritmayı dışarıdan verir; State’te durumlar kendi aralarında geçiş yapar (<code>changeState</code>).</div>
         </div>
 
-        <h3>💻 7 Örüntünün Gerçek Kodlu Anlatımı (Kötü ❌ → İyi ✓ + Ne Zaman Kullanılır?)</h3>
+        <h3>💡 7 Örüntünün Sıfırdan Mantığı (Günlük Benzetme · UML Şartları · Artısı &amp; Bedeli)</h3>
         <details class="example-acc" open>
-          <summary>1. <strong>Singleton (Yaratımsal)</strong> — Neden Tek Örnek İsteriz? Bedeli Nedir? <span class="tag kritik">En Yüksek Olasılık!</span></summary>
+          <summary>1. <strong>Singleton (Yaratımsal)</strong> — Neden Tek Örnek İsteriz? UML’de Ne Aranır? <span class="tag kritik">En Yüksek Olasılık!</span></summary>
           <div class="acc-body">
-            <p><strong>Günlük Benzetme:</strong> Bir okulda sadece 1 tane resmi müdürlük mührü olur; herkes yeni mühür basarsa karışıklık çıkar! Sistem ayarları (<code>Configuration</code>) veya <code>Company</code> bilgisi bellekte tek örnek olmalıdır.</p>
-            <pre class="code-block">class Company {
-  private static Company instance;          // 1) private + static (UML'de altı çizili!)
-  private Company() {}                      // 2) PRIVATE kurucu — dışarıdan new Company() YASAK!
-  public static Company getInstance() {     // 3) public + static (UML'de altı çizili!)
-    if (instance == null) instance = new Company();
-    return instance;
-  }
-}</pre>
-            <p style="margin:0"><strong>Bedeli (Sınavda sorulur!):</strong> Her yerden global erişim açtığı için gizli bağımlılık oluşturur ve birim testlerinde (mock’lamada) baş ağrıtır — gerçekten tekil olmayan sınıflarda kullanma!</p>
+            <p><strong>Günlük Benzetme:</strong> Bir okulda sadece 1 tane resmi müdürlük mührü olur; herkes yeni mühür basarsa karışıklık çıkar! Sistem ayarları (<code>Configuration</code>) veya şirket bilgisi (<code>Company</code>) tüm sistemde yalnızca <strong>tek nesne</strong> olmalıdır.</p>
+            <ul>
+              <li><strong>UML’deki 3 Olmazsa Olmaz İşaret:</strong> (1) <strong>Altı çizili (static)</strong> <code>- uniqueInstance</code> alanı, (2) <strong>Altı çizili (static)</strong> <code>+ getInstance()</code> erişim işlemi, (3) <strong>Private (<code>-</code>) kurucu</strong> (dışarıdan yeni nesne yaratılmasını kilitler!).</li>
+              <li><strong>Çalışma Mantığı:</strong> <code>getInstance()</code> ilk çağrıldığında örnek henüz boşsa (<code>null</code>) tek örneği oluşturur ve döndürür; sonraki her çağrıda yenisini yapmaz, hep aynı örneği döndürür!</li>
+              <li><strong>Bedeli (Sınavda sorulur!):</strong> Her yerden erişilen gizli bir global bağımlılık oluşturur, bağlaşımı gizler ve birim testlerini zorlaştırır!</li>
+            </ul>
           </div>
         </details>
 
         <details class="example-acc" open>
-          <summary>2. <strong>Composite (Yapısal)</strong> — Tekil Parça ile Klasörü/Grubu Aynı Şekilde İşlemek! <span class="tag kritik">En Yüksek Olasılık!</span></summary>
+          <summary>2. <strong>Composite (Yapısal)</strong> — Tekil Parça ile Grubu Tek Tip İşlemek! <span class="tag kritik">En Yüksek Olasılık!</span></summary>
           <div class="acc-body">
-            <p><strong>Günlük Benzetme:</strong> Bilgisayarda bir <em>dosyanın</em> da boyutunu sorarsın, içinde 50 dosya olan <em>klasörün</em> de boyutunu sorarsın — ikisi de aynı <code>boyutHesapla()</code> komutuna cevap verir! Kampüste tekil <code>Session</code> (Yaprak) ile oturum grubu <code>Track</code> (Bileşik) ikisi de <code>ProgramItem</code>’dır.</p>
-            <pre class="code-block">interface ProgramItem { int duration(); }
-class Session implements ProgramItem {      // Yaprak (Leaf)
-  private int mins;
-  public int duration() { return mins; }
-}
-class Track implements ProgramItem {        // Bileşik (Composite) — içi başka Track de alabilir!
-  private List&lt;ProgramItem&gt; items = new ArrayList&lt;&gt;();
-  public int duration() {
-    int sum = 0; for (ProgramItem i : items) sum += i.duration(); return sum;
-  }
-}</pre>
+            <p><strong>Günlük Benzetme:</strong> Bilgisayarda tek bir <em>dosyanın</em> da boyutunu sorarsın, içinde 50 dosya ve başka klasörler olan <em>klasörün</em> de boyutunu sorarsın — ikisi de aynı <code>boyutHesapla()</code> mesajına cevap verir!</p>
+            <ul>
+              <li><strong>UML’deki 3 Rol:</strong> <strong>Component</strong> (ortak üst sınıf: <code>MediaClip / ProgramItem</code>), <strong>Leaf</strong> (yaprak, alt parçası yok: <code>VideoClip / Session</code>), <strong>Composite</strong> (bileşik grup: <code>AdSequence / Track</code>).</li>
+              <li><strong>Altın Yapı:</strong> Bileşik sınıf hem Component’ten <strong>kalıtım alır (──▷)</strong> hem de Component’leri <strong>özyinelemeli agregasyonla (<code>1◇——*</code>)</strong> içinde tutar! Böylece grubun içine başka gruplar da (ağaç yapısı) konulabilir; <code>play()</code> veya <code>duration()</code> çağrılınca içindeki tüm çocuklara aynı mesajı iletir!</li>
+            </ul>
           </div>
         </details>
 
         <details class="example-acc" open>
-          <summary>3. <strong>State (Davranışsal)</strong> — Dev <code>if (status == ...)</code> Çöplüğünden Kurtulmak! <span class="tag kritik">En Yüksek Olasılık!</span></summary>
+          <summary>3. <strong>State (Davranışsal)</strong> — Duruma Göre Değişen Davranışı Ayrı Sınıflara Bölmek! <span class="tag kritik">En Yüksek Olasılık!</span></summary>
           <div class="acc-body">
-            <p><strong>Günlük Benzetme:</strong> Telefon kilitliyken ekrana dokununca şifre ister, kilit açıkken uygulama açar — aynı dokunuş, nesnenin <em>durumuna</em> göre bambaşka çalışır!</p>
+            <p><strong>Günlük Benzetme:</strong> Telefon kilitliyken ekrana dokununca şifre ister, kilit açıkken uygulama açar — aynı olay, nesnenin o anki <em>iç durumuna</em> göre bambaşka davranır!</p>
             <div class="grid-2">
-              <pre class="code-block">// ❌ KÖTÜ: Her metotta aynı if/else tekrar ediyor!
-void approve() {
-  if (status == DRAFT) throw ...;
-  else if (status == PENDING) status = PUBLISHED;
-  else if (status == PUBLISHED) throw ...;
-}</pre>
-              <pre class="code-block">// ✓ İYİ: Event işi mevcut durum nesnesine devreder!
-class PendingState implements EventState {
-  public void approve(Event ctx) {
-    ctx.changeState(new PublishedState()); // Kendi geçer!
-  }
-}</pre>
+              <div class="callout danger" style="margin:0"><strong>❌ Örüntüsüz Hâli:</strong> <code>Campaign</code> veya <code>Event</code> sınıfındaki her işlemin içinde <em>"Eğer Draft ise…, Pending ise…, Published ise…"</em> diye dev dallanmalar tekrar eder. Yeni bir durum eklenince bütün işlemler değişir!</div>
+              <div class="callout success" style="margin:0"><strong>✓ State Örüntüsü:</strong> Her durum kendi sınıfı olur (<code>DraftState</code>, <code>PendingState</code>, <code>PublishedState</code>). Ana nesne sadece mevcut durum referansını (<code>currentState</code>) tutar, gelen isteği ona devreder; durum nesnesi gerekince <code>changeState()</code> ile sonraki duruma geçirir!</div>
             </div>
           </div>
         </details>
 
         <details class="example-acc">
-          <summary>4. <strong>Strategy</strong> · 5. <strong>Observer</strong> · 6. <strong>Adapter</strong> · 7. <strong>Factory Method</strong> (K9’daki Diğer 4 Örüntü — Kodlu Özet)</summary>
+          <summary>4. <strong>Strategy</strong> · 5. <strong>Observer</strong> · 6. <strong>Adapter</strong> · 7. <strong>Factory Method</strong> (K9’daki Diğer 4 Örüntü)</summary>
           <div class="acc-body">
             <div class="grid-2">
               <div class="story-box" style="margin:0">
                 <div class="story-title">4. Strategy (Değiştirilebilir Algoritma)</div>
-                <p style="font-size:0.82rem;margin-bottom:6px">Navigasyonda "Araba / Yürüyüş / Toplu Taşıma" rotasını dışarıdan seçmek gibi! State’ten farkı: Stratejiler birbirini tanımaz, geçiş yapmaz.</p>
-                <pre class="code-block" style="margin:0">event.setFeePolicy(new EarlyBirdFee());
-Money ucret = event.calculateFee();</pre>
+                <p style="font-size:0.84rem;margin:0"><strong>Benzetme:</strong> Navigasyonda "Araba / Yürüyüş / Toplu Taşıma" rotasını dışarıdan seçmek gibi! <strong>State’ten farkı:</strong> UML şekli neredeyse aynıdır ama Strategy’de algoritmayı <em>istemci dışarıdan seçer</em> ve stratejiler birbirini tanımaz (<code>FeePolicy → FreeFee / EarlyBirdFee</code>).</p>
               </div>
               <div class="story-box" style="margin:0">
                 <div class="story-title">5. Observer (Yayınla — Abone Ol)</div>
-                <p style="font-size:0.82rem;margin-bottom:6px">YouTube’da zile basmak gibi: Kanal yeni video (olay) atınca tüm abonelerin <code>update()</code> metodu otomatik tetiklenir!</p>
-                <pre class="code-block" style="margin:0">event.attach(emailObs); event.attach(smsObs);
-event.cancel(); // İçinde: for(o: obs) o.update(this);</pre>
+                <p style="font-size:0.84rem;margin:0"><strong>Benzetme:</strong> YouTube’da zile basmak gibi: 1 konudaki (<code>Event</code>) değişiklik ona <code>0..*</code> bağlı tüm aboneleri (E-posta, Panel, Takvim) <code>notifyAll() → update()</code> ile otomatik haberdar eder. Yeni abone ekleyince <code>Event</code> değişmez (OCP)!</p>
               </div>
               <div class="story-box" style="margin:0">
                 <div class="story-title">6. Adapter (Priz Çevirici!)</div>
-                <p style="font-size:0.82rem;margin-bottom:6px">İngiliz fişini Türk prizine takan çevirici! Dış kütüphanenin (<code>BankXApi.charge()</code>) kodunu değiştiremezsin → araya <code>BankXAdapter</code> yazarsın!</p>
-                <pre class="code-block" style="margin:0">class BankXAdapter implements PaymentGateway {
-  public void pay(Money m) { bankX.charge(m.tl()); }
-}</pre>
+                <p style="font-size:0.84rem;margin:0"><strong>Benzetme:</strong> İngiliz fişini Türk prizine takan çevirici! Uyumsuz arayüzlü dış sistemi (<code>BankXApi</code>) değiştiremezsin → bizim <code>PaymentGateway</code> arayüzümüzü gerçekleştiren (<code>···▷</code>) ve dış sisteme yönlendiren bir <code>BankXAdapter</code> sarıcısı eklersin!</p>
               </div>
               <div class="story-box" style="margin:0">
                 <div class="story-title">7. Factory Method (Üretimi Alt Sınıfa Bırak)</div>
-                <p style="font-size:0.82rem;margin-bottom:6px">Üst sınıf <code>ReportGenerator</code> akışı yönetir ama <em>"PDF mi CSV mi üretilecek?"</em> kararını alt sınıfın <code># createExporter()</code> metoduna bırakır!</p>
-                <pre class="code-block" style="margin:0">abstract class ReportGenerator {
-  protected abstract Exporter createExporter();
-  public void generate() { createExporter().export(); }
-}</pre>
+                <p style="font-size:0.84rem;margin:0"><strong>Benzetme:</strong> Ana fabrika rapor hazırlama akışını yönetir ama <em>"PDF mi yoksa CSV dışa aktarıcı mı üretilecek?"</em> kararını alt sınıflardaki <code># createExporter()</code> işlemine bırakır (OCP + DIP)!</p>
               </div>
             </div>
           </div>
@@ -1951,7 +1869,7 @@ event.cancel(); // İçinde: for(o: obs) o.update(this);</pre>
           <div class="acc-body">
             <div class="diagram-box" data-title="Sıradan Company Sınıfını Singleton’a Dönüştürme (Önce → Sonra + Sequence)">
               <div class="diagram-head">
-                <span class="diagram-title">📐 ÖNCE (Sıradan Sınıf) ⇒ SONRA (Singleton UML + Kontrol Kodu)</span>
+                <span class="diagram-title">📐 ÖNCE (Sıradan Sınıf) ⇒ SONRA (Singleton UML + Çalışma Mantığı)</span>
                 <span class="zoom-pill">🔍 Tıkla Büyüt</span>
               </div>
               <svg viewBox="0 0 840 245" xmlns="http://www.w3.org/2000/svg">
@@ -1965,7 +1883,7 @@ event.cancel(); // İçinde: for(o: obs) o.update(this);</pre>
                 <text x="28" y="109" fill="#a6a5a0" font-size="9.5" font-family="monospace">registrationNo</text>
                 <line x1="20" y1="120" x2="210" y2="120" stroke="#f87171"/>
                 <text x="28" y="140" fill="#f2f1ed" font-size="9.5" font-family="monospace">getCompanyDetails()</text>
-                <text x="115" y="178" fill="#a6a5a0" font-size="9" text-anchor="middle">Herkes new Company() yapabilir!</text>
+                <text x="115" y="178" fill="#a6a5a0" font-size="9" text-anchor="middle">İsteyen sınırsız kopya üretebilir!</text>
 
                 <!-- ARROW -->
                 <text x="242" y="102" fill="#4ade80" font-size="26" font-weight="bold" text-anchor="middle">⇒</text>
@@ -1983,18 +1901,18 @@ event.cancel(); // İçinde: for(o: obs) o.update(this);</pre>
                 <text x="284" y="156" fill="#f2f1ed" font-size="9.5" font-family="monospace">+ getCompanyDetails()</text>
                 <text x="284" y="174" fill="#f87171" font-size="9.6" font-weight="bold" font-family="monospace">- Company()   ← PRIVATE KURUCU!</text>
 
-                <!-- CODE BOX ON RIGHT -->
+                <!-- LOGIC BOX ON RIGHT (CONCEPTUAL, NO JAVA CODE) -->
                 <rect x="572" y="32" width="252" height="156" rx="8" fill="var(--svg-box)" stroke="#e89b3c" stroke-width="1.6"/>
-                <text x="698" y="53" fill="#e89b3c" font-size="10.5" font-weight="bold" text-anchor="middle">getCompanyInstance() Kodu</text>
+                <text x="698" y="53" fill="#e89b3c" font-size="10.5" font-weight="bold" text-anchor="middle">getCompanyInstance() Mantığı</text>
                 <line x1="572" y1="62" x2="824" y2="62" stroke="#e89b3c" stroke-opacity="0.4"/>
-                <text x="584" y="84" fill="#f2f1ed" font-size="9.5" font-family="monospace">if (companyInstance == null) {</text>
-                <text x="584" y="103" fill="#4ade80" font-size="9.5" font-family="monospace">  companyInstance = new Company();</text>
-                <text x="584" y="122" fill="#f2f1ed" font-size="9.5" font-family="monospace">}</text>
-                <text x="584" y="141" fill="#e89b3c" font-size="9.5" font-family="monospace">return companyInstance;</text>
-                <text x="584" y="172" fill="#a6a5a0" font-size="8.6">★ Sınavda bu 4 satır + 3 UML kuralı = TAM PUAN!</text>
+                <text x="584" y="84" fill="#f2f1ed" font-size="9.5">1) Tek örnek henüz boşsa (yoksa):</text>
+                <text x="594" y="102" fill="#4ade80" font-size="9.5" font-weight="bold">→ Yeni ve tek Company’yi oluştur.</text>
+                <text x="584" y="126" fill="#f2f1ed" font-size="9.5">2) Örnek zaten varsa:</text>
+                <text x="594" y="144" fill="#e89b3c" font-size="9.5" font-weight="bold">→ Yenisini yaratma, aynısını dön!</text>
+                <text x="584" y="173" fill="#a6a5a0" font-size="8.6">★ Sınavda bu 3 UML işareti + bu mantık = TAM PUAN!</text>
 
                 <!-- 4-point bottom strip -->
-                <text x="420" y="218" fill="#4ade80" font-size="10" font-weight="bold" text-anchor="middle">4 Zorunlu Şart: (1) Altı çizili static private alan · (2) Altı çizili static public getInstance() · (3) Private (-) kurucu · (4) null kontrolü</text>
+                <text x="420" y="218" fill="#4ade80" font-size="10" font-weight="bold" text-anchor="middle">3 UML Şartı: (1) Altı çizili static private alan · (2) Altı çizili static public getInstance() · (3) Private (-) kurucu</text>
               </svg>
             </div>
           </div>
